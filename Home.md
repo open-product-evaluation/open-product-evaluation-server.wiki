@@ -14,7 +14,7 @@ Für die Architektur wurden die folgenden Anforderungen formuliert:
 
 Zur Umsetzung des `open-product-evaluation-server` wurde die folgende Architektur entwickelt:
 
-Bild
+![Architektur](Architektur.png)
 
 ### Hardware
 
