@@ -6,9 +6,11 @@ Dieses Wiki beschreibt die Architektur, Datenstrukturen und Schnittstellen des `
 
 Für die Architektur wurden die folgenden Anforderungen formuliert:
 
-* ...
-* ...
-* ...
+* Die einzelnen Systemkomponenten sollen möglichst entkoppelt Arbeiten.
+* Das System muss lokal arbeiten, als auch über das Internet erreichbar sein.
+* Das System soll die Bewertung von Projektarbeiten anhand verschiedener Methoden ermöglichen.
+* Das System soll auf verschiedenen Endgeräten verfügbar sein.
+* Das System soll eine große Menge von Eingabegeräten unterstützen.
 
 ## Architektur
 
@@ -143,15 +145,15 @@ Die `evaluationMethod` beschreibt eine konkrete Frage mit anhand von Metadaten.
 
 Die Datenstruktur setzt sich dabei aus den folgenden Attributen zusammen:
 
-* **_id** (string)
-* **typeName** (string)
+* **_id** Die ID der Evaluationsmethode (string)
+* **typeName** Der Typ der Evaluationsmethode (string)
 * **creationDate** Das Erstellungsdatum der Umfrage, welche automatisch erstellt wird (string)
 * **lastUpdate** Das Datum der letzten Änderung des Datensatzes, welches automatisch aktualisiert wird (string)
-* **stepSize** (Integer)
-* **stepDescription** (Array)
-* **default** (string)
-* **min** (Integer)
-* **max** (Integer)
+* **stepSize** Die Schrittgröße innerhalb der Evaluationsmethode (Integer)
+* **stepDescription** Eine Beschreibung der Schritte der Evaluationsmethode (Array)
+* **default** Der Standardwert der Evaluationsmethode (string)
+* **min** Der Mindestwert der Evaluationsmethode (Integer)
+* **max** Der Maximalwert der Evaluationsmethode (Integer)
 
 ### Votes (Ergebnisse)
 
@@ -183,18 +185,18 @@ Die Datenstruktur setzt sich dabei aus den folgenden Attributen zusammen:
 
 Die Datenstruktur setzt sich dabei aus den folgenden Attributen zusammen:
 
-* **_id** (string)
-* **controllerID** (string)
+* **_id** Die ID der Abstimmung (string)
+* **controllerID** Die ID des dazugehörenden Controllers (string)
 * **creationDate** Das Erstellungsdatum der Umfrage, welche automatisch erstellt wird (string)
-* **surveyID** (Integer)
-* **answers** (Array)
-  * **questionID** (string)
-  * **values** (Array)
-    * **image** (Objekt)
-    * **value** (Integer)
+* **surveyID** Die ID der dazugehörenden Umfrage (Integer)
+* **answers** Ein Array der angegebenen Antworten der Umfrage (Array)
+  * **questionID** Die ID der Frage (string)
+  * **values** Ein Array mit der Antwort zu dem dazugehörigen Bild (Array)
+    * **image** Das Bild das bewertet wurde (Objekt)
+    * **value** Das Ergebnis der Bewertung (Integer)
   * **normalized**
-    * **image** (Objekt)
-    * **value** (Integer)
+    * **image** Das Bild das bewertet wurde  (Objekt)
+    * **value** Das normalisierte Ergebnis der Bewertung  (Integer)
 
 ### Images (Bilder)
 
@@ -211,12 +213,12 @@ Die Datenstruktur setzt sich dabei aus den folgenden Attributen zusammen:
 
 Die Datenstruktur setzt sich dabei aus den folgenden Attributen zusammen:
 
-* **_id** (string)
-* **filename** (string)
+* **_id** Die ID des Bildes (string)
+* **filename** Der Dateiname des Bildes (string)
 * **creationDate** Das Erstellungsdatum der Umfrage, welche automatisch erstellt wird (string)
 * **lastUpdate** Das Datum der letzten Änderung des Datensatzes, welches automatisch aktualisiert wird (string)
-* **type** (string)
-* **hash** (string)
+* **type** Der Dateityp des Bildes (string)
+* **hash** Der Hash des Bildes zur Referenzierung über das Dateisystem (string)
 
 ### Controller
 
@@ -237,14 +239,14 @@ Die Datenstruktur setzt sich dabei aus den folgenden Attributen zusammen:
 
 Die Datenstruktur setzt sich dabei aus den folgenden Attributen zusammen:
 
-* **_id** (string)
+* **_id** Die ID des Controllers (string)
 * **creationDate** Das Erstellungsdatum der Umfrage, welche automatisch erstellt wird (string)
 * **lastUpdate** Das Datum der letzten Änderung des Datensatzes, welches automatisch aktualisiert wird (string)
-* **connectionID** (string)
-* **activeQuestionID** (string)
-* **activeSurveyID** (string)
-* **remote** (string)
-* **devices** (Array)
+* **connectionID** Die ID der Socketverbindung (string)
+* **activeQuestionID** Die ID der aktuell ausgewählten Frage (string)
+* **activeSurveyID** Die ID der aktuell ausgewählten Umfrage (string)
+* **remote** Beschreibt, ob die Umfrage für externe Geräte verfügbar ist (boolean)
+* **devices** Ein Array mit den zugeordneten Geräten (Array)
 
 ### Devices (Geräte)
 
@@ -264,13 +266,13 @@ Die Datenstruktur `devices` beschreibt die Geräte die derzeit mit dem System re
 
 Die Datenstruktur setzt sich dabei aus den folgenden Attributen zusammen:
 
-* **_id** (string)
-* **devicename** (string)
-* **type** (Array)
+* **_id** Die ID des Gerätes (string)
+* **devicename** Der Name des Gerätes (string)
+* **type** Der Typ des Gerätes (Array)
 * **creationDate** Das Erstellungsdatum der Umfrage, welche automatisch erstellt wird (string)
 * **lastUpdate** Das Datum der letzten Änderung des Datensatzes, welches automatisch aktualisiert wird (string)
-* **remote** (boolean)
-* **controllerID** (string)
+* **remote** Beschreibt, ob das Gerät extern erreichbar ist (boolean)
+* **controllerID** Die ID des zugeordneten Controllers (string)
 
 ### Users
 
@@ -288,8 +290,8 @@ Die Datenstruktur `users` beschreibt die Informationen, welche zur Identifikatio
 
 Die Datenstruktur setzt sich dabei aus den folgenden Attributen zusammen:
 
-* **_id** (string)
-* **firstname** (string)
-* **lastname** (string)
-* **email** (string)
-* **password** (string)
+* **_id** Die ID des Nutzers (string)
+* **firstname** Der Vorname des Nutzers (string)
+* **lastname** Der Nachname des Nutzers (string)
+* **email** Die E-Mail des Nutzers(string)
+* **password** Das Passwort des Nutzers (string)
