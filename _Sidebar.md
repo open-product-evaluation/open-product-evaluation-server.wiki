@@ -1,3 +1,3 @@
 * [[Home|Home]]
-* [[Orga|Orga]
-    * [[GraphQL Doc|GraphQL Doc]]
+* [[Orga|Orga]]
+    * [[GraphQL Tools|GraphQL Tools]]
