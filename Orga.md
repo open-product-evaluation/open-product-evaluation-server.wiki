@@ -1,4 +1,4 @@
-[Awsome GraphQL](https://github.com/chentsulin/awesome-graphql#tools)
+[Awesome GraphQL](https://github.com/chentsulin/awesome-graphql#tools)
 
 # Tools
 
