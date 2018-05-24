@@ -1,5 +1,6 @@
 # Dynamische Generatoren
 * [GraphQL Voyager](https://github.com/APIs-guru/graphql-voyager)
+* [GraphQL Rover](https://github.com/Brbb/graphql-rover)
 # Static Page Generatoren
 * [graphdoc](https://github.com/2fd/graphdoc)
 * [graphql-docs](https://github.com/gjtorikian/graphql-docs)
