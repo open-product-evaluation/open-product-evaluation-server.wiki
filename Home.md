@@ -36,7 +36,7 @@ Das Backend übernimmt die Verwaltung der registrierten Controller und Devices. 
 ### Adminview
 Die Adminview stellt eine Frontend-Implementierung des Backends dar. Hier können die Einstellungen für das Backend über den Browser durchgeführt werden. Mögliche Beispiele dafür sind die Verwaltung und Zuordnung von Controllern oder das Erstellen einer Umfrage. Das Adminview wird durch das Backend-Team implementiert.
 
-### Visualisation
+#### Visualisation
 Die Visualisation stellt ein Dashboard zur Interpretation der Daten dar. Diese Ansicht wird durch das Backend-Team implementiert.
 
 ## Datenstrukturen im Backend
