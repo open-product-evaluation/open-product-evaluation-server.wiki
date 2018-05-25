@@ -25,7 +25,7 @@ Mit dem Begriff "Hardware" ist zusätzliche Hardware gemeint, welche zusammen mi
 Das Device ist ein externes Gerät, das zwischen Hardware und Backend vermittelt oder auch für sich allein stehen kann. Beispiele dafür sind Smartphones oder ein Raspberry Pi. An dieser Stelle werden die Signale der Hardware interpretiert und als Nachrichten über eine Socketverbindung an das Backend weitergeleitet. Außerdem nimmt das Device Nachrichten über die gleiche Verbindung vom Backend entgegen und kümmert sich um dessen Interpretation und ggf. deren Darstellung. Über GraphQL registriert sich das Device mit dem Backend um die Informationen für die Socketverbindung zu erhalten.
 
 ### Clientview
-Die Clientview übernimmt die Darstellung der Umfrage oder digitalen Eingabemöglichkeiten (Beispiel: Virtueller Like-Button). Dieser Teil wird durch die Frontend-Teams implementiert und von dem Controller gesteuert.
+Die Clientview übernimmt die Darstellung der Umfrage oder digitalen Eingabemöglichkeiten (Beispiel: Virtueller Like-Button). Dieser Teil wird durch die Frontend-Teams implementiert und von dem Controller gesteuert. Die Clientview kann über eine Socketverbindung zum Backend Live-Updates zu Änderungen der Datensätze erhalten. Diese werden durch Subscriptions mittels GraphQL umgesetzt. 
 
 ### Controller
 Der Controller registriert sich über GraphQL mit dem Backend und stellt eine Instanz einer Umfrage dar. An dieser Stelle wird auch die Verwaltung des Zustandes des Frontends übernommen. Die Daten der Umfrage werden über GraphQL abgerufen. Die Ergebnisse der Umfrage werden gesammelt und dann ebenfalls über GraphQL aktualisiert. Mit Hilfe der Socketverbindung kann das Frontend auf Ereignisse reagieren, wie z. B. einen Verbindungsabbruch von einem der Devices.
