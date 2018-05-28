@@ -10,5 +10,5 @@
 # Module
 * [graphql-acl](https://www.npmjs.com/package/graphql-acl)
 * [apollo-boost](https://github.com/apollographql/apollo-client/tree/master/packages/apollo-boost)
-* [graphql-tools](https://github.com/apollographql/graphql-tools) -> [Mocking](https://github.com/apollographql/graphql-tools/blob/master/docs/source/mocking.md)
+* [graphql-tools](https://github.com/apollographql/graphql-tools) -> [Mocking](https://github.com/apollographql/graphql-tools/blob/master/docs/source/mocking.md) ([casual](https://github.com/boo1ean/casual), [faker.js](https://github.com/marak/Faker.js/))
 * [graphql-cost-analysis](https://github.com/pa-bru/graphql-cost-analysis)
