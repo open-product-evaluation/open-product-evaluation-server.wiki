@@ -138,3 +138,28 @@ Inhalte:
 Todo:
 * Recherche nach Implementierungsmöglichkeiten / Frameworks in GraphQL
 * Besprechung GraphQL Schema
+
+## 01.06.
+
+Teilnehmer:
+* Dennis
+* Anatol
+* (Sascha)
+
+Inhalte:
+* Surveys werden mit Passwort gesichert falls sie privat sind
+* Die surveyID kann zu jeder Zeit im Adminview nachgeschlagen werden
+* Controller sind einem oder mehreren Ownern zugeordnet oder einer Survey
+* Devices sind einem oder mehreren Ownern zugeordnet oder einem Controller
+* User können über den Adminview die Zuordnungen ihrer Devices und Controller tätigen
+* Controller geben bei der Registrierung immer entweder eine surveyID (ggf. mit Passwort) oder ownerIDs an
+* Devices geben bei der Registrierung immer entweder eine Controller-ConnectionID oder ownerIDs an
+* Die connectionID eines Controllers wird im Frontend angezeigt (Terminal oder in der UI)
+* Für die Nutzung der Backend-API wird eine Anleitung geschrieben da reine UML-Diagramme zu unübersichtlich und verwirrend sein würden (eine erste Version wird von Dennis erstellt und im Nachgang kollektiv überarbeitet)
+
+Todo:
+* Wird bei der Abfrage von Surveys eine Liste aller Surveys ausgegeben (hierbei auch die mit Passwort) sodass man die Möglichkeit hat aus einer Liste auszuwählen ohne die IDs zu kennen ? (hierbei wird jedoch ein spezieller SurveyTyp benötigt der nicht alle Informationen enthält)
+* Welche Frameworks sollen genutzt werden? (graphql , sockets etc.)
+* Ist die Anleitung vollständig / verständlich / richtig ?
+* Wird trotzdem ein Login für das Frontend ermöglicht (wird eigentlich nicht mehr benötigt da jede Survey nun über ein PW gesichert werden kann) -> beim Adminview / für die Erstellung und Bearbeitung der Umfragen wird jedoch weiterhin der login benötigt
+* Soll die API aufgeteilt werden damit nach Außen nur eine begrenzte Anzahl von Zugriffen gestattet sind ?
