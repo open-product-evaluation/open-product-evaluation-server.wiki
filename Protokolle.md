@@ -163,3 +163,21 @@ Todo:
 * Ist die Anleitung vollständig / verständlich / richtig ?
 * Wird trotzdem ein Login für das Frontend ermöglicht (wird eigentlich nicht mehr benötigt da jede Survey nun über ein PW gesichert werden kann) -> beim Adminview / für die Erstellung und Bearbeitung der Umfragen wird jedoch weiterhin der login benötigt
 * Soll die API aufgeteilt werden damit nach Außen nur eine begrenzte Anzahl von Zugriffen gestattet sind ?
+
+## 06.06.
+
+Teilnehmer:
+* Fabian
+* Anatol
+* Dennis
+* Sascha
+
+
+Inhalte:
+* Issues abgearbeitet
+  * Logging / Monitoring erstmal aufgeschoben
+  * Codedokumentation durch JSDoc, wird im Review geprüft
+  * Kriterien für Reviews / Pullrequests [festgelegt](https://github.com/th-koeln/open-product-evaluation-server/issues/20)
+  * Erste JWT Attribute [festgelegt](https://github.com/th-koeln/open-product-evaluation-server/issues/17)
+* Kopplung von Displays an Controller wird beim nächsten Termin diskutiert
+* Programmierung muss endlich beginnen, Konzeptdefinitionen sollen bis Freitag erledigt sein
