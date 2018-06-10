@@ -172,7 +172,6 @@ Teilnehmer:
 * Dennis
 * Sascha
 
-
 Inhalte:
 * Issues abgearbeitet
   * Logging / Monitoring erstmal aufgeschoben
@@ -181,3 +180,29 @@ Inhalte:
   * Erste JWT Attribute [festgelegt](https://github.com/th-koeln/open-product-evaluation-server/issues/17)
 * Kopplung von Displays an Controller wird beim nächsten Termin diskutiert
 * Programmierung muss endlich beginnen, Konzeptdefinitionen sollen bis Freitag erledigt sein
+
+## 08.06.
+
+Teilnehmer:
+* Fabian
+* Anatol
+* Dennis
+* Sascha
+
+Inhalte:
+* Alle CRUD Operationen werden über Socketverbindungen kommuniziert
+* Jede Entität erhält eine Subscription
+* Architekturänderungen:
+  * Controller heißt jetzt Context
+  * In der vorläufigen Version gibt es kein "Controller Device"
+  * Jedes Device verfügt über eine eigene Session
+  * Antworten werden einzeln geschickt, damit Live Updates möglich sind
+  * "State" lässt sich im Context unterbringen
+* GraphQL Yoga wird für die Implementierung genutzt
+
+Todos:
+* Alle: Implementieren von 1-2 Anwendungsfällen bis Mittwoch mit GraphQL Yoga und Modulen nach Wahl
+* Mittwoch
+  * Besprechen der Implementierungen
+  * Übernahme in die Master Branch
+  * Verteilung von Implementierungsaufgaben
