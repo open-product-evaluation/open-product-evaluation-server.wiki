@@ -2,7 +2,7 @@
 
 In diesem Dokument werden zunächst alle wichtigen Architekur- und Softwarekomponenten des Umfragentools beschrieben, sowie ihre Aufgaben und Kommunikationswege erläutert. Anschließend wird die Nutzung des Backends anhand verschiedener Beispiele genauer beleuchtet.
 
-![Architektur](https://th-koeln.sciebo.de/s/oRE2C8Zi7WVtvIa)
+![Architektur](https://th-koeln.sciebo.de/s/oRE2C8Zi7WVtvIa/download)
 
 ### Architekturbestandteile und Softwarekomponenten:
 Auf dem folgenden Bild wird die angedachte Architektur des Systems visualisiert. Anschließend werden die darin enthaltenen Bestandteile genauer erläutert, sowie die wichtigsten Softwarekomponenten beschrieben. Da viele der Elemente miteinander im Bezug stehen, kann es vorkommen, dass auf noch nicht beschriebene Elemente verwiesen wird. Auftretende Fragen sollten sich jedoch nach dem Lesen des vollständigen Dokuments selbst beantworten.
@@ -152,7 +152,7 @@ Device 1 ist hierbei beispielsweise ein Raspberry Pi, an welchen die benötigte 
 
 #### Komposition 2:
 
-![Komposition 2](https://th-koeln.sciebo.de/s/grU9xfMeDef3MK7)
+![Komposition 2](https://th-koeln.sciebo.de/s/grU9xfMeDef3MK7/download)
 
 Die zweite Komposition ist der ersten sehr ähnlich. Auch hier übernimmt jedes Device die Beantwortung einer vollständigen Umfrage. Der einzige Unterschied ist der Einsatz eines gemeinsamen Umfragen-Bildschirm. Dieser zeigt die Fragen an und entscheidet, welche Frage als nächstes beantwortet werden muss. Somit findet hier eine Synchronisation der Devices statt, da sie zu jeder Zeit dieselbe Frage parallel beantworten.
 
@@ -165,7 +165,7 @@ Der Survey Display könnte hier ein Raspberry Pi oder jedes andere Gerät sein, 
 
 #### Komposition 3:
 
-![Komposition 3](https://th-koeln.sciebo.de/s/ycoUi7hIt5zlNTX)
+![Komposition 3](https://th-koeln.sciebo.de/s/ycoUi7hIt5zlNTX/download)
 
 Diese Komposition veranschaulicht den Nutzen des gemeinsamen Speichers eines Contexts. Die Evaluations-Devices bearbeiten hier wieder eigenständig die gesamte Umfrage. Zusätzlich findet sich hier jedoch ein Bildschirm, auf welchem, zwischen den Devices, geteilte Informationen dargestellt werden können.
 
