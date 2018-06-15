@@ -1,6 +1,6 @@
 * [[Home|Home]]
 * [[Anleitung|Anleitung]]
-    * [[Architektur & Softwarekomponenten|Architektur & Softwarekomponenten]]
+    * [[Architektur & Softwarekomponenten|Architektur und Softwarekomponenten]]
     * [[Subscriptions|Subscriptions]]
     * [[Beispielkompositionen|Beispielkompositionen]]
 * [[Orga|Orga]]
