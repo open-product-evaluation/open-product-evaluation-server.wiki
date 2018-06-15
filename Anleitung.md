@@ -56,12 +56,12 @@ Die Hardware ist ein optionaler Bestandteil der Architektur, ist dann aber stets
 
 #### Question:
 Die Question ist eine Softwarekomponente innerhalb des Backends. Sie wird über die Adminview erstellt und repräsentiert eine Frage innerhalb einer Survey. Questions können unterschiedliche Typen haben und besitzen somit auch teilweise variierende Attribute, welche zur Darstellung und Verwertung benötigt werden. Diese Typen haben folgende Bedeutung:
-* Like: Eine Frage auf die lediglich mit “gefällt mir” (liked = true) geantwortet werden kann.
-* LIKEDISLIKE: Eine Frage auf die mit “gefällt mir” (liked = true) oder “gefällt mir nicht” (liked = false) geantwortet werden kann.
-* CHOICE: Eine Frage mit mehreren, vordefinierten Antwortmöglichkeiten.
-* REGULATOR: Eine Frage, deren Antwort in einem bestimmten Zahlenbereich liegen muss (z.B. mithilfe eines Schiebereglers).
-* RANKING: Eine Frage, bei welcher verschiedene Bilder in eine Reihenfolge gebracht werden müssen (von “gut” nach “schlecht”).
-* FAVORITE: Eine Frage, bei welcher ein Favorit aus einer Menge von Bildern identifiziert werden muss.
+* _**Like**_ _**:**_ Eine Frage auf die lediglich mit “gefällt mir” (liked = true) geantwortet werden kann.
+* _**LIKEDISLIKE**_ _**:**_ Eine Frage auf die mit “gefällt mir” (liked = true) oder “gefällt mir nicht” (liked = false) geantwortet werden kann.
+* _**CHOICE**_ _**:**_ Eine Frage mit mehreren, vordefinierten Antwortmöglichkeiten.
+* _**REGULATOR**_ _**:**_ Eine Frage, deren Antwort in einem bestimmten Zahlenbereich liegen muss (z.B. mithilfe eines Schiebereglers).
+* _**RANKING**_ _**:**_ Eine Frage, bei welcher verschiedene Bilder in eine Reihenfolge gebracht werden müssen (von “gut” nach “schlecht”).
+* _**FAVORITE**_ _**:**_ Eine Frage, bei welcher ein Favorit aus einer Menge von Bildern identifiziert werden muss.
 
 Durch die unterschiedlichen Ausprägungen ist es sinnvoll bei der Abfrage einer Question mit der “…on type”-Unterscheidung zu arbeiten und nun speziell die jeweiligen Attribute anzufordern. Diese Unterscheidung könnte wie folgt aussehen:
 ```javascript
@@ -116,15 +116,15 @@ In diesem Abschnitt werden die, für ein Device, nützlichen Subscription-Mögli
 #### Context:
 Um einen Context zu abonnieren, muss die Subscription context(contextID : ID!) genutzt werden.
 Auf dieser Softwarekomponente sind folgende Subscriptions sinnvoll : 
-* **activeQuestion** **:** Soll eines der Devices zur Steuerung des Umfragenflusses genutzt werden, so kann dieses jeweils die aktive Question im Context festhalten. Alle anderen Devices können nun dieses Attribut abonnieren, auf Änderungen reagieren und die Beantwortung der aktiven Question ermöglichen.
-* **activeSurvey** **:** Wird über den Adminview die Survey beendet (activeSurvey = null) oder eine neue Survey für den Context festgelegt, so sollte dies jedem gekoppelten Device bekannt sein um darauf zu reagieren und die neue Survey anzuzeigen. Zu diesem Zweck sollte / muss jedes Device dieses Attribut abonnieren.
-* **devices** **:** Über dieses Attribut lassen sich Veränderungen bezüglich der Anzahl verbundener Devices abonnieren. So kann dynamisch auf das Hinzufügen eines Devices oder dessen Verbindungsabbruch reagiert werden (z.B. jedes neu verbundene Device direkt abonnieren um dessen Antworten für ein Liveupdate abzugreifen).
-* **states** **:** States bezeichnet den gemeinsamen Key-Value Speicher. Hier können eigene Daten abgelegt und so allen anderen Devices mitgeteilt werden, welche das Attribut abonniert haben.
+* _**activeQuestion**_ _**:**_ Soll eines der Devices zur Steuerung des Umfragenflusses genutzt werden, so kann dieses jeweils die aktive Question im Context festhalten. Alle anderen Devices können nun dieses Attribut abonnieren, auf Änderungen reagieren und die Beantwortung der aktiven Question ermöglichen.
+* _**activeSurvey**_ _**:**_ Wird über den Adminview die Survey beendet (activeSurvey = null) oder eine neue Survey für den Context festgelegt, so sollte dies jedem gekoppelten Device bekannt sein um darauf zu reagieren und die neue Survey anzuzeigen. Zu diesem Zweck sollte / muss jedes Device dieses Attribut abonnieren.
+* _**devices**_ _**:**_ Über dieses Attribut lassen sich Veränderungen bezüglich der Anzahl verbundener Devices abonnieren. So kann dynamisch auf das Hinzufügen eines Devices oder dessen Verbindungsabbruch reagiert werden (z.B. jedes neu verbundene Device direkt abonnieren um dessen Antworten für ein Liveupdate abzugreifen).
+* _**states**_ _**:**_ States bezeichnet den gemeinsamen Key-Value Speicher. Hier können eigene Daten abgelegt und so allen anderen Devices mitgeteilt werden, welche das Attribut abonniert haben.
 
 #### Device:
 Um ein Device zu abonnieren, muss die Subscription device(deviceID : ID!) genutzt werden.
 Auf dieser Softwarekomponente sind folgende Subscriptions sinnvoll : 
-* **context** **:** Wurde über den Adminview der Context des Devices geändert, so sollte das Device darauf reagieren und die Survey des neuen Contexts bearbeiten.
+* _**context**_ _**:**_ Wurde über den Adminview der Context des Devices geändert, so sollte das Device darauf reagieren und die Survey des neuen Contexts bearbeiten.
 
 #### Answer:
 Um eine die Zwischenantworten eines Devices zu abonnieren, muss die Subscription answer(deviceID : ID!) genutzt werden.
@@ -132,8 +132,8 @@ Wird eine neue Antwort von dem angegebenen Device geschickt, so kann es wichtig 
 
 #### Vote:
 Um sämtliche Votes einer Survey zu abonnieren, muss die Subscription vote(surveyID : ID!) genutzt werden. Auf diese Weise könnte ein Device eine Live-Auswertung und Visualisierung der Umfrageergebnisse vollziehen. Bei einem Vote-Objekt sind für das Device folgende Attribute interessant:
-* **context** **:** Sollen Antworten nach Context sortiert werden, so kann dies anhand der, in diesem Feld gegebenen, contextID geschehen.
-* **answers** **:** In diesem Feld befinden sich alle Antworten des Vote-Objektes. Diese werden für die Auswertung und Visualisierung benötigt (auch hier sollte wieder das “...on Type”-Prinzip genutzt werden).
+* _**context**_ _**:**_ Sollen Antworten nach Context sortiert werden, so kann dies anhand der, in diesem Feld gegebenen, contextID geschehen.
+* _**answers**_ _**:**_ In diesem Feld befinden sich alle Antworten des Vote-Objektes. Diese werden für die Auswertung und Visualisierung benötigt (auch hier sollte wieder das “...on Type”-Prinzip genutzt werden).
 
 ### Beispielkompositionen:
 Im folgenden Abschnitt werden drei Beispielkompositionen für die Nutzung von Devices vorgestellt, wobei die Rollen der Devices innerhalb des Contexts variieren. Dies sind die Hauptkonstellationen, welche in der Praxis auftreten werden, bilden jedoch keineswegs die Vollständigkeit aller möglichen Devicekompositionen innerhalb eines Contexts ab. Auch wenn sich in den folgenden Kompositionen jeweils drei Devices befinden, ist keine maximale Anzahl vorgegeben.
