@@ -2,7 +2,7 @@
 
 In diesem Dokument werden zunächst alle wichtigen Architekur- und Softwarekomponenten des Umfragentools beschrieben, sowie ihre Aufgaben und Kommunikationswege erläutert. Anschließend wird die Nutzung des Backends anhand verschiedener Beispiele genauer beleuchtet.
 
-![Architektur](https://th-koeln.sciebo.de/s/j1WnIn0HEp7TfM8)
+![Architektur](https://th-koeln.sciebo.de/s/oRE2C8Zi7WVtvIa)
 
 ### Architekturbestandteile und Softwarekomponenten:
 Auf dem folgenden Bild wird die angedachte Architektur des Systems visualisiert. Anschließend werden die darin enthaltenen Bestandteile genauer erläutert, sowie die wichtigsten Softwarekomponenten beschrieben. Da viele der Elemente miteinander im Bezug stehen, kann es vorkommen, dass auf noch nicht beschriebene Elemente verwiesen wird. Auftretende Fragen sollten sich jedoch nach dem Lesen des vollständigen Dokuments selbst beantworten.
@@ -139,6 +139,9 @@ Um sämtliche Votes einer Survey zu abonnieren, muss die Subscription vote(surve
 Im folgenden Abschnitt werden drei Beispielkompositionen für die Nutzung von Devices vorgestellt, wobei die Rollen der Devices innerhalb des Contexts variieren. Dies sind die Hauptkonstellationen, welche in der Praxis auftreten werden, bilden jedoch keineswegs die Vollständigkeit aller möglichen Devicekompositionen innerhalb eines Contexts ab. Auch wenn sich in den folgenden Kompositionen jeweils drei Devices befinden, ist keine maximale Anzahl vorgegeben.
 
 #### Komposition 1:
+
+![Architektur](https://th-koeln.sciebo.de/s/j1WnIn0HEp7TfM8)
+
 In dieser Komposition befinden sich drei Devices, welche jeweils eigenständig die Beantwortung einer ganzen Umfrage vollziehen. Diese sind alle im Backend registriert und haben sich an den gleichen Context gebunden. Jedes Device erhielt bei der Bindung an den Context ein aktualisiertes Device-Objekt / eine aktualisierte Device-Datenstruktur zurück, in welcher sich eine Referenz zum Context und somit zu der zugehörigen Umfrage befinden. Somit können sie nach der Bindung direkt mit der Umfrage beginnen. Für die Darstellung der Umfrage ist hier jedes Device selbst zuständig. 
 
 Da jedes Device eigenständig arbeitet, müssen sie lediglich das Survey-Attribut des Contexts abonnieren, um auf eine Änderung der gesamten Umfrage reagieren zu können. 
@@ -148,6 +151,9 @@ Ein Sonderfall wäre, wenn eines der Devices zusätzlich an einen oder mehrere N
 Device 1 ist hierbei beispielsweise ein Raspberry Pi, an welchen die benötigte Hardware angeschlossen wurde (Buttons, Slider, Display etc.). Device 2 könnte ein Smartphone repräsentieren, welches auf die interne Hardware (Bildschirm und Tasten) zugreift und Device 3 könnte ein PC sein.
 
 #### Komposition 2:
+
+![Architektur](https://th-koeln.sciebo.de/s/grU9xfMeDef3MK7)
+
 Die zweite Komposition ist der ersten sehr ähnlich. Auch hier übernimmt jedes Device die Beantwortung einer vollständigen Umfrage. Der einzige Unterschied ist der Einsatz eines gemeinsamen Umfragen-Bildschirm. Dieser zeigt die Fragen an und entscheidet, welche Frage als nächstes beantwortet werden muss. Somit findet hier eine Synchronisation der Devices statt, da sie zu jeder Zeit dieselbe Frage parallel beantworten.
 
 Damit diese Konstellation funktioniert, muss der Umfragen-Bildschirm jeweils das Attribut “activeQuestion” des Contexts über die GraphQL-Mutation updateContext(data : ContextUpdateInput) aktualisieren. Die anderen Devices müssen dieses Attribut abonniert haben und können nun die Beantwortung ermöglichen. Wichtig ist hier zudem, dass sich jedes Device die bereits behandelten Fragen eines Durchlaufs merkt und weiß, wann es das Vote-Objekt persistieren muss. Auch wenn die Umfragendarstellung von Survey Display übernommen wird, so kann es ggf. notwendig sein, auf den anderen Devices die Darstellung der Evaluations-Elemente anzubieten (z.B. virtuelle Buttons etc.). 
@@ -158,6 +164,9 @@ Eine mögliche Erweiterung dieser Komposition könnte dessen automatisierung dar
 Der Survey Display könnte hier ein Raspberry Pi oder jedes andere Gerät sein, welches Logik verarbeiten und eine Darstellung ermöglichen kann.
 
 #### Komposition 3:
+
+![Architektur](https://th-koeln.sciebo.de/s/ycoUi7hIt5zlNTX)
+
 Diese Komposition veranschaulicht den Nutzen des gemeinsamen Speichers eines Contexts. Die Evaluations-Devices bearbeiten hier wieder eigenständig die gesamte Umfrage. Zusätzlich findet sich hier jedoch ein Bildschirm, auf welchem, zwischen den Devices, geteilte Informationen dargestellt werden können.
 
 Hierfür muss der Shared State Display das “states” Attribut des Contexts abonnieren. Dies ist der geteilte Key-Value-Speicher, welcher nun von den Devices über die GraphQL-Mutation createState(data : StateCreateInput) befüllt werden kann. Welche Keys genutzt und wie sie verarbeitet werden ist hierbei den Devices / dem Display überlassen.
