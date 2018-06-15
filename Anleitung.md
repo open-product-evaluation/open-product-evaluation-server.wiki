@@ -140,7 +140,7 @@ Im folgenden Abschnitt werden drei Beispielkompositionen für die Nutzung von De
 
 #### Komposition 1:
 
-![Architektur](https://th-koeln.sciebo.de/s/j1WnIn0HEp7TfM8)
+![Komposition 1](https://th-koeln.sciebo.de/s/j1WnIn0HEp7TfM8)
 
 In dieser Komposition befinden sich drei Devices, welche jeweils eigenständig die Beantwortung einer ganzen Umfrage vollziehen. Diese sind alle im Backend registriert und haben sich an den gleichen Context gebunden. Jedes Device erhielt bei der Bindung an den Context ein aktualisiertes Device-Objekt / eine aktualisierte Device-Datenstruktur zurück, in welcher sich eine Referenz zum Context und somit zu der zugehörigen Umfrage befinden. Somit können sie nach der Bindung direkt mit der Umfrage beginnen. Für die Darstellung der Umfrage ist hier jedes Device selbst zuständig. 
 
@@ -152,7 +152,7 @@ Device 1 ist hierbei beispielsweise ein Raspberry Pi, an welchen die benötigte 
 
 #### Komposition 2:
 
-![Architektur](https://th-koeln.sciebo.de/s/grU9xfMeDef3MK7)
+![Komposition 2](https://th-koeln.sciebo.de/s/grU9xfMeDef3MK7)
 
 Die zweite Komposition ist der ersten sehr ähnlich. Auch hier übernimmt jedes Device die Beantwortung einer vollständigen Umfrage. Der einzige Unterschied ist der Einsatz eines gemeinsamen Umfragen-Bildschirm. Dieser zeigt die Fragen an und entscheidet, welche Frage als nächstes beantwortet werden muss. Somit findet hier eine Synchronisation der Devices statt, da sie zu jeder Zeit dieselbe Frage parallel beantworten.
 
@@ -165,7 +165,7 @@ Der Survey Display könnte hier ein Raspberry Pi oder jedes andere Gerät sein, 
 
 #### Komposition 3:
 
-![Architektur](https://th-koeln.sciebo.de/s/ycoUi7hIt5zlNTX)
+![Komposition 3](https://th-koeln.sciebo.de/s/ycoUi7hIt5zlNTX)
 
 Diese Komposition veranschaulicht den Nutzen des gemeinsamen Speichers eines Contexts. Die Evaluations-Devices bearbeiten hier wieder eigenständig die gesamte Umfrage. Zusätzlich findet sich hier jedoch ein Bildschirm, auf welchem, zwischen den Devices, geteilte Informationen dargestellt werden können.
 
