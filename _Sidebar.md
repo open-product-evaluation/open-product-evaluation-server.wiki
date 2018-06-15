@@ -1,5 +1,8 @@
 * [[Home|Home]]
 * [[Anleitung|Anleitung]]
+    * [[Architektur & Softwarekomponenten|Architektur & Softwarekomponenten]]
+    * [[Subscriptions|Subscriptions]]
+    * [[Beispielkompositionen|Beispielkompositionen]]
 * [[Orga|Orga]]
     * [[GraphQL Tools|GraphQL Tools]]
 * [[Frameworks und Module|Frameworks und Module]]
