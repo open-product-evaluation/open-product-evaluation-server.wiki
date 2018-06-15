@@ -1,4 +1,5 @@
 * [[Home|Home]]
+* [[Anleitung|Anleitung]]
 * [[Orga|Orga]]
     * [[GraphQL Tools|GraphQL Tools]]
 * [[Frameworks und Module|Frameworks und Module]]
