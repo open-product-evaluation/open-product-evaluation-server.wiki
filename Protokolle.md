@@ -206,3 +206,65 @@ Todos:
   * Besprechen der Implementierungen
   * Übernahme in die Master Branch
   * Verteilung von Implementierungsaufgaben
+
+## 13.06
+
+Teilnehmer:
+- Anatol
+- Fabian
+- Dennis
+- Sascha
+
+Inhalte:
+- Anatol hat graphql-yoga mit mongoose / mongoldb gemacht
+- Fabian hat graphql-yoga mit Prisma gemacht
+  - Prisma macht gefühlt alles, lässt aber nicht viel Abwandlung zu
+  - Kann keine Interfaces (Allerdings gibt es einen Workaround)
+- Dennis hat graphql yoga mit Arango gemacht
+  - Hat extra UI, was recht positiv ist
+  - Mongodb auch, muss man aber extra installieren
+- Sascha hat sich mit Projektgrundlagen beschäftigt (Lint, NPM, Organisation)
+- Grundlagen von Sascha werden übernommen, Linter mit Einstellungen von Airbnb
+- 15.06. ist Stichtag für GraphQL Schema
+- Der Mittwoch darauf ist Besprechungstermin mit den Frontendgruppen
+
+## 15.06
+
+Teilnehmer:
+- Sascha
+- Anatol
+- Dennis
+
+Inhalte:
+- Besprechung zu Subscriptions
+  - Was brauchen wir und was setzen wir um?
+- Grundsätzliche Schemadiskussionen
+- Authorisierung
+  - Wir bleiben bei einem Schema
+  - Devices und User werden über JWT authorisiert
+
+## 20.06
+
+Teilnehmer:
+- Sascha
+- Anatol
+- Fabian
+- Dennis
+
+Inhalte
+- Erklärung der Setup Pullrequest
+- Vue Development im Subordner klappt nicht mit Default Projekt
+  - Entweder zwei verschiedene Ordner im Repository (Client / Server)
+  - Entwicklung im anderen Repository
+  - Komplett eigenes Setup im Server Subdirectory
+  - Wir machen zwei Repositories, weniger Aufwand und klappt schneller bis Tech Demo Tag
+- GraphQL Schema
+  - Images brauchen keine Zeitdaten (creationDate, lastUpdate)
+  - Url direkt in ImageData
+  - Elemente müssen noch deutlicher dokumentiert werden (Beispiel: Choicequestion)
+- Besprechen der Datenstrukturen / Seeds
+  - Seeds gehen erstmal so in Ordnung, Anpassen durch Dennis und Fabian, soweit notwendig
+- Aufgabenverteilung
+  - Adminfrontend (Sascha, Anatol)
+  - Backend (Dennis, Fabian)
+  - Arbeiten getrennt um schneller voran zu kommen)
