@@ -3,6 +3,7 @@
     * [[Architektur & Softwarekomponenten|Architektur und Softwarekomponenten]]
     * [[Subscriptions|Subscriptions]]
     * [[Beispielkompositionen|Beispielkompositionen]]
+    * [[Queries, Mutations & Subscriptions|Queries, Mutations und Subscriptions]]
 * [[Orga|Orga]]
     * [[GraphQL Tools|GraphQL Tools]]
 * [[Frameworks und Module|Frameworks und Module]]
