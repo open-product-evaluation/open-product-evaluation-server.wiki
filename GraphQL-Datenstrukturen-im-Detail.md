@@ -117,3 +117,21 @@ Für jeden Fragetypen finden sich zudem entsprechende, erweiterte Answer-Objekte
 
   ### _**RankingAnswer**_ _**:**_
   * **rankedItems** -> **[ID!]**  :  Sortiertes Array der Item-IDs, Null = Neutral / Unbeantwortet. (Reihenfolge = Bewertung, erstes Element = "bestes" Element)
+
+## _**Vote**_ _**:**_
+Eine Vote fasst alle Antworten eines Umfrageteilnehmers in einem Objekt zusammen. Zusätzlich beinhaltet es die Zuordnung zum Device, über welches die Antworten gegeben wurden und den Context, in welchem sich das Device zu dem Zeitpunkt befand:
+
+* **id** -> **ID!**  :  Einzigartige Identifikation.
+* **creationDate** -> **DateTime!** :  Erstellungsdatum des Votes.
+* **context** -> **ID**  :  Die ID des Contexts, in welchem das Vote-Objekt entstand. (Hier lediglich die ID und nicht das ganze Objekt, da dieses zum Zeitpunkt der Vote-Daten bereits gelöscht worden sein kann, jedoch eine Unterscheidung auch anhand der ID möglich ist)
+* **device** -> **ID**  :  Die ID des Devices, durch welches das Vote-Objekt entstand. (Hier lediglich die ID und nicht das ganze Objekt, da dieses zum Zeitpunkt der Vote-Daten bereits gelöscht worden sein kann, jedoch eine Unterscheidung auch anhand der ID möglich ist)
+* **answers** -> **[Answer!]!**  :  Alle Antworten des Teilnehmers.
+
+## _**Context**_ _**:**_
+Eine Vote fasst alle Antworten eines Umfrageteilnehmers in einem Objekt zusammen. Zusätzlich beinhaltet es die Zuordnung zum Device, über welches die Antworten gegeben wurden und den Context, in welchem sich das Device zu dem Zeitpunkt befand:
+
+* **id** -> **ID!**  :  Einzigartige Identifikation.
+* **creationDate** -> **DateTime!** :  Erstellungsdatum des Votes.
+* **context** -> **ID**  :  Die ID des Contexts, in welchem das Vote-Objekt entstand. (Hier lediglich die ID und nicht das ganze Objekt, da dieses zum Zeitpunkt der Vote-Daten bereits gelöscht worden sein kann, jedoch eine Unterscheidung auch anhand der ID möglich ist)
+* **device** -> **ID**  :  Die ID des Devices, durch welches das Vote-Objekt entstand. (Hier lediglich die ID und nicht das ganze Objekt, da dieses zum Zeitpunkt der Vote-Daten bereits gelöscht worden sein kann, jedoch eine Unterscheidung auch anhand der ID möglich ist)
+* **answers** -> **[Answer!]!**  :  Alle Antworten des Teilnehmers.
