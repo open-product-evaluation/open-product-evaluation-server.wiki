@@ -4,6 +4,8 @@ Hier werden zunächst alle grundlegenden Datentypen beschrieben, sowie die Sicht
 Jeder Datentyp besteht aus verschiedenen Attributen. Diese werden folgend aufgelistet und jeweils der Datentyp, sowie dessen Bedeutung erläutert. Steht hinter dem Datentyp ein Ausrufezeichen, so ist dieses Attribut auf jeden Fall vertreten, andernfalls kann es auch _**null**_ sein. _**[Datentyp!]**_ bedeutet, dass das gesamte Array _**null**_ sein kann, dessen Inhalt jedoch nicht, wohingegen _**[Datentyp]!**_ bedeutet, dass immer ein Array ausgegeben wird, dessen Inhalt jedoch _**null**_ sein kann.
 
 ### _**User**_ _**:**_
+Der User stellt einen Nutzer bzw. Umfragenersteller dar. Diese Datenstruktur ist vorwiegend für den Adminview relevant. Folgende Attribute sind hier zu beachten:
+
 * **id** -> **ID!**  :  Einzigartige Identifikation.
 * **creationDate** -> **DateTime!** :  Erstellungsdatum des Nutzeraccounts.
 * **lastUpdate** -> **DateTime!** :  Datum des letzten Nutzerupdates.
@@ -12,6 +14,8 @@ Jeder Datentyp besteht aus verschiedenen Attributen. Diese werden folgend aufgel
 * **email** -> **String!** :  Angegebene Email des Nutzers.
 
 ### _**Survey**_ _**:**_
+Die Survey stellt das Rohgerüst einer Umfrage dar. Sie wird von einem User im Adminview angelegt und Stück für Stück mit Questions (einzelnen Fragen) befüllt, bevor sie veröffentlicht, einem Context zugeordnet und von Devices beantwortet werden kann. Folgende Attribute sind hier zu beachten:
+
 * **id** -> **ID!**  :  Einzigartige Identifikation.
 * **creationDate** -> **DateTime!** :  Erstellungsdatum der Umfrage.
 * **lastUpdate** -> **DateTime!** :  Datum des letzten Umfragenupdates.
@@ -20,10 +24,10 @@ Jeder Datentyp besteht aus verschiedenen Attributen. Diese werden folgend aufgel
 * **description** -> **String!** :  Weitere Beschreibung der Umfrage (Kontext, Inhalt etc.).
 * **isPublic** -> **Boolean!**  :  Ist diese Umfrage für alle sichtbar? (Nur für den Ersteller wichtig)
 * **types** -> **[QuestionType!]** :  Alle Fragetypen, aus denen die Umfrage besteht.
-* **questions** -> **[Question!]** :  Datum des letzten Nutzerupdates.
-* **firstName** -> **String!** :  Vorname des Nutzers.
-* **lastName** -> **String!** :  Nachname des Nutzers.
-* **email** -> **String!** :  Angegebene Email des Nutzers.
+* **questions** -> **[Question!]** :  Die einzelnen Fragen der Umfrage.
+* **votes** -> **[Vote!]** :  Die bereits gesammelten Umfrageergebnisse.
+* **contexts** -> **[Context!]** :  Die Contexte, in welchen diese Umfrage läuft. (Nur für den Ersteller sichtbar)
+* **images** -> **[ImageData!]** :  Zusatzbilder, welche keiner Frage zugeteilt wurden, jedoch für die Survey wichtig sind. (z.B. Vorschaubilder für eine Auflistung, Bilder für Zusatzfunktionen eines Devices etc.). Diese sind mit Tags versehbar um eine Zuordnung zu gewährleisten.
 
 ## Queries: 
 ### _**users : [User!]**_
