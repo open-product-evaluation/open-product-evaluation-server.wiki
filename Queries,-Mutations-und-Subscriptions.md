@@ -65,6 +65,19 @@ Neben diesen, zwischen alle Fragetypen geteilten Attributen, finden sich jedoch 
   * **image** -> **ImageData**  :  Das Bild, welches die Auswahlmöglichkeit visuell repräsentiert.
   * **code** -> **String!**  :  Eine Kurzform des Labels, welche für die Zuordnung innerhalb einer Visualisierung genutzt werden kann.
 
+#### _**RegulatorQuestion**_ _**:**_
+* **min** -> **Float**  :  Die untere Grenze eines möglichen Ratings. (z.B. kleinster Wert des Sliders)
+* **max** -> **Float**  :  Die obere Grenze eines möglichen Ratings. (z.B. größter Wert des Sliders)
+* **stepSize** -> **Float**  :  Die Schrittgröße, welche die Antwortmöglichkeiten zwischen min und max eingrenzt.
+* **default** -> **Float**  :  Der Standardwert. (z.B. als Anfangszustand eines Sliders)
+* **labels** -> **[Label!]**  :  Markierungen, welche an einem Slider angezeigt werden sollen.
+
+  ##### _**Label**_ _**:**_
+  * **id** -> **ID!**  :  Einzigartige Identifikation.
+  * **label** -> **String**  :  Eine textliche Repräsentation der Auswahlmöglichkeit (z.B. "Finde ich gut", "Finde ich nicht gut")
+  * **image** -> **ImageData**  :  Das Bild, welches die Auswahlmöglichkeit visuell repräsentiert.
+  * **code** -> **String!**  :  Eine Kurzform des Labels, welche für die Zuordnung innerhalb einer Visualisierung genutzt werden kann.
+
 ## Queries: 
 ### _**users : [User!]**_
 * **Rollen** **:** User / Admin.
