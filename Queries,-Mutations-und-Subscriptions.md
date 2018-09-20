@@ -33,17 +33,31 @@ Die Survey stellt das Rohgerüst einer Umfrage dar. Sie wird von einem User im A
 Die Question stellt eine einzelne Frage innerhalb einer Survey dar. Sie wird von einem User im Adminview angelegt und Stück für Stück mit, Fragetyp abhängigen, Daten befüllt. Folgende Attribute sind hier zu beachten:
 
 * **id** -> **ID!**  :  Einzigartige Identifikation.
-* **creationDate** -> **DateTime!** :  Erstellungsdatum der Umfrage.
-* **lastUpdate** -> **DateTime!** :  Datum des letzten Umfragenupdates.
-* **creator** -> **User** :  Ersteller der Umfrage. (Nur für den Ersteller selbst und Admins sichtbar)
-* **title** -> **String!** :  Titel der Umfrage.
-* **description** -> **String!** :  Weitere Beschreibung der Umfrage (Kontext, Inhalt etc.).
-* **isPublic** -> **Boolean!**  :  Ist diese Umfrage für alle sichtbar? (Nur für den Ersteller wichtig)
-* **types** -> **[QuestionType!]** :  Alle Fragetypen, aus denen die Umfrage besteht.
-* **questions** -> **[Question!]** :  Die einzelnen Fragen der Umfrage.
-* **votes** -> **[Vote!]** :  Die bereits gesammelten Umfrageergebnisse.
-* **contexts** -> **[Context!]** :  Die Contexte, in welchen diese Umfrage läuft. (Nur für den Ersteller sichtbar)
-* **images** -> **[ImageData!]** :  Zusatzbilder, welche keiner Frage zugeteilt wurden, jedoch für die Survey wichtig sind. (z.B. Vorschaubilder für eine Auflistung, Bilder für Zusatzfunktionen eines Devices etc.). Diese sind mit Tags versehbar um eine Zuordnung zu gewährleisten.
+* **creationDate** -> **DateTime!** :  Erstellungsdatum der Frage.
+* **lastUpdate** -> **DateTime!** :  Datum des letzten Fragenupdates.
+* **type** -> **QuestionType!** :  Der Typ der Frage.
+  * **LIKE** :  Eine Frage, die nur mit "Gefällt  mir" (liked = true) oder "Neutral" (liked = false/null) beantwortet werden kann.
+  * **LIKEDISLIKE** :  Eine Frage, die mit "Gefällt  mir" (liked = true), "Gefällt mir nicht" (liked = false) oder "Neutral" (liked = null) beantwortet werden kann.
+  * **CHOICE** :  Eine Frage, bei der aus unterschiedliche vorgegebenen Antwortmöglichkeiten (Choices) eine ausgewählt wird.
+  * **REGULATOR** :  Eine Frage, bei der ein Rating mithilfe eines Schiebereglers (oder ähnlichen Objekten) gegeben wird.
+  * **FAVORITE** :  Eine Frage, bei der das Favorisierte Item (Bild) ausgewählt werden muss.
+  * **RANKING** :  Eine Frage, bei der die angebotenen Items (Bilder) in die favorisierte Reihenfolge gebracht werden müssen (von gut zu schlecht).
+* **items** -> **[Item!]** :  Die Items (Bilder), welche ein Device darstellen muss, und welche es innerhalb der Frage zu evaluieren gilt.
+* **value** -> **String** :  Der Fragetext / Die textliche Frage selbst. (z.B: "Mögen sie diesen Prototypen?")
+* **description** -> **String** :  Eine Erweiterung des Fragetextes, in welchem der Sachverhalt genauer erläutert werden kann, bzw. weitere Hintergrundinformationen gegeben werden können.
+
+Neben diesen, zwischen alle Fragetypen geteilten Attributen, finden sich jedoch in jeder Frage auch Fragetyp-spezifische Attribute:
+
+#### _**LikeQuestion**_ _**:**_
+* **likeIcon** -> **ImageData!**  :  Das Bild, welches als Like-Icon vom Umfragenersteller vorgegeben wurde. (Beschriftung, Bild-Url und Zusatzinformationen)
+
+#### _**LikeDislikeQuestion**_ _**:**_
+* **likeIcon** -> **ImageData!**  :  Das Bild, welches als Like-Icon vom Umfragenersteller vorgegeben wurde. (Beschriftung, Bild-Url und Zusatzinformationen)
+* **dislikeIcon** -> **ImageData!**  :  Das Bild, welches als Dislike-Icon vom Umfragenersteller vorgegeben wurde. (Beschriftung, Bild-Url und Zusatzinformationen)
+
+#### _**ChoiceQuestion**_ _**:**_
+* **choices** -> **[ChoiceDescription!]**  :  Eine Auswahlmöglichkeit dieser Frage. (Werden in einem späteren Abschnitt genauer erläutert)
+* **default** -> **ID**  :  Die ID der, vom Umfragenersteller vorgegebenen, Standardantwort. (Choice)
 
 ## Queries: 
 ### _**users : [User!]**_
