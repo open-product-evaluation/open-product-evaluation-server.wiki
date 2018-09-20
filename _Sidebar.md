@@ -1,6 +1,7 @@
 * [[Home|Home]]
 * [[Anleitung|Anleitung]]
     * [[Architektur & Softwarekomponenten|Architektur und Softwarekomponenten]]
+    * [[GraphQL-Datenstrukturen im Detail | GraphQL-Datenstrukturen im Detail]]
     * [[Queries, Mutations & Subscriptions|Queries, Mutations und Subscriptions]]
     * [[Subscriptions|Subscriptions]]
     * [[Beispielkompositionen|Beispielkompositionen]]
