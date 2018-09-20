@@ -29,6 +29,22 @@ Die Survey stellt das Rohgerüst einer Umfrage dar. Sie wird von einem User im A
 * **contexts** -> **[Context!]** :  Die Contexte, in welchen diese Umfrage läuft. (Nur für den Ersteller sichtbar)
 * **images** -> **[ImageData!]** :  Zusatzbilder, welche keiner Frage zugeteilt wurden, jedoch für die Survey wichtig sind. (z.B. Vorschaubilder für eine Auflistung, Bilder für Zusatzfunktionen eines Devices etc.). Diese sind mit Tags versehbar um eine Zuordnung zu gewährleisten.
 
+### _**Question**_ _**:**_
+Die Question stellt eine einzelne Frage innerhalb einer Survey dar. Sie wird von einem User im Adminview angelegt und Stück für Stück mit, Fragetyp abhängigen, Daten befüllt. Folgende Attribute sind hier zu beachten:
+
+* **id** -> **ID!**  :  Einzigartige Identifikation.
+* **creationDate** -> **DateTime!** :  Erstellungsdatum der Umfrage.
+* **lastUpdate** -> **DateTime!** :  Datum des letzten Umfragenupdates.
+* **creator** -> **User** :  Ersteller der Umfrage. (Nur für den Ersteller selbst und Admins sichtbar)
+* **title** -> **String!** :  Titel der Umfrage.
+* **description** -> **String!** :  Weitere Beschreibung der Umfrage (Kontext, Inhalt etc.).
+* **isPublic** -> **Boolean!**  :  Ist diese Umfrage für alle sichtbar? (Nur für den Ersteller wichtig)
+* **types** -> **[QuestionType!]** :  Alle Fragetypen, aus denen die Umfrage besteht.
+* **questions** -> **[Question!]** :  Die einzelnen Fragen der Umfrage.
+* **votes** -> **[Vote!]** :  Die bereits gesammelten Umfrageergebnisse.
+* **contexts** -> **[Context!]** :  Die Contexte, in welchen diese Umfrage läuft. (Nur für den Ersteller sichtbar)
+* **images** -> **[ImageData!]** :  Zusatzbilder, welche keiner Frage zugeteilt wurden, jedoch für die Survey wichtig sind. (z.B. Vorschaubilder für eine Auflistung, Bilder für Zusatzfunktionen eines Devices etc.). Diese sind mit Tags versehbar um eine Zuordnung zu gewährleisten.
+
 ## Queries: 
 ### _**users : [User!]**_
 * **Rollen** **:** User / Admin.
