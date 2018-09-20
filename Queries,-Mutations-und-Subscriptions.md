@@ -29,6 +29,15 @@ Die Survey stellt das Rohgerüst einer Umfrage dar. Sie wird von einem User im A
 * **contexts** -> **[Context!]** :  Die Contexte, in welchen diese Umfrage läuft. (Nur für den Ersteller sichtbar)
 * **images** -> **[ImageData!]** :  Zusatzbilder, welche keiner Frage zugeteilt wurden, jedoch für die Survey wichtig sind. (z.B. Vorschaubilder für eine Auflistung, Bilder für Zusatzfunktionen eines Devices etc.). Diese sind mit Tags versehbar um eine Zuordnung zu gewährleisten.
 
+  ##### _**ImageData**_ _**:**_
+  * **id** -> **ID!**  :  Einzigartige Identifikation.
+  * **creationDate** -> **DateTime!** :  Erstellungsdatum des Bildes.
+  * **name** -> **String!**  :  Name des Bildes.
+  * **type** -> **String!**  :  Der Mimetype des Bildes.
+  * **hash** -> **String!**  :  Der Hash-Wert des Bildes. (ein Teil der URL um das Bild zu bekommen)
+  * **tags** -> **[String!]**  :  Ein Array von Tags, welche zur Identifikation des Bildes genutzt werden können.
+  * **url** -> **String!**  :  Die URL, unter welcher das Bild heruntergeladen werden kann.
+
 ### _**Question**_ _**:**_
 Die Question stellt eine einzelne Frage innerhalb einer Survey dar. Sie wird von einem User im Adminview angelegt und Stück für Stück mit, Fragetyp abhängigen, Daten befüllt. Folgende Attribute sind hier zu beachten:
 
@@ -43,8 +52,13 @@ Die Question stellt eine einzelne Frage innerhalb einer Survey dar. Sie wird von
   * **FAVORITE** :  Eine Frage, bei der das Favorisierte Item (Bild) ausgewählt werden muss.
   * **RANKING** :  Eine Frage, bei der die angebotenen Items (Bilder) in die favorisierte Reihenfolge gebracht werden müssen (von gut zu schlecht).
 * **items** -> **[Item!]** :  Die Items (Bilder), welche ein Device darstellen muss, und welche es innerhalb der Frage zu evaluieren gilt.
-* **value** -> **String** :  Der Fragetext / Die textliche Frage selbst. (z.B: "Mögen sie diesen Prototypen?")
+* **value** -> **String** :  Der Fragetext / Die textliche Frage selbst. (z.B. "Mögen sie diesen Prototypen?")
 * **description** -> **String** :  Eine Erweiterung des Fragetextes, in welchem der Sachverhalt genauer erläutert werden kann, bzw. weitere Hintergrundinformationen gegeben werden können.
+
+  ##### _**Item**_ _**:**_
+  * **id** -> **ID!**  :  Einzigartige Identifikation.
+  * **label** -> **String**  :  Die Beschriftung eines Items (z.B. "Erster Prototyp der UI")
+  * **image** -> **ImageData**  :  Ein Bild das dargestellt und evaluiert werden soll.
 
 Neben diesen, zwischen alle Fragetypen geteilten Attributen, finden sich jedoch in jeder Frage auch Fragetyp-spezifische Attribute:
 
@@ -74,9 +88,12 @@ Neben diesen, zwischen alle Fragetypen geteilten Attributen, finden sich jedoch 
 
   ##### _**Label**_ _**:**_
   * **id** -> **ID!**  :  Einzigartige Identifikation.
-  * **label** -> **String**  :  Eine textliche Repräsentation der Auswahlmöglichkeit (z.B. "Finde ich gut", "Finde ich nicht gut")
-  * **image** -> **ImageData**  :  Das Bild, welches die Auswahlmöglichkeit visuell repräsentiert.
-  * **code** -> **String!**  :  Eine Kurzform des Labels, welche für die Zuordnung innerhalb einer Visualisierung genutzt werden kann.
+  * **label** -> **String**  :  Die schriftliche Form der Markierung. (z.B. "Finde ich gut", "Finde ich nicht gut")
+  * **image** -> **ImageData**  :  Die bildhafte Form der Markierung.
+  * **value** -> **Float**  :  Der Wert, an dem die Markierung platziert werden soll.
+
+#### _**FavoriteQuestion & RankingQuestion**_ _**:**_
+Diese beiden Fragetypen benötigen keine weiteren Attribute, da sie vollständig mit den vorhandenen Items arbeiten.
 
 ## Queries: 
 ### _**users : [User!]**_
