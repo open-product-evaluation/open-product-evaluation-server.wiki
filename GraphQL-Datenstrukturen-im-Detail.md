@@ -92,27 +92,28 @@ Neben diesen, zwischen alle Fragetypen geteilten Attributen, finden sich jedoch 
   ### _**FavoriteQuestion & RankingQuestion**_ _**:**_
   Diese beiden Fragetypen benötigen keine weiteren Attribute, da sie vollständig mit den vorhandenen Items arbeiten.
 
-## _**Survey**_ _**:**_
-Die Survey stellt das Rohgerüst einer Umfrage dar. Sie wird von einem User im Adminview angelegt und Stück für Stück mit Questions (einzelnen Fragen) befüllt, bevor sie veröffentlicht, einem Context zugeordnet und von Devices beantwortet werden kann. Folgende Attribute sind hier zu beachten:
+## _**Answer**_ _**:**_
+Eine Answer stellt die Beantwortung einer Frage dar. Sie wird von Umfrageteilnehmern mithilfe eines Devices erstellt und an das Backend übergeben, wo sie solange gespeichert wird, bis sämtliche Fragen einer Umfrage beantwortet wurden. Bei der Beantwortung der letzten Frage wird automatisch ein Vote-Objekt erstellt und innerhalb der Survey persistiert:
 
-* **id** -> **ID!**  :  Einzigartige Identifikation.
-* **creationDate** -> **DateTime!** :  Erstellungsdatum der Umfrage.
-* **lastUpdate** -> **DateTime!** :  Datum des letzten Umfragenupdates.
-* **creator** -> **User** :  Ersteller der Umfrage. (Nur für den Ersteller selbst und Admins sichtbar)
-* **title** -> **String!** :  Titel der Umfrage.
-* **description** -> **String!** :  Weitere Beschreibung der Umfrage (Kontext, Inhalt etc.).
-* **isPublic** -> **Boolean!**  :  Ist diese Umfrage für alle sichtbar? (Nur für den Ersteller wichtig)
-* **types** -> **[QuestionType!]** :  Alle Fragetypen, aus denen die Umfrage besteht.
-* **questions** -> **[Question!]** :  Die einzelnen Fragen der Umfrage.
-* **votes** -> **[Vote!]** :  Die bereits gesammelten Umfrageergebnisse.
-* **contexts** -> **[Context!]** :  Die Contexte, in welchen diese Umfrage läuft. (Nur für den Ersteller sichtbar)
-* **images** -> **[ImageData!]** :  Zusatzbilder, welche keiner Frage zugeteilt wurden, jedoch für die Survey wichtig sind. (z.B. Vorschaubilder für eine Auflistung, Bilder für Zusatzfunktionen eines Devices etc.). Diese sind mit Tags versehbar um eine Zuordnung zu gewährleisten.
+* **question** -> **ID!**  :  Die ID der Frage, zu welcher diese Antwort gegeben wurde.
 
-  ### _**ImageData**_ _**:**_
-  * **id** -> **ID!**  :  Einzigartige Identifikation.
-  * **creationDate** -> **DateTime!** :  Erstellungsdatum des Bildes.
-  * **name** -> **String!**  :  Name des Bildes.
-  * **type** -> **String!**  :  Der Mimetype des Bildes.
-  * **hash** -> **String!**  :  Der Hash-Wert des Bildes. (ein Teil der URL um das Bild zu bekommen)
-  * **tags** -> **[String!]**  :  Ein Array von Tags, welche zur Identifikation des Bildes genutzt werden können.
-  * **url** -> **String!**  :  Die URL, unter welcher das Bild heruntergeladen werden kann.
+Für jeden Fragetypen finden sich zudem entsprechende, erweiterte Answer-Objekte:
+
+  ### _**LikeAnswer**_ _**:**_
+  * **liked** -> **Boolean**  :  True = "Gefällt mir", False oder Null = Neutral / Unbeantwortet.
+
+  ### _**LikeDislikeAnswer**_ _**:**_
+  * **liked** -> **Boolean**  :  True = "Gefällt mir", False = "Gefällt mir nicht.", Null = Neutral / Unbeantwortet.
+
+  ### _**ChoiceAnswer**_ _**:**_
+  * **choice** -> **ID**  :  ID der gewählten Auswahlmöglichkeit (Choice), Null = Neutral / Unbeantwortet.
+
+  ### _**RegulatorAnswer**_ _**:**_
+  * **rating** -> **Float**  :  Wert zwischen min und max welcher mit der stepSize konform ist, Null = Neutral / Unbeantwortet.
+  * **normalized** -> **Float**  :  Normalisierte Form des ratings. (Vorwiegend für Visualisierungen / Auswertungen)
+
+  ### _**FavoriteAnswer**_ _**:**_
+  * **favoriteItem** -> **ID**  :  ID des favorisierten Items, Null = Neutral / Unbeantwortet.
+
+  ### _**RankingAnswer**_ _**:**_
+  * **rankedItems** -> **[ID!]**  :  Sortiertes Array der Item-IDs, Null = Neutral / Unbeantwortet. (Reihenfolge = Bewertung, erstes Element = "bestes" Element)
