@@ -2,6 +2,8 @@ In diesem Dokument werden zunächst alle wichtigen Architekur- und Softwarekompo
 
 * [[Architektur & Softwarekomponenten|Architektur & Softwarekomponenten]]
 
+* [[GraphQL-Datenstrukturen im Detail|GraphQL-Datenstrukturen im Detail]]
+
 * [[Subscriptions|Subscriptions]]
 
 * [[Beispielkompositionen|Beispielkompositionen]]
