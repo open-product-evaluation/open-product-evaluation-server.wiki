@@ -29,7 +29,7 @@ Die Survey stellt das Rohgerüst einer Umfrage dar. Sie wird von einem User im A
 * **contexts** -> **[Context!]** :  Die Contexte, in welchen diese Umfrage läuft. (Nur für den Ersteller sichtbar)
 * **images** -> **[ImageData!]** :  Zusatzbilder, welche keiner Frage zugeteilt wurden, jedoch für die Survey wichtig sind. (z.B. Vorschaubilder für eine Auflistung, Bilder für Zusatzfunktionen eines Devices etc.). Diese sind mit Tags versehbar um eine Zuordnung zu gewährleisten.
 
-  ##### _**ImageData**_ _**:**_
+  #### _**ImageData**_ _**:**_
   * **id** -> **ID!**  :  Einzigartige Identifikation.
   * **creationDate** -> **DateTime!** :  Erstellungsdatum des Bildes.
   * **name** -> **String!**  :  Name des Bildes.
@@ -62,38 +62,38 @@ Die Question stellt eine einzelne Frage innerhalb einer Survey dar. Sie wird von
 
 Neben diesen, zwischen alle Fragetypen geteilten Attributen, finden sich jedoch in jeder Frage auch Fragetyp-spezifische Attribute:
 
-#### _**LikeQuestion**_ _**:**_
-* **likeIcon** -> **ImageData!**  :  Das Bild, welches als Like-Icon vom Umfragenersteller vorgegeben wurde. (Beschriftung, Bild-Url und Zusatzinformationen)
+  #### _**LikeQuestion**_ _**:**_
+  * **likeIcon** -> **ImageData!**  :  Das Bild, welches als Like-Icon vom Umfragenersteller vorgegeben wurde. (Beschriftung, Bild-Url und Zusatzinformationen)
 
-#### _**LikeDislikeQuestion**_ _**:**_
-* **likeIcon** -> **ImageData!**  :  Das Bild, welches als Like-Icon vom Umfragenersteller vorgegeben wurde. (Beschriftung, Bild-Url und Zusatzinformationen)
-* **dislikeIcon** -> **ImageData!**  :  Das Bild, welches als Dislike-Icon vom Umfragenersteller vorgegeben wurde. (Beschriftung, Bild-Url und Zusatzinformationen)
+  #### _**LikeDislikeQuestion**_ _**:**_
+  * **likeIcon** -> **ImageData!**  :  Das Bild, welches als Like-Icon vom Umfragenersteller vorgegeben wurde. (Beschriftung, Bild-Url und Zusatzinformationen)
+  * **dislikeIcon** -> **ImageData!**  :  Das Bild, welches als Dislike-Icon vom Umfragenersteller vorgegeben wurde. (Beschriftung, Bild-Url und Zusatzinformationen)
 
-#### _**ChoiceQuestion**_ _**:**_
-* **choices** -> **[ChoiceDescription!]**  :  Eine Auswahlmöglichkeit dieser Frage. (Werden in einem späteren Abschnitt genauer erläutert)
-* **default** -> **ID**  :  Die ID der, vom Umfragenersteller vorgegebenen, Standardantwort. (Choice)
+  #### _**ChoiceQuestion**_ _**:**_
+  * **choices** -> **[ChoiceDescription!]**  :  Eine Auswahlmöglichkeit dieser Frage. (Werden in einem späteren Abschnitt genauer erläutert)
+  * **default** -> **ID**  :  Die ID der, vom Umfragenersteller vorgegebenen, Standardantwort. (Choice)
 
-  ##### _**ChoiceDescription**_ _**:**_
-  * **id** -> **ID!**  :  Einzigartige Identifikation.
-  * **label** -> **String**  :  Eine textliche Repräsentation der Auswahlmöglichkeit (z.B. "Finde ich gut", "Finde ich nicht gut")
-  * **image** -> **ImageData**  :  Das Bild, welches die Auswahlmöglichkeit visuell repräsentiert.
-  * **code** -> **String!**  :  Eine Kurzform des Labels, welche für die Zuordnung innerhalb einer Visualisierung genutzt werden kann.
+    ##### _**ChoiceDescription**_ _**:**_
+    * **id** -> **ID!**  :  Einzigartige Identifikation.
+    * **label** -> **String**  :  Eine textliche Repräsentation der Auswahlmöglichkeit (z.B. "Finde ich gut", "Finde ich nicht gut")
+    * **image** -> **ImageData**  :  Das Bild, welches die Auswahlmöglichkeit visuell repräsentiert.
+    * **code** -> **String!**  :  Eine Kurzform des Labels, welche für die Zuordnung innerhalb einer Visualisierung genutzt werden kann.
 
-#### _**RegulatorQuestion**_ _**:**_
-* **min** -> **Float**  :  Die untere Grenze eines möglichen Ratings. (z.B. kleinster Wert des Sliders)
-* **max** -> **Float**  :  Die obere Grenze eines möglichen Ratings. (z.B. größter Wert des Sliders)
-* **stepSize** -> **Float**  :  Die Schrittgröße, welche die Antwortmöglichkeiten zwischen min und max eingrenzt.
-* **default** -> **Float**  :  Der Standardwert. (z.B. als Anfangszustand eines Sliders)
-* **labels** -> **[Label!]**  :  Markierungen, welche an einem Slider angezeigt werden sollen.
+  #### _**RegulatorQuestion**_ _**:**_
+  * **min** -> **Float**  :  Die untere Grenze eines möglichen Ratings. (z.B. kleinster Wert des Sliders)
+  * **max** -> **Float**  :  Die obere Grenze eines möglichen Ratings. (z.B. größter Wert des Sliders)
+  * **stepSize** -> **Float**  :  Die Schrittgröße, welche die Antwortmöglichkeiten zwischen min und max eingrenzt.
+  * **default** -> **Float**  :  Der Standardwert. (z.B. als Anfangszustand eines Sliders)
+  * **labels** -> **[Label!]**  :  Markierungen, welche an einem Slider angezeigt werden sollen.
 
-  ##### _**Label**_ _**:**_
-  * **id** -> **ID!**  :  Einzigartige Identifikation.
-  * **label** -> **String**  :  Die schriftliche Form der Markierung. (z.B. "Finde ich gut", "Finde ich nicht gut")
-  * **image** -> **ImageData**  :  Die bildhafte Form der Markierung.
-  * **value** -> **Float**  :  Der Wert, an dem die Markierung platziert werden soll.
+    ##### _**Label**_ _**:**_
+    * **id** -> **ID!**  :  Einzigartige Identifikation.
+    * **label** -> **String**  :  Die schriftliche Form der Markierung. (z.B. "Finde ich gut", "Finde ich nicht gut")
+    * **image** -> **ImageData**  :  Die bildhafte Form der Markierung.
+    * **value** -> **Float**  :  Der Wert, an dem die Markierung platziert werden soll.
 
-#### _**FavoriteQuestion & RankingQuestion**_ _**:**_
-Diese beiden Fragetypen benötigen keine weiteren Attribute, da sie vollständig mit den vorhandenen Items arbeiten.
+  #### _**FavoriteQuestion & RankingQuestion**_ _**:**_
+  Diese beiden Fragetypen benötigen keine weiteren Attribute, da sie vollständig mit den vorhandenen Items arbeiten.
 
 ## Queries: 
 ### _**users : [User!]**_
