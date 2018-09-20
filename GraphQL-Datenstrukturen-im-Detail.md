@@ -145,7 +145,7 @@ Ein Context stellt einen Endpunkt einer Umfrage dar. Ihm kann über das AdminVie
   * **value** -> **String!**  :  Der eigentliche Wert, welcher gespeichert wurde.
 
 ## _**Device**_ _**:**_
-Ein Device ist ein Gerät, welches der Beantwortung einer Umfrage dient. Dieses verbindet sich mit einem Context, um an dessen aktive Survey zu gelangen. Devices können von unterschiedlichster Natur sein (siehe ).Ein Device setzt sich aus folgenden Attributen zusammen:
+Ein Device ist ein Gerät, welches der Beantwortung einer Umfrage dient. Dieses verbindet sich mit einem Context, um an dessen aktive Survey zu gelangen. Devices können von unterschiedlichster Natur sein (siehe [[Architektur & Softwarekomponenten|Architektur und Softwarekomponenten]] oder [[Beispielkompositionen|Beispielkompositionen]]).Ein Device setzt sich aus folgenden Attributen zusammen:
 
 * **id** -> **ID!**  :  Einzigartige Identifikation.
 * **creationDate** -> **DateTime!** :  Erstellungsdatum des Contexts.
