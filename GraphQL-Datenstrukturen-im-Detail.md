@@ -128,10 +128,31 @@ Eine Vote fasst alle Antworten eines Umfrageteilnehmers in einem Objekt zusammen
 * **answers** -> **[Answer!]!**  :  Alle Antworten des Teilnehmers.
 
 ## _**Context**_ _**:**_
-Eine Vote fasst alle Antworten eines Umfrageteilnehmers in einem Objekt zusammen. Zusätzlich beinhaltet es die Zuordnung zum Device, über welches die Antworten gegeben wurden und den Context, in welchem sich das Device zu dem Zeitpunkt befand:
+Ein Context stellt einen Endpunkt einer Umfrage dar. Ihm kann über das AdminView eine Umfrage zugeteilt werden und Devices haben die Möglichkeit sich mit dem Context zu verbinden, um die zugeteilte Umfrage zu beantworten. Er ist also das Bindeglied zwischen Devices und Surveys. Ein Context kann als Örtliche (z.B. "Forum Gummersbach") oder institutionelle Eingrenzung (z.B. "Firma XYZ") gesehen werden. So ist eine Umfrage zur selben Zeit in mehreren Contexten beantwortbar, wobei diese Abgrenzungen zusätzlich bei einer späteren Auswertung der Votes berücksichtigt werden kann. Weiterhin kann innerhalb von jedem Context ein eigener Zustand erstellt und verwaltet werden (States), sodass auch zugehörige Devices die Möglichkeit erhalten, untereinander zu kommunizieren. Ein Context setzt sich aus folgenden Attributen zusammen:
 
 * **id** -> **ID!**  :  Einzigartige Identifikation.
-* **creationDate** -> **DateTime!** :  Erstellungsdatum des Votes.
-* **context** -> **ID**  :  Die ID des Contexts, in welchem das Vote-Objekt entstand. (Hier lediglich die ID und nicht das ganze Objekt, da dieses zum Zeitpunkt der Vote-Daten bereits gelöscht worden sein kann, jedoch eine Unterscheidung auch anhand der ID möglich ist)
-* **device** -> **ID**  :  Die ID des Devices, durch welches das Vote-Objekt entstand. (Hier lediglich die ID und nicht das ganze Objekt, da dieses zum Zeitpunkt der Vote-Daten bereits gelöscht worden sein kann, jedoch eine Unterscheidung auch anhand der ID möglich ist)
-* **answers** -> **[Answer!]!**  :  Alle Antworten des Teilnehmers.
+* **creationDate** -> **DateTime!** :  Erstellungsdatum des Contexts.
+* **lastUpdate** -> **DateTime!** :  Datum des letzten Contextupdates.
+* **activeQuestion** -> **Question** :  Sollen mehrere Device zeitgleich die selben Fragen beantworten, so kann dieses Attribut von einem "Steuerdevice" genutzt werden, um die jeweils aktive Frage vorzugeben. (Eine Änderung dieses Attributs kann von den anderen Devices dann über eine updateContext-Subscription bemerkt werden, sodass diese darauf reagieren können)
+* **activeSurvey** -> **Survey** :  Die aktive Umfrage, welche dem Context zugeordnet wurde und welche Devices beantworten sollen.
+* **owners** -> **[User!]** :  Ein Kontext kann mehreren Nutzern (User) zugeordnet werden, sodass sie diesen über das AdminView bearbeiten können. (z.B. Zuteilung zu einer neuen Umfrage)
+* **devices** -> **[Device!]**  :  Alle Devices, welche sich zu dem Zeitpunkt in dem Context befinden.
+* **name** -> **String!** :  Der Name des Contexts. (z.B. für eine Identifikation im AdminView)
+* **states** -> **[State!]** :  Ein Array von Key-Value Paaren, welche den aktuellen Zustand (State) des Contexts darstellen und über welche unterschiedliche Devices miteinander kommunizieren können.
+
+  ### _**State**_ _**:**_
+  * **key** -> **String!**  :  Der Key, unter welchem ein Wert erreichbar ist.
+  * **value** -> **String!**  :  Der eigentliche Wert, welcher gespeichert wurde.
+
+## _**Device**_ _**:**_
+Ein Device ist ein Gerät, welches der Beantwortung einer Umfrage dient. Dieses verbindet sich mit einem Context, um an dessen aktive Survey zu gelangen. Devices können von unterschiedlichster Natur sein (siehe ).Ein Device setzt sich aus folgenden Attributen zusammen:
+
+* **id** -> **ID!**  :  Einzigartige Identifikation.
+* **creationDate** -> **DateTime!** :  Erstellungsdatum des Contexts.
+* **lastUpdate** -> **DateTime!** :  Datum des letzten Contextupdates.
+* **activeQuestion** -> **Question** :  Sollen mehrere Device zeitgleich die selben Fragen beantworten, so kann dieses Attribut von einem "Steuerdevice" genutzt werden, um die jeweils aktive Frage vorzugeben. (Eine Änderung dieses Attributs kann von den anderen Devices dann über eine updateContext-Subscription bemerkt werden, sodass diese darauf reagieren können)
+* **activeSurvey** -> **Survey** :  Die aktive Umfrage, welche dem Context zugeordnet wurde und welche Devices beantworten sollen.
+* **owners** -> **[User!]** :  Ein Kontext kann mehreren Nutzern (User) zugeordnet werden, sodass sie diesen über das AdminView bearbeiten können. (z.B. Zuteilung zu einer neuen Umfrage)
+* **devices** -> **[Device!]**  :  Alle Devices, welche sich zu dem Zeitpunkt in dem Context befinden.
+* **name** -> **String!** :  Der Name des Contexts. (z.B. für eine Identifikation im AdminView)
+* **states** -> **[State!]** :  Ein Array von Key-Value Paaren, welche den aktuellen Zustand (State) des Contexts darstellen und über welche unterschiedliche Devices miteinander kommunizieren können.
