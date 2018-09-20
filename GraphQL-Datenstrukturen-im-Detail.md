@@ -145,14 +145,11 @@ Ein Context stellt einen Endpunkt einer Umfrage dar. Ihm kann über das AdminVie
   * **value** -> **String!**  :  Der eigentliche Wert, welcher gespeichert wurde.
 
 ## _**Device**_ _**:**_
-Ein Device ist ein Gerät, welches der Beantwortung einer Umfrage dient. Dieses verbindet sich mit einem Context, um an dessen aktive Survey zu gelangen. Devices können von unterschiedlichster Natur sein (siehe [[Architektur & Softwarekomponenten|Architektur und Softwarekomponenten]] oder [[Beispielkompositionen|Beispielkompositionen]]).Ein Device setzt sich aus folgenden Attributen zusammen:
+Ein Device ist ein Gerät, welches der Beantwortung einer Umfrage dient. Dieses verbindet sich mit einem Context, um an dessen aktive Survey zu gelangen. Devices können von unterschiedlichster Natur sein (siehe [[Architektur & Softwarekomponenten|Architektur und Softwarekomponenten]] oder [[Beispielkompositionen|Beispielkompositionen]]). Ein Device setzt sich aus folgenden Attributen zusammen:
 
 * **id** -> **ID!**  :  Einzigartige Identifikation.
-* **creationDate** -> **DateTime!** :  Erstellungsdatum des Contexts.
-* **lastUpdate** -> **DateTime!** :  Datum des letzten Contextupdates.
-* **activeQuestion** -> **Question** :  Sollen mehrere Device zeitgleich die selben Fragen beantworten, so kann dieses Attribut von einem "Steuerdevice" genutzt werden, um die jeweils aktive Frage vorzugeben. (Eine Änderung dieses Attributs kann von den anderen Devices dann über eine updateContext-Subscription bemerkt werden, sodass diese darauf reagieren können)
-* **activeSurvey** -> **Survey** :  Die aktive Umfrage, welche dem Context zugeordnet wurde und welche Devices beantworten sollen.
-* **owners** -> **[User!]** :  Ein Kontext kann mehreren Nutzern (User) zugeordnet werden, sodass sie diesen über das AdminView bearbeiten können. (z.B. Zuteilung zu einer neuen Umfrage)
-* **devices** -> **[Device!]**  :  Alle Devices, welche sich zu dem Zeitpunkt in dem Context befinden.
-* **name** -> **String!** :  Der Name des Contexts. (z.B. für eine Identifikation im AdminView)
-* **states** -> **[State!]** :  Ein Array von Key-Value Paaren, welche den aktuellen Zustand (State) des Contexts darstellen und über welche unterschiedliche Devices miteinander kommunizieren können.
+* **creationDate** -> **DateTime!** :  Erstellungsdatum des Devices.
+* **lastUpdate** -> **DateTime!** :  Datum des letzten Deviceupdates.
+* **owners** -> **[User!]** :  Ein Device kann mehreren Nutzern (User) zugeordnet werden, sodass sie dieses über das AdminView bearbeiten können. (z.B. Zuteilung zu einem neuen Context)
+* **context** -> **Context**  :  Der Context, in welchem sich das Device momentan befindet.
+* **name** -> **String!** :  Der Name des Devices. (z.B. für eine Identifikation im AdminView, falls das Device mindestens einem Nutzer zugeteilt wurde)
