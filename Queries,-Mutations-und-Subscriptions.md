@@ -59,6 +59,12 @@ Neben diesen, zwischen alle Fragetypen geteilten Attributen, finden sich jedoch 
 * **choices** -> **[ChoiceDescription!]**  :  Eine Auswahlmöglichkeit dieser Frage. (Werden in einem späteren Abschnitt genauer erläutert)
 * **default** -> **ID**  :  Die ID der, vom Umfragenersteller vorgegebenen, Standardantwort. (Choice)
 
+  ##### _**ChoiceDescription**_ _**:**_
+  * **id** -> **ID!**  :  Einzigartige Identifikation.
+  * **label** -> **String**  :  Eine textliche Repräsentation der Auswahlmöglichkeit (z.B. "Finde ich gut", "Finde ich nicht gut")
+  * **image** -> **ImageData**  :  Das Bild, welches die Auswahlmöglichkeit visuell repräsentiert.
+  * **code** -> **String!**  :  Eine Kurzform des Labels, welche für die Zuordnung innerhalb einer Visualisierung genutzt werden kann.
+
 ## Queries: 
 ### _**users : [User!]**_
 * **Rollen** **:** User / Admin.
