@@ -27,7 +27,7 @@
     * _**password**_ -> _**String!**_ : Passwort für den Nutzeraccount.
 * **Payload** **:**
   * _**UserUpdatePayload!**_
-    * _**user**_ -> _**User!**_ : Das erstellte User-Objekt.
+    * _**user**_ -> _**User!**_ : Das aktualisierte User-Objekt.
 
 ## _**deleteUser(userID : ID!) : UserDeletePayload!**_
 * **Rollen** **:** User / Admin.
@@ -69,7 +69,7 @@
 ## _**updateSurvey(data : SurveyUpdateInput!, surveyID : ID!) : SurveyUpdatePayload!**_
 * **Rollen** **:** User / Admin.
 * **Funktion** **:** Aktualisiert die Grundattribute einer Umfrage. (z.B. isPublic von false auf true)
-* **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt.
+* **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder die Umfrage nicht gefunden wurde.
   * _**Standard User**_  : Darf lediglich eine eigene Umfrage bearbeiten.
 * **Input** **:**
   * _**surveyID**_ -> _**ID!**_ : ID der Survey, welche bearbeitet werden soll.
@@ -80,12 +80,12 @@
     * _**questions**_ -> _**[ID!]**_ : Aktualisierung der Reihenfolge der Fragen innerhalb dieser Umfrage. Die Position der ID einer Frage in diesem Array bestimmt dessen Position in der Umfrage. (Es dürfen und können keine neuen Fragen über dieses Attribut hinzugefügt werden, dafür ist die createQuestion-Mutation)
 * **Payload** **:**
   * _**SurveyUpdatePayload!**_
-    * _**survey**_ -> _**Survey!**_ : Das erstellte Umfragen-Objekt.
+    * _**survey**_ -> _**Survey!**_ : Das aktualisierte Umfragen-Objekt.
 
 ## _**deleteSurvey(surveyID : ID!) : SurveyDeletePayload!**_
 * **Rollen** **:** User / Admin.
 * **Funktion** **:** Löscht die gewünschte Umfrage.
-* **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder der Nutzer nicht gefunden wurde.
+* **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder die Umfrage nicht gefunden wurde.
   * _**Standard User**_  : Darf lediglich eine eigene Umfragen löschen.
 * **Input** **:**
   * _**surveyID**_ -> _**ID!**_ : Die ID der Umfrage, welche gelöscht werden soll.
@@ -107,15 +107,74 @@
   * _**BonusImageCreatePayload!**_
     * _**image**_ -> _**ImageData!**_ : Das erstellte Bild Daten-Objekt.
 
-## _**updateImage(data : ImageUpdateInput!, imageID : ID!) : ImageUpdatePayload!**_
+## _**updateBonusImage(data : BonusImageUpdateInput!, imageID : ID!) : BonusImageUpdatePayload!**_
 * **Rollen** **:** User / Admin.
 * **Funktion** **:** Aktualisiert das gewünschte Bild Daten-Objekt.
-* **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt.
+* **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder das Bild nicht gefunden wurde.
   * _**Standard User**_  : Darf lediglich ein eigenes Bild bearbeiten.
 * **Input** **:**
   * _**imageID**_ -> _**ID!**_ : ID des Bildes, welches bearbeitet werden soll.
-  * _**data**_ -> _**ImageUpdateInput!**_
+  * _**data**_ -> _**BonusImageUpdateInput!**_
      * _**tags**_ -> _**[String!]**_ : Ein Array von Tags, über welche die gewünschten Verwendungszwecke des Bildes identifizierbar sind. (z.B. "preview")
 * **Payload** **:**
-  * _**ImageUpdatePayload!**_
-    * _**image**_ -> _**ImageData!**_ : Das erstellte Bild Daten-Objekt.
+  * _**BonusImageUpdatePayload!**_
+    * _**image**_ -> _**ImageData!**_ : Das aktualisierte Bild Daten-Objekt.
+
+## _**deleteBonusImage(imageID : ID!) : BonusImageDeletePayload!**_
+* **Rollen** **:** User / Admin.
+* **Funktion** **:** Löscht das gewünschte Bild Daten-Objekt.
+* **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder das Bild nicht gefunden wurde.
+  * _**Standard User**_  : Darf lediglich eigene Bilder löschen.
+* **Input** **:**
+  * _**imageID**_ -> _**ID!**_ : Die ID des Bildes, welches gelöscht werden soll.
+* **Payload** **:**
+  * _**BonusImageDeletePayload!**_
+    * _**success**_ -> _**Boolean!**_ : Gibt Auskunft darüber, ob der Löschvorgang erfolgreich war.
+
+## _**createQuestion(data : QuestionCreateInput!) : QuestionCreatePayload!**_
+* **Rollen** **:** User / Admin.
+* **Funktion** **:** Erstellt eine neue Frage und fügt diese einer Umfrage hinzu.
+* **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder die Umfrage nicht gefunden wurde.
+  * _**Standard User**_  : Darf Fragen lediglich einer eigenen Umfrage hinzufügen.
+* **Input** **:**
+  * _**data**_ -> _**QuestionCreateInput!**_
+    * _**surveyID**_ -> _**ID!**_ : ID der Umfrage, welcher die Frage hinzugefügt werden soll.
+    * _**value**_ -> _**String**_ : Der Fragetext / Die textliche Frage selbst. (z.B. "Mögen sie diesen Prototypen?")
+    * _**description**_ -> _**String**_ : Eine Erweiterung des Fragetextes, in welchem der Sachverhalt genauer erläutert werden kann, bzw. weitere Hintergrundinformationen gegeben werden können.
+    * _**type**_ -> _**QuestionType!**_ : Der Typ der Frage.
+* **Payload** **:**
+  * _**QuestionCreatePayload!**_
+    * _**question**_ -> _**Question!**_ : Das erstellte Frage-Objekt.
+
+## _**updateQuestion(data : QuestionUpdateInput!, questionID : ID!) : QuestionUpdatePayload!**_
+* **Rollen** **:** User / Admin.
+* **Funktion** **:** Aktualisiert das gewünschte Frage-Objekt.
+* **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder die Frage nicht gefunden wurde.
+  * _**Standard User**_  : Darf lediglich eine eigene Frage bearbeiten.
+* **Input** **:**
+  * _**questionID**_ -> _**ID!**_ : ID der Frage, welche bearbeitet werden soll.
+  * _**data**_ -> _**QuestionUpdateInput!**_
+    * _**value**_ -> _**String**_ :  Der Fragetext / Die textliche Frage selbst. (z.B. "Mögen sie diesen Prototypen?")
+    * _**description**_ -> _**String**_ :  Eine Erweiterung des Fragetextes, in welchem der Sachverhalt genauer erläutert werden kann, bzw. weitere Hintergrundinformationen gegeben werden können.
+    * _**type**_ -> _**QuestionType**_ :  Der Typ der Frage.
+    * _**stepSize**_ -> _**Float**_ :  Die Schrittgröße, welche die Antwortmöglichkeiten zwischen min und max eingrenzt. (Für Regulator-Questions)
+    * _**min**_ -> _**Float**_ :  Die untere Grenze eines möglichen Ratings. (z.B. kleinster Wert des Sliders, für Regulator-Questions)
+    * _**max**_ -> _**Float**_ :  Die obere Grenze eines möglichen Ratings. (z.B. kleinster Wert des Sliders, für Regulator-Questions)
+    * _**regulatorDefault**_ -> _**Float**_ :  Der Standardwert. (z.B. als Anfangszustand eines Sliders, für Regulator-Questions)
+    * _**choiceDefault**_ -> _**ID**_ :  Die ID der, vom Umfragenersteller vorgegebenen, Standardantwort. (Für Choice-Questions)
+    * _**likeIcon**_ -> _**Upload**_ :  Das Bild, welches als Like-Icon vom Umfragenersteller vorgegeben wird. (Hier der Multipart-Upload, für Like- und LikeDislike-Questions)
+    * _**dislikeIcon**_ -> _**Upload**_ :  Das Bild, welches als Dislike-Icon vom Umfragenersteller vorgegeben wird. (Hier der Multipart-Upload, für LikeDislike-Questions)
+* **Payload** **:**
+  * _**QuestionUpdatePayload!**_
+    * _**question**_ -> _**Question!**_ : Das aktualisierte Frage-Objekt.
+
+## _**deleteQuestion(questionID : ID!) : QuestionDeletePayload!**_
+* **Rollen** **:** User / Admin.
+* **Funktion** **:** Löscht das gewünschte Frage-Objekt.
+* **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder die Frage nicht gefunden wurde.
+  * _**Standard User**_  : Darf lediglich eigene Fragen löschen.
+* **Input** **:**
+  * _**questionID**_ -> _**ID!**_ : Die ID der Frage, welche gelöscht werden soll.
+* **Payload** **:**
+  * _**QuestionDeletePayload!**_
+    * _**success**_ -> _**Boolean!**_ : Gibt Auskunft darüber, ob der Löschvorgang erfolgreich war.
