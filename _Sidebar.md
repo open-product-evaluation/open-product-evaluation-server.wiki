@@ -3,6 +3,7 @@
     * [[Architektur & Softwarekomponenten|Architektur und Softwarekomponenten]]
     * [[GraphQL-Datenstrukturen im Detail | GraphQL-Datenstrukturen im Detail]]
     * [[Queries, Mutations & Subscriptions|Queries, Mutations und Subscriptions]]
+    * [[Mutations|Mutations]]
     * [[Subscriptions|Subscriptions]]
     * [[Beispielkompositionen|Beispielkompositionen]]
 * [[Orga|Orga]]
