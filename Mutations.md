@@ -321,7 +321,7 @@
 * **Rollen** **:** User / Admin, Device.
 * **Funktion** **:** Aktualisiert das gewünschte Context-Objekt.
 * **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder der Context nicht gefunden wurde.
-  * _**Standard User**_  : Darf lediglich Contexts bearbeiten, dessen "owner" er ist. Hier jedoch alle Attribute.
+  * _**Standard User**_  : Darf lediglich Contexts bearbeiten, deren "owner" er ist. Hier jedoch alle Attribute.
   * _**Device**_  : Darf lediglich das activeQuestion Attribut von dem Context bearbeiten, in welchem es sich befindet.
 * **Input** **:**
   * _**contextID**_ -> _**ID!**_ : ID des Contexts, welcher bearbeitet werden soll.
@@ -338,7 +338,7 @@
 * **Rollen** **:** User / Admin.
 * **Funktion** **:** Löscht das gewünschte Context-Objekt.
 * **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder der Context nicht gefunden wurde.
-  * _**Standard User**_  : Darf lediglich Contexts löschen, dessen "owner" er ist.
+  * _**Standard User**_  : Darf lediglich Contexts löschen, deren "owner" er ist.
 * **Input** **:**
   * _**contextID**_ -> _**ID!**_ : ID des Contexts, welcher gelöscht werden soll.
 * **Payload** **:**
@@ -365,7 +365,7 @@
 * **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder der Context oder State nicht gefunden wurde.
   * _**Device**_  : Darf lediglich States in Contexten bearbeiten, in denen es sich befindet.
 * **Input** **:**
-  * _**contextID**_ -> _**ID!**_ : ID des Contexts, dem der State hinzugefügt werden soll.
+  * _**contextID**_ -> _**ID!**_ : ID des Contexts, dessen State bearbeitet werden soll.
   * _**data**_ -> _**StateUpdateInput!**_
     * _**key**_ -> _**String**_ : Der Key, unter welchem der Wert, welcher bearbeitet werden soll, erreichbar ist.
     * _**value**_ -> _**String**_ : Der eigentliche Wert, welcher bearbeitet werden soll.
@@ -377,7 +377,7 @@
 * **Rollen** **:** Device.
 * **Funktion** **:** Löscht das gewünschte State-Objekt.
 * **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder der Context nicht gefunden wurde.
-  * _**Device**_  : Darf lediglich Contexts löschen, dessen "owner" er ist.
+  * _**Device**_  : Darf lediglich Contexts löschen, deren "owner" er ist.
 * **Input** **:**
   * _**contextID**_ -> _**ID!**_ : ID des Contexts, welcher gelöscht werden soll.
   * _**data**_ -> _**StateDeleteInput!**_ : ID des Contexts, welcher gelöscht werden soll.
@@ -385,3 +385,61 @@
 * **Payload** **:**
   * _**ContextDeletePayload!**_
     * _**success**_ -> _**Boolean!**_ : Gibt Auskunft darüber, ob der Löschvorgang erfolgreich war.
+
+## _**createDevice(data : DeviceCreateInput!) : DeviceCreatePayload!**_
+* **Rollen** **:** Device.
+* **Funktion** **:** Erstellt ein neues Device.
+* **Error** **:** 
+* **Input** **:**
+  * _**data**_ -> _**DeviceCreateInput!**_
+    * _**name**_ -> _**String!**_ : Der Name des Device. (Vorwiegend für eine Wiedererkennung im AdminView, falls das Device einem oder mehreren Nutzern zugeordnet wird und auch diese es bearbeiten können)
+* **Payload** **:**
+  * _**StateCreatePayload!**_
+    * _**device**_ -> _**Device!**_ : Das erstellte Device-Objekt.
+    * _**token**_ -> _**String!**_ : Ein JWT, welches zur Identifikation gilt und im Authorization-Header jedes Aufrufs mitgeschickt werden muss ("Authorization": "Bearer <JWT>").
+
+## _**updateDevice(data : DeviceUpdateInput!, deviceID : ID!) : DeviceUpdatePayload!**_
+* **Rollen** **:** Device, User / Admin.
+* **Funktion** **:** Aktualisiert das gewünschte Device-Objekt.
+* **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder das Device nicht gefunden wurde.
+  * _**Device**_  : Darf lediglich das eigene Device-Objekt bearbeiten.
+  * _**Standard User**_  : Darf lediglich Devices bearbeiten, deren "owner" er ist.
+* **Input** **:**
+  * _**deviceID**_ -> _**ID!**_ : ID des Devices, welches bearbeitet werden soll.
+  * _**data**_ -> _**DeviceUpdateInput!**_
+    * _**name**_ -> _**String**_ : Der Name des Device. (Vorwiegend für eine Wiedererkennung im AdminView, falls das Device einem oder mehreren Nutzern zugeordnet wird und auch diese es bearbeiten können)
+    * _**context**_ -> _**ID**_ : Die ID des Contexts, welchem das Device zugeordnet werden soll.
+     * _**owners**_ -> _**[ID!]**_ : Ein Array von User-IDs, welche anschließend zu Besitzern des Devices ernannt werden und dieses nun bearbeiten können.
+* **Payload** **:**
+  * _**DeviceUpdatePayload!**_
+    * _**device**_ -> _**Device!**_ : Das aktualisierte Device-Objekt.
+
+## _**deleteDevice(deviceID : ID!) : DeviceDeletePayload!**_
+* **Rollen** **:** Device, User / Admin.
+* **Funktion** **:** Löscht das gewünschte Device-Objekt.
+* **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder das Device nicht gefunden wurde.
+  * _**Device**_  : Darf lediglich das eigene Device-Objekt löschen.
+  * _**Standard User**_  : Darf lediglich Devices löschen, deren "owner" er ist.
+* **Input** **:**
+  * _**deviceID**_ -> _**ID!**_ : ID des Devices, welches gelöscht werden soll.
+* **Payload** **:**
+  * _**DeviceDeletePayload!**_
+    * _**success**_ -> _**Boolean!**_ : Gibt Auskunft darüber, ob der Löschvorgang erfolgreich war.
+
+## _**createAnswer(data : AnswerCreateInput!) : AnswerCreatePayload!**_
+* **Rollen** **:** Device.
+* **Funktion** **:** Erstellt die Antwort auf eine Frage einer Umfrage.
+* **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder das Device nicht gefunden wurde.
+  * _**Device**_  : Darf lediglich auf Umfragen antworten, welche als activeSurvey dem Context zugeordnet wurden, in welchem sich das Device befindet.
+* **Input** **:**
+  * _**data**_ -> _**AnswerCreateInput!**_
+    * _**questionID**_ -> _**ID!**_ : Die ID der Frage, welche beantwortet wird.
+    * _**favoriteItem**_ -> _**ID**_ : Die ID des favorisierten Items. (Nur falls Frage vom Typ "FavoriteQuestion")
+    * _**liked**_ -> _**Boolean**_ : Antwort auf "Like-" oder "LikeDislikeQuestion".
+    * _**choice**_ -> _**ID**_ : Die ID der ausgewählten Choice. (Nur falls Frage vom Typ "ChoiceQuestion")
+    * _**rankedItems**_ -> _**[ID!]**_ : Die sortierten IDs der Items, welche es zu evaluieren galt. (Nur falls Frage vom Typ "RankingQuestion")
+    * _**rating**_ -> _**Float**_ : Der ausgewählte Wert zwischen min und max, welcher mit der stepSize konform ist. (Nur falls Frage vom Typ "RegulatorQuestion")
+* **Payload** **:**
+  * _**AnswerCreatePayload!**_
+    * _**answer**_ -> _**Answer!**_ : Das erstellte Answer-Objekt.
+    * _**voteCreated**_ -> _**Boolean!**_ : Gibt Auskunft darüber, ob durch diese Antwort bereits ein Vote erstellt wurde. (Antworten werden auf dem Server gecached und nachdem alle Fragen von einem Device beantwortet wurden hierzu ein Vote-Objekt erstellt. Das "voteCreated"-Attribut dient somit als vergewisserung für das Device, dass alle Antworten gegeben wurden. Es sollte jedoch stets selbst verfolgen, welche bereits gegeben wurden und welche ggf. noch fehlen.)
