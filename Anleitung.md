@@ -4,10 +4,6 @@ In diesem Dokument werden zunächst alle wichtigen Architekur- und Softwarekompo
 
 * [[GraphQL-Datenstrukturen im Detail|GraphQL-Datenstrukturen im Detail]]
 
-* [[Queries|Queries]]
-
-* [[Mutations|Mutations]]
-
-* [[Subscriptions|Subscriptions]]
+* [[Queries, Mutations & Subscriptions|Queries, Mutations und Subscriptions]]
 
 * [[Beispielkompositionen|Beispielkompositionen]]
