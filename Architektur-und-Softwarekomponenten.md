@@ -1,6 +1,6 @@
 Auf dem folgenden Bild wird die angedachte Architektur des Systems visualisiert. Anschließend werden die darin enthaltenen Bestandteile genauer erläutert, sowie die wichtigsten Softwarekomponenten beschrieben. Da viele der Elemente miteinander im Bezug stehen, kann es vorkommen, dass auf noch nicht beschriebene Elemente verwiesen wird. Auftretende Fragen sollten sich jedoch nach dem Lesen des vollständigen Dokuments selbst beantworten.
 
-![Architektur](https://th-koeln.sciebo.de/s/oRE2C8Zi7WVtvIa/download)
+![Architektur](files/Architektur.png "Architektur")
 
 ## Adminview:
 Die Adminview stellt eine Frontend-Implementierung des Backends dar. Hier können die Einstellungen für das Backend über den Browser durchgeführt werden. Dazu zählen:
