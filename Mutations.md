@@ -219,3 +219,85 @@
 * **Payload** **:**
   * _**ItemDeletePayload!**_
     * _**success**_ -> _**Boolean!**_ : Gibt Auskunft darüber, ob der Löschvorgang erfolgreich war.
+
+## _**createItem(data : ItemCreateInput!, questionID : ID!) : ItemCreatePayload!**_
+* **Rollen** **:** User / Admin.
+* **Funktion** **:** Erstellt ein neues Item und fügt dieses einer Frage hinzu.
+* **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder die Frage nicht gefunden wurde.
+  * _**Standard User**_  : Darf Items lediglich einer eigenen Frage hinzufügen.
+* **Input** **:**
+  * _**questionID**_ -> _**ID!**_ : ID der Frage, welcher das neue Item hinzugefügt werden soll.
+  * _**data**_ -> _**ItemCreateInput!**_
+    * _**image**_ -> _**Upload**_ : Multipart-Upload des Bildes, welches zu dem Item zugeordnet werden soll.
+    * _**label**_ -> _**String**_ : Die Beschriftung eines Items (z.B. "Erster Prototyp der UI")
+* **Payload** **:**
+  * _**ItemCreatePayload!**_
+    * _**item**_ -> _**Item!**_ : Das erstellte Item-Objekt.
+
+## _**updateItem(data : ItemUpdateInput!, questionID : ID!, itemID : ID!) : ItemUpdatePayload!**_
+* **Rollen** **:** User / Admin.
+* **Funktion** **:** Aktualisiert das gewünschte Item-Objekt.
+* **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder die Frage oder das Item nicht gefunden wurde.
+  * _**Standard User**_  : Darf lediglich ein Item einer eigenen Frage bearbeiten.
+* **Input** **:**
+  * _**questionID**_ -> _**ID!**_ : ID der Frage, in welcher sich das Item befindet.
+  * _**itemID**_ -> _**ID!**_ : ID des Items, welches bearbeitet werden soll.
+  * _**data**_ -> _**ItemUpdateInput!**_
+    * _**image**_ -> _**Upload**_ : Multipart-Upload des Bildes, welches zu dem Item zugeordnet werden soll.
+    * _**label**_ -> _**String**_ : Die Beschriftung eines Items (z.B. "Erster Prototyp der UI")
+* **Payload** **:**
+  * _**ItemUpdatePayload!**_
+    * _**item**_ -> _**Item!**_ : Das erstellte Item-Objekt.
+
+## _**deleteItem(questionID : ID!, itemID : ID!) : ItemDeletePayload!**_
+* **Rollen** **:** User / Admin.
+* **Funktion** **:** Löscht das gewünschte Item-Objekt.
+* **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder die Frage oder das Item nicht gefunden wurde.
+  * _**Standard User**_  : Darf lediglich eigene Items löschen.
+* **Input** **:**
+  * _**questionID**_ -> _**ID!**_ : ID der Frage, in welcher sich das Item befindet.
+  * _**itemID**_ -> _**ID!**_ : ID des Items, welches gelöscht werden soll.
+* **Payload** **:**
+  * _**ItemDeletePayload!**_
+    * _**success**_ -> _**Boolean!**_ : Gibt Auskunft darüber, ob der Löschvorgang erfolgreich war.
+
+## _**createItem(data : ItemCreateInput!, questionID : ID!) : ItemCreatePayload!**_
+* **Rollen** **:** User / Admin.
+* **Funktion** **:** Erstellt ein neues Item und fügt dieses einer Frage hinzu.
+* **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder die Frage nicht gefunden wurde.
+  * _**Standard User**_  : Darf Items lediglich einer eigenen Frage hinzufügen.
+* **Input** **:**
+  * _**questionID**_ -> _**ID!**_ : ID der Frage, welcher das neue Item hinzugefügt werden soll.
+  * _**data**_ -> _**ItemCreateInput!**_
+    * _**image**_ -> _**Upload**_ : Multipart-Upload des Bildes, welches zu dem Item zugeordnet werden soll.
+    * _**label**_ -> _**String**_ : Die Beschriftung eines Items (z.B. "Erster Prototyp der UI")
+* **Payload** **:**
+  * _**ItemCreatePayload!**_
+    * _**item**_ -> _**Item!**_ : Das erstellte Item-Objekt.
+
+## _**updateItem(data : ItemUpdateInput!, questionID : ID!, itemID : ID!) : ItemUpdatePayload!**_
+* **Rollen** **:** User / Admin.
+* **Funktion** **:** Aktualisiert das gewünschte Item-Objekt.
+* **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder die Frage oder das Item nicht gefunden wurde.
+  * _**Standard User**_  : Darf lediglich ein Item einer eigenen Frage bearbeiten.
+* **Input** **:**
+  * _**questionID**_ -> _**ID!**_ : ID der Frage, in welcher sich das Item befindet.
+  * _**itemID**_ -> _**ID!**_ : ID des Items, welches bearbeitet werden soll.
+  * _**data**_ -> _**ItemUpdateInput!**_
+    * _**image**_ -> _**Upload**_ : Multipart-Upload des Bildes, welches zu dem Item zugeordnet werden soll.
+    * _**label**_ -> _**String**_ : Die Beschriftung eines Items (z.B. "Erster Prototyp der UI")
+* **Payload** **:**
+  * _**ItemUpdatePayload!**_
+    * _**item**_ -> _**Item!**_ : Das erstellte Item-Objekt.
+
+## _**deleteItem(questionID : ID!, itemID : ID!) : ItemDeletePayload!**_
+* **Rollen** **:** User / Admin.
+* **Funktion** **:** Löscht das gewünschte Item-Objekt.
+* **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder die Frage oder das Item nicht gefunden wurde.
+  * _**Standard User**_  : Darf lediglich eigene Items löschen.
+* **Input** **:**
+  * _**questionID**_ -> _**ID!**_ : ID der Frage, in welcher sich das Item befindet.
+  * _**itemID**_ -> _**ID!**_ : ID des Items, welches gelöscht werden soll.
+* **Payload** **:**
+  * _**ItemDeletePayload!**_
+    * _**success**_ -> _**Boolean!**_ : Gibt Auskunft darüber, ob der Löschvorgang erfolgreich war.
