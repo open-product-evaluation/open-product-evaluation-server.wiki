@@ -1,10 +1,9 @@
-## _**users : [User!]**_
-* **Rollen** **:** User / Admin.
-* **Funktion** **:** Gibt eine Liste von Nutzern aus.
-  * _Standard User_  _:_ Gibt lediglich den eigenen Datensatz zurück.
-  * _Admin_ _:_ Gibt alle angemeldeten User-Datensätze zurück.
-* **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt.
+## _**createUser(data : UserCreateInput!) : UserCreatePayload!**_
+* **Rollen** **:** Keine. (Zukünftiger User)
+* **Funktion** **:** Erstellt einen User. (Kann anschließend Umfragen erstellen und Verwalten)
+* **Error** **:**  Wirft einen Error wenn Email bereits vergeben ist.
 * **Input** **:**
+  * _userID : ID!_ _:_ Die Identifikation des angeforderten Nutzers.
 * **Payload** **:**
   * _[User!]_ _:_ Liste von Nutzern oder null.
     
