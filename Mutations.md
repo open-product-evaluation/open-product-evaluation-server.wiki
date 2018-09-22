@@ -188,7 +188,7 @@
   * _**questionID**_ -> _**ID!**_ : ID der Frage, welcher das neue Item hinzugefügt werden soll.
   * _**data**_ -> _**ItemCreateInput!**_
     * _**image**_ -> _**Upload**_ : Multipart-Upload des Bildes, welches zu dem Item zugeordnet werden soll.
-    * _**label**_ -> _**String**_ : Die Beschriftung eines Items (z.B. "Erster Prototyp der UI")
+    * _**label**_ -> _**String**_ : Die Beschriftung des Items (z.B. "Erster Prototyp der UI")
 * **Payload** **:**
   * _**ItemCreatePayload!**_
     * _**item**_ -> _**Item!**_ : Das erstellte Item-Objekt.
@@ -203,7 +203,7 @@
   * _**itemID**_ -> _**ID!**_ : ID des Items, welches bearbeitet werden soll.
   * _**data**_ -> _**ItemUpdateInput!**_
     * _**image**_ -> _**Upload**_ : Multipart-Upload des Bildes, welches zu dem Item zugeordnet werden soll.
-    * _**label**_ -> _**String**_ : Die Beschriftung eines Items (z.B. "Erster Prototyp der UI")
+    * _**label**_ -> _**String**_ : Die Beschriftung des Items (z.B. "Erster Prototyp der UI")
 * **Payload** **:**
   * _**ItemUpdatePayload!**_
     * _**item**_ -> _**Item!**_ : Das erstellte Item-Objekt.
@@ -220,84 +220,88 @@
   * _**ItemDeletePayload!**_
     * _**success**_ -> _**Boolean!**_ : Gibt Auskunft darüber, ob der Löschvorgang erfolgreich war.
 
-## _**createItem(data : ItemCreateInput!, questionID : ID!) : ItemCreatePayload!**_
+## _**createLabel(data : LabelCreateInput!, questionID : ID!) : LabelCreatePayload!**_
 * **Rollen** **:** User / Admin.
-* **Funktion** **:** Erstellt ein neues Item und fügt dieses einer Frage hinzu.
+* **Funktion** **:** Erstellt ein neues Label und fügt dieses einer Frage hinzu.
 * **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder die Frage nicht gefunden wurde.
-  * _**Standard User**_  : Darf Items lediglich einer eigenen Frage hinzufügen.
+  * _**Standard User**_  : Darf Labels lediglich einer eigenen Frage hinzufügen.
 * **Input** **:**
-  * _**questionID**_ -> _**ID!**_ : ID der Frage, welcher das neue Item hinzugefügt werden soll.
-  * _**data**_ -> _**ItemCreateInput!**_
-    * _**image**_ -> _**Upload**_ : Multipart-Upload des Bildes, welches zu dem Item zugeordnet werden soll.
-    * _**label**_ -> _**String**_ : Die Beschriftung eines Items (z.B. "Erster Prototyp der UI")
+  * _**questionID**_ -> _**ID!**_ : ID der Frage, welcher das neue Label hinzugefügt werden soll.
+  * _**data**_ -> _**LabelCreateInput!**_
+    * _**image**_ -> _**Upload**_ : Multipart-Upload des Bildes, welches zu dem Label zugeordnet werden soll.
+    * _**label**_ -> _**String**_ : Die schriftliche Form der Markierung. (z.B. "Finde ich gut", "Finde ich nicht gut")
+    * _**value**_ -> _**Float**_ : Der Wert, an dem die Markierung platziert werden soll.
 * **Payload** **:**
-  * _**ItemCreatePayload!**_
-    * _**item**_ -> _**Item!**_ : Das erstellte Item-Objekt.
+  * _**LabelCreatePayload!**_
+    * _**label**_ -> _**Label!**_ : Das erstellte Label-Objekt.
 
-## _**updateItem(data : ItemUpdateInput!, questionID : ID!, itemID : ID!) : ItemUpdatePayload!**_
+## _**updateLabel(data : LabelUpdateInput!, questionID : ID!, labelID : ID!) : LabelUpdatePayload!**_
 * **Rollen** **:** User / Admin.
-* **Funktion** **:** Aktualisiert das gewünschte Item-Objekt.
-* **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder die Frage oder das Item nicht gefunden wurde.
-  * _**Standard User**_  : Darf lediglich ein Item einer eigenen Frage bearbeiten.
+* **Funktion** **:** Aktualisiert das gewünschte Label-Objekt.
+* **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder die Frage oder das Lebl nicht gefunden wurde.
+  * _**Standard User**_  : Darf lediglich ein Label einer eigenen Frage bearbeiten.
 * **Input** **:**
-  * _**questionID**_ -> _**ID!**_ : ID der Frage, in welcher sich das Item befindet.
-  * _**itemID**_ -> _**ID!**_ : ID des Items, welches bearbeitet werden soll.
-  * _**data**_ -> _**ItemUpdateInput!**_
+  * _**questionID**_ -> _**ID!**_ : ID der Frage, in welcher sich das Label befindet.
+  * _**labelID**_ -> _**ID!**_ : ID des Labels, welches bearbeitet werden soll.
+  * _**data**_ -> _**LabelUpdateInput!**_
     * _**image**_ -> _**Upload**_ : Multipart-Upload des Bildes, welches zu dem Item zugeordnet werden soll.
-    * _**label**_ -> _**String**_ : Die Beschriftung eines Items (z.B. "Erster Prototyp der UI")
+    * _**label**_ -> _**String**_ : Die schriftliche Form der Markierung. (z.B. "Finde ich gut", "Finde ich nicht gut")
+    * _**value**_ -> _**Float**_ : Der Wert, an dem die Markierung platziert werden soll.
 * **Payload** **:**
-  * _**ItemUpdatePayload!**_
-    * _**item**_ -> _**Item!**_ : Das erstellte Item-Objekt.
+  * _**LabelUpdatePayload!**_
+    * _**label**_ -> _**Label!**_ : Das erstellte Item-Objekt.
 
-## _**deleteItem(questionID : ID!, itemID : ID!) : ItemDeletePayload!**_
+## _**deleteLabel(questionID : ID!, labelID : ID!) : LabelDeletePayload!**_
 * **Rollen** **:** User / Admin.
-* **Funktion** **:** Löscht das gewünschte Item-Objekt.
-* **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder die Frage oder das Item nicht gefunden wurde.
-  * _**Standard User**_  : Darf lediglich eigene Items löschen.
+* **Funktion** **:** Löscht das gewünschte Label-Objekt.
+* **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder die Frage oder das Label nicht gefunden wurde.
+  * _**Standard User**_  : Darf lediglich eigene Labels löschen.
 * **Input** **:**
-  * _**questionID**_ -> _**ID!**_ : ID der Frage, in welcher sich das Item befindet.
-  * _**itemID**_ -> _**ID!**_ : ID des Items, welches gelöscht werden soll.
+  * _**questionID**_ -> _**ID!**_ : ID der Frage, in welcher sich das Label befindet.
+  * _**labelID**_ -> _**ID!**_ : ID des Labels, welches gelöscht werden soll.
 * **Payload** **:**
-  * _**ItemDeletePayload!**_
+  * _**LabelDeletePayload!**_
     * _**success**_ -> _**Boolean!**_ : Gibt Auskunft darüber, ob der Löschvorgang erfolgreich war.
 
-## _**createItem(data : ItemCreateInput!, questionID : ID!) : ItemCreatePayload!**_
+## _**createChoice(data : ChoiceDescriptionCreateInput!, questionID : ID!) : ChoiceDescriptionCreatePayload!**_
 * **Rollen** **:** User / Admin.
-* **Funktion** **:** Erstellt ein neues Item und fügt dieses einer Frage hinzu.
+* **Funktion** **:** Erstellt eine neue Auswahlmöglichkeit (Choice) und fügt diese einer Frage hinzu.
 * **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder die Frage nicht gefunden wurde.
-  * _**Standard User**_  : Darf Items lediglich einer eigenen Frage hinzufügen.
+  * _**Standard User**_  : Darf Auswahlmöglichkeiten lediglich einer eigenen Frage hinzufügen.
 * **Input** **:**
-  * _**questionID**_ -> _**ID!**_ : ID der Frage, welcher das neue Item hinzugefügt werden soll.
-  * _**data**_ -> _**ItemCreateInput!**_
-    * _**image**_ -> _**Upload**_ : Multipart-Upload des Bildes, welches zu dem Item zugeordnet werden soll.
-    * _**label**_ -> _**String**_ : Die Beschriftung eines Items (z.B. "Erster Prototyp der UI")
+  * _**questionID**_ -> _**ID!**_ : ID der Frage, welcher die neue Auswahlmöglichkeit hinzugefügt werden soll.
+  * _**data**_ -> _**ChoiceDescriptionCreateInput!**_
+    * _**image**_ -> _**Upload**_ : Multipart-Upload des Bildes, welches zu der Auswahlmöglichkeit zugeordnet werden soll.
+    * _**label**_ -> _**String**_ : Eine textliche Repräsentation der Auswahlmöglichkeit (z.B. "Finde ich gut", "Finde ich nicht gut")
+    * _**code**_ -> _**String**_ : Eine Kurzform des Labels, welche für die Zuordnung innerhalb einer Visualisierung genutzt werden kann.
 * **Payload** **:**
-  * _**ItemCreatePayload!**_
-    * _**item**_ -> _**Item!**_ : Das erstellte Item-Objekt.
+  * _**ChoiceDescriptionCreatePayload!**_
+    * _**choice**_ -> _**ChoiceDescription!**_ : Das erstellte Choice-Objekt.
 
-## _**updateItem(data : ItemUpdateInput!, questionID : ID!, itemID : ID!) : ItemUpdatePayload!**_
+## _**updateChoice(data : ChoiceDescriptionUpdateInput!, questionID : ID!, choiceID : ID!) : ChoiceDescriptionUpdatePayload!**_
 * **Rollen** **:** User / Admin.
-* **Funktion** **:** Aktualisiert das gewünschte Item-Objekt.
-* **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder die Frage oder das Item nicht gefunden wurde.
-  * _**Standard User**_  : Darf lediglich ein Item einer eigenen Frage bearbeiten.
+* **Funktion** **:** Aktualisiert das gewünschte Choice-Objekt.
+* **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder die Frage oder die Auswahlmöglichkeit (Choice) nicht gefunden wurde.
+  * _**Standard User**_  : Darf lediglich eine Auswahlmöglichkeit einer eigenen Frage bearbeiten.
 * **Input** **:**
-  * _**questionID**_ -> _**ID!**_ : ID der Frage, in welcher sich das Item befindet.
-  * _**itemID**_ -> _**ID!**_ : ID des Items, welches bearbeitet werden soll.
-  * _**data**_ -> _**ItemUpdateInput!**_
-    * _**image**_ -> _**Upload**_ : Multipart-Upload des Bildes, welches zu dem Item zugeordnet werden soll.
-    * _**label**_ -> _**String**_ : Die Beschriftung eines Items (z.B. "Erster Prototyp der UI")
+  * _**questionID**_ -> _**ID!**_ : ID der Frage, in welcher sich die Auswahlmöglichkeit befindet.
+  * _**choiceID**_ -> _**ID!**_ : ID der Auswahlmöglichkeit, welche bearbeitet werden soll.
+  * _**data**_ -> _**ChoiceDescriptionUpdateInput!**_
+    * _**image**_ -> _**Upload**_ : Multipart-Upload des Bildes, welches zu der Auswahlmöglichkeit zugeordnet werden soll.
+    * _**label**_ -> _**String**_ : Eine textliche Repräsentation der Auswahlmöglichkeit (z.B. "Finde ich gut", "Finde ich nicht gut")
+    * _**code**_ -> _**String**_ : Eine Kurzform des Labels, welche für die Zuordnung innerhalb einer Visualisierung genutzt werden kann.
 * **Payload** **:**
-  * _**ItemUpdatePayload!**_
-    * _**item**_ -> _**Item!**_ : Das erstellte Item-Objekt.
+  * _**ChoiceDescriptionUpdatePayload!**_
+    * _**choice**_ -> _**ChoiceDescription!**_ : Das erstellte Choice-Objekt.
 
-## _**deleteItem(questionID : ID!, itemID : ID!) : ItemDeletePayload!**_
+## _**deleteChoice(questionID : ID!, choiceID : ID!) : ChoiceDescriptionDeletePayload!**_
 * **Rollen** **:** User / Admin.
-* **Funktion** **:** Löscht das gewünschte Item-Objekt.
-* **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder die Frage oder das Item nicht gefunden wurde.
-  * _**Standard User**_  : Darf lediglich eigene Items löschen.
+* **Funktion** **:** Löscht das gewünschte Choice-Objekt.
+* **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder die Frage oder die Auswahlmöglichkeit nicht gefunden wurde.
+  * _**Standard User**_  : Darf lediglich eigene Auswahlmöglichkeiten löschen.
 * **Input** **:**
-  * _**questionID**_ -> _**ID!**_ : ID der Frage, in welcher sich das Item befindet.
-  * _**itemID**_ -> _**ID!**_ : ID des Items, welches gelöscht werden soll.
+  * _**questionID**_ -> _**ID!**_ : ID der Frage, in welcher sich die Auswahlmöglichkeit befindet.
+  * _**choiceID**_ -> _**ID!**_ : ID der Auswahlmöglichkeit, welche gelöscht werden soll.
 * **Payload** **:**
-  * _**ItemDeletePayload!**_
+  * _**ChoiceDescriptionDeletePayload!**_
     * _**success**_ -> _**Boolean!**_ : Gibt Auskunft darüber, ob der Löschvorgang erfolgreich war.
