@@ -1,12 +1,12 @@
 ## _**users : [User!]**_
 * **Rollen** **:** User / Admin.
 * **Funktion** **:** Gibt eine Liste von Nutzern aus.
-  * _Standard User_  _:_ Gibt lediglich den eigenen Datensatz zurück.
-  * _Admin_ _:_ Gibt alle angemeldeten User-Datensätze zurück.
+  * **Standard User**  : Gibt lediglich den eigenen Datensatz zurück.
+  * **Admin** : Gibt alle angemeldeten User-Datensätze zurück.
 * **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt.
 * **Input** **:**
 * **Payload** **:**
-  * _[User!]_ _:_ Liste von Nutzern oder null.
+  * **[User!]** : Liste von Nutzern oder null.
     
 ## _**user(userID : ID!) : User!**_
 * **Rollen** **:** User / Admin.
