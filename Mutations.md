@@ -1,7 +1,4 @@
-Hier werden alle Queries, Mutations und Subscriptions genauer beschrieben. Jeder Abschnitt beginnt zudem mit einer genauen Erklärung der Funktion und der Voraussetzungen, gefolgt von den Attributen und deren Auswirkungen sowie Sichtbarkeiten. Anschließend findet eine vorwiegend chronologische Auflistung der, für eine bestimmte Rolle (Device, User / Admin (für den Adminview)), wichtigen Queries, Mutations und Subscriptions.
-
-## Queries: 
-### _**users : [User!]**_
+## _**users : [User!]**_
 * **Rollen** **:** User / Admin.
 * **Funktion** **:** Gibt eine Liste von Nutzern aus.
   * _Standard User_  _:_ Gibt lediglich den eigenen Datensatz zurück.
@@ -11,7 +8,7 @@ Hier werden alle Queries, Mutations und Subscriptions genauer beschrieben. Jeder
 * **Payload** **:**
   * _[User!]_ _:_ Liste von Nutzern oder null.
     
-### _**user(userID : ID!) : User!**_
+## _**user(userID : ID!) : User!**_
 * **Rollen** **:** User / Admin.
 * **Funktion** **:** Gibt den angeforderten Nutzer aus.
 * **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder der Nutzer nicht gefunden wurde.
@@ -20,7 +17,7 @@ Hier werden alle Queries, Mutations und Subscriptions genauer beschrieben. Jeder
 * **Payload** **:**
   * _User!_ _:_ Das angeforderte Nutzerobjekt.
 
-### _**surveys : [Survey!]**_
+## _**surveys : [Survey!]**_
 * **Rollen** **:** User / Admin.
 * **Funktion** **:** Gibt eine Liste von Umfragen aus.
   * _Standard User_  _:_ Gibt lediglich die eigenen Umfragen zurück.
@@ -30,7 +27,7 @@ Hier werden alle Queries, Mutations und Subscriptions genauer beschrieben. Jeder
 * **Payload** **:**
   * _[Survey!]_ _:_ Liste von Umfragen oder null.
 
-### _**survey(surveyID : ID!) : Survey!**_
+## _**survey(surveyID : ID!) : Survey!**_
 * **Rollen** **:** User / Admin.
 * **Funktion** **:** Gibt die angeforderte Umfrage aus.
 * **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder die Umfrage nicht gefunden wurde.
@@ -39,7 +36,7 @@ Hier werden alle Queries, Mutations und Subscriptions genauer beschrieben. Jeder
 * **Payload** **:**
   * _Survey!_ _:_ Das angeforderte Umfragenobjekt.
 
-### _**votes(surveyID : ID!) : [Vote!]**_
+## _**votes(surveyID : ID!) : [Vote!]**_
 * **Rollen** **:** User / Admin, Device.
 * **Funktion** **:** Gibt eine Liste aller Abstimmungen einer Umfrage aus.
 * **Error** **:** Wirft einen Error wenn die Berechtigung fehlt.
@@ -50,7 +47,7 @@ Hier werden alle Queries, Mutations und Subscriptions genauer beschrieben. Jeder
 * **Payload** **:**
   * _[Vote!]_ _:_ Liste von Abstimmungen oder null.
 
-### _**contexts(types : [QuestionType!]) : [Context!]**_
+## _**contexts(types : [QuestionType!]) : [Context!]**_
 * **Rollen** **:** User / Admin, Device.
 * **Funktion** **:** Gibt eine Liste von ggf. gefilterten Kontexten aus.
 * **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt.
@@ -59,7 +56,7 @@ Hier werden alle Queries, Mutations und Subscriptions genauer beschrieben. Jeder
 * **Payload** **:**
   * _[Context!]_ _:_ Liste von Kontexten oder null.
 
-### _**context(contextID : ID!) : Context!**_
+## _**context(contextID : ID!) : Context!**_
 * **Rollen** **:** User / Admin, Device.
 * **Funktion** **:** Gibt den angeforderten Kontext aus.
 * **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder die Umfrage nicht gefunden wurde.
@@ -68,7 +65,7 @@ Hier werden alle Queries, Mutations und Subscriptions genauer beschrieben. Jeder
 * **Payload** **:**
   * _Context!_ _:_ Das angeforderte Kontextobjekt.
 
-### _**state(contextID : ID!, key : String!) : State!**_
+## _**state(contextID : ID!, key : String!) : State!**_
 * **Rollen** **:** User / Admin, Device.
 * **Funktion** **:** Gibt den angeforderten State (Key-Value Paar) eines Kontexts aus.
 * **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder die Umfrage nicht gefunden wurde.
@@ -80,7 +77,7 @@ Hier werden alle Queries, Mutations und Subscriptions genauer beschrieben. Jeder
 * **Payload** **:**
   * _State!_ _:_ Das angeforderte Stateobjekt.
 
-### _**devices(userID : ID) : [Device!]**_
+## _**devices(userID : ID) : [Device!]**_
 * **Rollen** **:** User / Admin, Device.
 * **Funktion** **:** Gibt eine Liste von Devices aus (ggf. gefiltert nach Besitzer).
   * _Standard User_  _:_ Gibt alle Devices aus, welche dem Nutzer gehören.
@@ -91,7 +88,7 @@ Hier werden alle Queries, Mutations und Subscriptions genauer beschrieben. Jeder
 * **Payload** **:**
   * _[Device!]_ _:_ Liste von Devices oder null.
 
-### _**device(deviceID : ID!) : Device!**_
+## _**device(deviceID : ID!) : Device!**_
 * **Rollen** **:** User / Admin, Device.
 * **Funktion** **:** Gibt das angeforderte Device aus.
 * **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder die Umfrage nicht gefunden wurde.
