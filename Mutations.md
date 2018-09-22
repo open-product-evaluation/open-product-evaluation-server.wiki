@@ -92,3 +92,30 @@
 * **Payload** **:**
   * _**UserDeletePayload!**_
     * _**success**_ -> _**Boolean!**_ : Gibt Auskunft darüber, ob der Löschvorgang erfolgreich war.
+
+## _**createBonusImage(data : BonusImageCreateInput!, image : Upload!) : BonusImageCreatePayload!**_
+* **Rollen** **:** User / Admin.
+* **Funktion** **:** Fügt einer Umfrage ein Zusatzbild hinzu. (z.B. Vorschaubild)
+* **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt.
+  * _**Standard User**_  : Darf Bilder lediglich einer eigenen Umfrage hinzufügen.
+* **Input** **:**
+  * _**image**_ -> _**Upload!**_ : Ein Multipart-Upload des Bildes.
+  * _**data**_ -> _**BonusImageCreateInput!**_
+    * _**surveyID**_ -> _**ID!**_ : ID der Umfrage, welcher das Bild hinzugefügt werden soll.
+    * _**tags**_ -> _**[String!]**_ : Ein Array von Tags, über welche die gewünschten Verwendungszwecke des Bildes identifizierbar sind. (z.B. "preview")
+* **Payload** **:**
+  * _**BonusImageCreatePayload!**_
+    * _**image**_ -> _**ImageData!**_ : Das erstellte Bild Daten-Objekt.
+
+## _**updateImage(data : ImageUpdateInput!, imageID : ID!) : ImageUpdatePayload!**_
+* **Rollen** **:** User / Admin.
+* **Funktion** **:** Aktualisiert das gewünschte Bild Daten-Objekt.
+* **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt.
+  * _**Standard User**_  : Darf lediglich ein eigenes Bild bearbeiten.
+* **Input** **:**
+  * _**imageID**_ -> _**ID!**_ : ID des Bildes, welches bearbeitet werden soll.
+  * _**data**_ -> _**ImageUpdateInput!**_
+     * _**tags**_ -> _**[String!]**_ : Ein Array von Tags, über welche die gewünschten Verwendungszwecke des Bildes identifizierbar sind. (z.B. "preview")
+* **Payload** **:**
+  * _**ImageUpdatePayload!**_
+    * _**image**_ -> _**ImageData!**_ : Das erstellte Bild Daten-Objekt.
