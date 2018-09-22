@@ -442,4 +442,4 @@
 * **Payload** **:**
   * _**AnswerCreatePayload!**_
     * _**answer**_ -> _**Answer!**_ : Das erstellte Answer-Objekt.
-    * _**voteCreated**_ -> _**Boolean!**_ : Gibt Auskunft darüber, ob durch diese Antwort bereits ein Vote erstellt wurde. (Antworten werden auf dem Server gecached und nachdem alle Fragen von einem Device beantwortet wurden hierzu ein Vote-Objekt erstellt. Das "voteCreated"-Attribut dient somit als vergewisserung für das Device, dass alle Antworten gegeben wurden. Es sollte jedoch stets selbst verfolgen, welche bereits gegeben wurden und welche ggf. noch fehlen.)
+    * _**voteCreated**_ -> _**Boolean!**_ : Gibt Auskunft darüber, ob durch diese Antwort bereits ein Vote erstellt wurde. (Antworten werden auf dem Server gecached und nachdem alle Fragen von einem Device beantwortet wurden hierzu ein Vote-Objekt erstellt. Das "voteCreated"-Attribut dient somit als Vergewisserung für das Device, ob alle Antworten gegeben wurden. Es sollte jedoch stets selbst verfolgen, welche bereits gegeben wurden und welche ggf. noch fehlen.)
