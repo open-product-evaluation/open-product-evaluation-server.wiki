@@ -206,7 +206,7 @@
     * _**label**_ -> _**String**_ : Die Beschriftung des Items (z.B. "Erster Prototyp der UI")
 * **Payload** **:**
   * _**ItemUpdatePayload!**_
-    * _**item**_ -> _**Item!**_ : Das erstellte Item-Objekt.
+    * _**item**_ -> _**Item!**_ : Das aktualisierte Item-Objekt.
 
 ## _**deleteItem(questionID : ID!, itemID : ID!) : ItemDeletePayload!**_
 * **Rollen** **:** User / Admin.
@@ -249,7 +249,7 @@
     * _**value**_ -> _**Float**_ : Der Wert, an dem die Markierung platziert werden soll.
 * **Payload** **:**
   * _**LabelUpdatePayload!**_
-    * _**label**_ -> _**Label!**_ : Das erstellte Item-Objekt.
+    * _**label**_ -> _**Label!**_ : Das aktualisierte Item-Objekt.
 
 ## _**deleteLabel(questionID : ID!, labelID : ID!) : LabelDeletePayload!**_
 * **Rollen** **:** User / Admin.
@@ -292,7 +292,7 @@
     * _**code**_ -> _**String**_ : Eine Kurzform des Labels, welche für die Zuordnung innerhalb einer Visualisierung genutzt werden kann.
 * **Payload** **:**
   * _**ChoiceDescriptionUpdatePayload!**_
-    * _**choice**_ -> _**ChoiceDescription!**_ : Das erstellte Choice-Objekt.
+    * _**choice**_ -> _**ChoiceDescription!**_ : Das aktualisierte Choice-Objekt.
 
 ## _**deleteChoice(questionID : ID!, choiceID : ID!) : ChoiceDescriptionDeletePayload!**_
 * **Rollen** **:** User / Admin.
@@ -304,4 +304,84 @@
   * _**choiceID**_ -> _**ID!**_ : ID der Auswahlmöglichkeit, welche gelöscht werden soll.
 * **Payload** **:**
   * _**ChoiceDescriptionDeletePayload!**_
+    * _**success**_ -> _**Boolean!**_ : Gibt Auskunft darüber, ob der Löschvorgang erfolgreich war.
+
+## _**createContext(data : ContextCreateInput) : ContextCreatePayload!**_
+* **Rollen** **:** User / Admin.
+* **Funktion** **:** Erstellt einen neuen Context.
+* **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt.
+* **Input** **:**
+* _**data**_ -> _**ContextCreateInput!**_
+  * _**name**_ -> _**String**_ : Name des Contexts.
+* **Payload** **:**
+  * _**ContextCreatePayload!**_
+    * _**context**_ -> _**Context!**_ : Das erstellte Context-Objekt.
+
+## _**updateContext(data : ContextUpdateInput!, contextID : ID!) : ContextUpdatePayload!**_
+* **Rollen** **:** User / Admin, Device.
+* **Funktion** **:** Aktualisiert das gewünschte Context-Objekt.
+* **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder der Context nicht gefunden wurde.
+  * _**Standard User**_  : Darf lediglich Contexts bearbeiten, dessen "owner" er ist. Hier jedoch alle Attribute.
+  * _**Device**_  : Darf lediglich das activeQuestion Attribut von dem Context bearbeiten, in welchem es sich befindet.
+* **Input** **:**
+  * _**contextID**_ -> _**ID!**_ : ID des Contexts, welcher bearbeitet werden soll.
+  * _**data**_ -> _**ContextUpdateInput!**_
+    * _**name**_ -> _**String**_ : Name des Contexts.
+    * _**owners**_ -> _**[ID!]**_ : Ein Array von User-IDs, welche anschließend zu Besitzern des Contexts ernannt werden und diesen nun bearbeiten können.
+    * _**activeSurvey**_ -> _**ID**_ : Die ID der Umfrage, welche anschließend im Context beantwortet werden soll.
+    * _**activeQuestion**_ -> _**ID**_ : Die ID der Frage (aus der activeSurvey), welche als aktive Frage des Contexts gesetzt werden soll.
+* **Payload** **:**
+  * _**ContextUpdatePayload!**_
+    * _**context**_ -> _**Context!**_ : Das aktualisierte Context-Objekt.
+
+## _**deleteContext(contextID : ID!) : ContextDeletePayload!**_
+* **Rollen** **:** User / Admin.
+* **Funktion** **:** Löscht das gewünschte Context-Objekt.
+* **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder der Context nicht gefunden wurde.
+  * _**Standard User**_  : Darf lediglich Contexts löschen, dessen "owner" er ist.
+* **Input** **:**
+  * _**contextID**_ -> _**ID!**_ : ID des Contexts, welcher gelöscht werden soll.
+* **Payload** **:**
+  * _**ContextDeletePayload!**_
+    * _**success**_ -> _**Boolean!**_ : Gibt Auskunft darüber, ob der Löschvorgang erfolgreich war.
+    
+## _**createState(data : StateCreateInput!, contextID : ID!) : StateCreatePayload!**_
+* **Rollen** **:** Device.
+* **Funktion** **:** Erstellt einen neuen State, innerhalb eines Contexts.
+* **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder der Context nicht gefunden wurde.
+  * _**Device**_  : Darf lediglich States in Contexten erstellen, in denen es sich befindet.
+* **Input** **:**
+  * _**contextID**_ -> _**ID!**_ : ID des Contexts, dem der State hinzugefügt werden soll.
+  * _**data**_ -> _**StateCreateInput!**_
+    * _**key**_ -> _**String**_ : Der Key, unter welchem ein Wert erreichbar sein soll.
+    * _**value**_ -> _**String**_ : Der eigentliche Wert, welcher gespeichert werden soll.
+* **Payload** **:**
+  * _**StateCreatePayload!**_
+    * _**state**_ -> _**State!**_ : Das erstellte State-Objekt.
+    
+## _**updateState(data : StateUpdateInput!, contextID : ID!) : StateUpdatePayload!**_
+* **Rollen** **:** Device.
+* **Funktion** **:** Aktualisiert das gewünschte State-Objekt.
+* **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder der Context oder State nicht gefunden wurde.
+  * _**Device**_  : Darf lediglich States in Contexten bearbeiten, in denen es sich befindet.
+* **Input** **:**
+  * _**contextID**_ -> _**ID!**_ : ID des Contexts, dem der State hinzugefügt werden soll.
+  * _**data**_ -> _**StateUpdateInput!**_
+    * _**key**_ -> _**String**_ : Der Key, unter welchem der Wert, welcher bearbeitet werden soll, erreichbar ist.
+    * _**value**_ -> _**String**_ : Der eigentliche Wert, welcher bearbeitet werden soll.
+* **Payload** **:**
+  * _**StateUpdatePayload!**_
+    * _**state**_ -> _**State!**_ : Das aktualisierte State-Objekt.
+    
+## _**deleteState(data : StateDeleteInput!, contextID : ID!) : StateDeletePayload!**_
+* **Rollen** **:** Device.
+* **Funktion** **:** Löscht das gewünschte State-Objekt.
+* **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder der Context nicht gefunden wurde.
+  * _**Device**_  : Darf lediglich Contexts löschen, dessen "owner" er ist.
+* **Input** **:**
+  * _**contextID**_ -> _**ID!**_ : ID des Contexts, welcher gelöscht werden soll.
+  * _**data**_ -> _**StateDeleteInput!**_ : ID des Contexts, welcher gelöscht werden soll.
+    * _**key**_ -> _**String**_ : Der Key von dem Wert, welcher gelöscht werden soll.
+* **Payload** **:**
+  * _**ContextDeletePayload!**_
     * _**success**_ -> _**Boolean!**_ : Gibt Auskunft darüber, ob der Löschvorgang erfolgreich war.
