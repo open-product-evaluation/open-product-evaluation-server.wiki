@@ -32,6 +32,8 @@
 * [_**deleteDevice(deviceID : ID!)**_](#deletedevicedeviceid--id--devicedeletepayload)
 * [_**createAnswer(data : AnswerCreateInput!)**_](#createanswerdata--answercreateinput--answercreatepayload)
 
+---
+
 ### _**createUser(data : UserCreateInput!) : UserCreatePayload!**_
 * **Rollen** **:** User / Admin. (Jedoch noch kein JWT erforderlich)
 * **Funktion** **:** Erstellt einen User. (Für den AdminView / Kann anschließend Umfragen erstellen und Verwalten)
