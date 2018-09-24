@@ -2,20 +2,28 @@
 In diesem Abschnitt werden die, für ein Device, nützlichen Query-Möglichkeiten genannt und ihre Verwendungszwecke erläutert. 
 
 ### [_**updateContext(data : ContextUpdateInput!, contextID : ID!)**_:](#updatecontextdata--contextupdateinput-contextid--id--contextupdatepayload)
+Soll ein Steuerungsdevice genutzt werd (siehe Mutation bzw. [Beispielkomposition 2](#komposition-2)), dann kann dieses über diese Mutation jeweils die aktive Frage (activeQuestion) vorgeben, welche anschließend von einem oder allen Evaluations-Devices beantwortet werden soll.
 
 ### [_**createState(data : StateCreateInput!, contextID : ID!)**_:](#createstatedata--statecreateinput-contextid--id--statecreatepayload)
+Möchten Devices kommunizieren, so können sie in dem aktuellen Context States erstellen, welche zu kommunizierende Daten beinhalten. Haben andere Devices nun den Context abonniert, so erhalten sie eine Nachricht und können mit den State-Daten arbeiten.
 
 ### [_**updateState(data : StateUpdateInput!, contextID : ID!)**_:](#updatestatedata--stateupdateinput-contextid--id--stateupdatepayload)
+Soll ein State wiederverwendet werden, so ist er mit dieser Mutation einfach neu zu befüllen.
 
 ### [_**deleteState(data : StateDeleteInput!, contextID : ID!)**_:](#deletestatedata--statedeleteinput-contextid--id--statedeletepayload)
+Zum löschen von veralteten States, welche nicht mehr benötigt werden.
 
 ### [_**createDevice(data : DeviceCreateInput!)**_:](#createdevicedata--devicecreateinput--devicecreatepayload)
+Die erste Mutation die ein zukünftiges Device machen muss, um sich am Backend zu registrieren.
 
 ### [_**updateDevice(data : DeviceUpdateInput!, deviceID : ID!)**_:](#updatedevicedata--deviceupdateinput-deviceid--id--deviceupdatepayload)
+Über diese Mutation kann sich ein Device einem aktiven Context zuordnen um dessen Umfrage zu beantworten (context-Attribut). Weiterhin können hierüber die Besitzer (User) des Devices festgelegt werden, sodass es über das AdminView neuen Contexten zugewiesen werden kann. Hierzu kann weiterhin der Name des Devices geändert werden, sodass eine Wiedererkennung im AdminView ermöglicht wird.
 
 ### [_**deleteDevice(deviceID : ID!)**_:](#deletedevicedeviceid--id--devicedeletepayload)
+Wird ein Device nicht mehr benötigt, so sollte dieses aus dem Backend entfernt werden.
 
 ### [_**createAnswer(data : AnswerCreateInput!)**_:](#createanswerdata--answercreateinput--answercreatepayload)
+Möchte ein Device eine Umfrage beantworten, so muss dieses mithilfe dieser Mutation für jede Frage einzeln eine Antwort abschicken.
 
 ## Alle Mutations:
 * [_**createUser(data : UserCreateInput!)**_](#createuserdata--usercreateinput--usercreatepayload)
