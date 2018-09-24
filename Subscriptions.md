@@ -55,7 +55,7 @@
   * _**deviceID**_ -> _**ID!**_ : Die ID des Devices, dessen Antworten abonniert werden sollen.
 * **Payload** **:**
   * _**AnswerUpdateSubscriptionPayload!**_
-    * _**event**_ -> _**String!**_ : "Insert" bei Erstellung einer neuen Antwort, "UPDATE" bei der Änderung einer Antwort, "DELETE" wenn Antwort gelöscht wurde.
+    * _**event**_ -> _**String!**_ : "Insert" bei Erstellung einer neuen Antwort, "UPDATE" bei der Änderung einer Antwort, "DELETE" wenn Antwort gelöscht wurde. (Ein "DELETE"-Event wird nur ausgelöst, wenn ein Device eine Umfrage angefangen hat, jedoch zu viel Zeit zwischen den Antworten liegt -> 30min. Dann wird der Answer-Cache im Backend bereinigt da davon ausgegangen wird, dass der Teilnehmer die Umfrage abgebrochen hat.)
     * _**changedAttributes**_ -> _**[String!]**_ : Die Attribute, die sich verändert haben, sodass gezielt auf diese Änderungen reagiert werden kann. (Nur bei einem "UPDATE"-Event)
     * _**answer**_ -> _**Answer**_ : Das neue oder aktualisierte Antwort-Objekt. (Nur bei einem "Insert"- & "UPDATE"-Event)
 
@@ -89,7 +89,7 @@ Ein Device sollte stets über Neuerungen der eigenen Datenstruktur informiert se
 * _**context**_ _**:**_ Wurde über den Adminview der Context des Devices geändert, so sollte das Device darauf reagieren und die Survey des neuen Contexts bearbeiten.
 
 ### answerUpdate:
-Wird eine neue Antwort von einem Device geschickt, so kann es wichtig sein, dies auf einem anderen Device zu bemerken. Auf diese Weise könnte beispielsweise ein Steuerdevice erstellt werden, welches den Kommunikationsfluss der anderen Devices leitet und jeweils die “activeQuestion” vorgibt. Somit könnte die Subscription jedes Attributs des Answer-Objektes sinnvoll sein. Hier sollte jedoch wieder mit der “... on Type”-Unterscheidung gearbeitet werden, um die einzelnen Antwort-Typen unterscheiden zu können.
+Wird eine neue Antwort von einem Device geschickt, so kann es wichtig sein, dies auf einem anderen Device zu bemerken. Auf diese Weise könnte beispielsweise ein Steuerdevice erstellt werden, welches den Kommunikationsfluss der anderen Devices leitet und jeweils die “activeQuestion” vorgibt. Somit könnte die Subscription jedes Attributs des Answer-Objektes sinnvoll sein. Hier sollte jedoch wieder mit der “... on Type”-Unterscheidung gearbeitet werden, um die einzelnen Antwort-Typen unterscheiden zu können. Jedes Device sollte zudem die eigenen Antworten abonnieren um ein mögliches "DELETE"-Event abzufangen. In diesem Falle hat es zu lange für eine Antwort gebraucht (zwischen Antworten >= 30 min), sodass im Backend davon ausgegangen wird, dass es die Umfrage abgebrochen hat. Nun sollte es den eigenen Zustand auf den Anfang der Umfrage zurücksetzen.
 
 ### newVote:
 Über die Subscription von Votes kann ein Device eine Live-Auswertung und Visualisierung der Umfrageergebnisse vollziehen. Bei einem Vote-Objekt sind für das Device folgende Attribute interessant:
