@@ -1,4 +1,15 @@
 ## Alle Mutations:
+* [_**createUser(data : UserCreateInput!)**_](#createuserdata--usercreateinput--usercreatepayload)
+* [_**updateUser(data : UserUpdateInput!, userID : ID!)**_](#updateuserdata--userupdateinput-userid--id--userupdatepayload)
+* [_**deleteUser(userID : ID!)**_](#deleteuseruserid--id--userdeletepayload)
+* [_**login(data : LoginInput!)**_](#logindata--logininput--loginpayload)
+* [_**createSurvey(data : SurveyCreateInput!)**_](#createsurveydata--surveycreateinput--surveycreatepayload)
+
+* [_**updateSurvey(data : SurveyUpdateInput!, surveyID : ID!)**_](#updatesurveydata--surveyupdateinput-surveyid--id--surveyupdatepayload)
+* [_**deleteSurvey(surveyID : ID!)**_](#deletesurveysurveyid--id--surveydeletepayload)
+* [_**createBonusImage(data : BonusImageCreateInput!, image : Upload!)**_](#createbonusimagedata--bonusimagecreateinput-image--upload--bonusimagecreatepayload)
+* [_**updateBonusImage(data : BonusImageUpdateInput!, imageID : ID!)**_](#updatebonusimagedata--bonusimageupdateinput-imageid--id--bonusimageupdatepayload)
+* [_**deleteBonusImage(imageID : ID!)**_](#deletebonusimageimageid--id--bonusimagedeletepayload)
 
 ### _**createUser(data : UserCreateInput!) : UserCreatePayload!**_
 * **Rollen** **:** User / Admin. (Jedoch noch kein JWT erforderlich)
