@@ -4,12 +4,27 @@
 * [_**deleteUser(userID : ID!)**_](#deleteuseruserid--id--userdeletepayload)
 * [_**login(data : LoginInput!)**_](#logindata--logininput--loginpayload)
 * [_**createSurvey(data : SurveyCreateInput!)**_](#createsurveydata--surveycreateinput--surveycreatepayload)
-
 * [_**updateSurvey(data : SurveyUpdateInput!, surveyID : ID!)**_](#updatesurveydata--surveyupdateinput-surveyid--id--surveyupdatepayload)
 * [_**deleteSurvey(surveyID : ID!)**_](#deletesurveysurveyid--id--surveydeletepayload)
 * [_**createBonusImage(data : BonusImageCreateInput!, image : Upload!)**_](#createbonusimagedata--bonusimagecreateinput-image--upload--bonusimagecreatepayload)
 * [_**updateBonusImage(data : BonusImageUpdateInput!, imageID : ID!)**_](#updatebonusimagedata--bonusimageupdateinput-imageid--id--bonusimageupdatepayload)
 * [_**deleteBonusImage(imageID : ID!)**_](#deletebonusimageimageid--id--bonusimagedeletepayload)
+* [_**createQuestion(data : QuestionCreateInput!)**_](#createquestiondata--questioncreateinput--questioncreatepayload)
+* [_**updateQuestion(data : QuestionUpdateInput!, questionID : ID!)**_](#updatequestiondata--questionupdateinput-questionid--id--questionupdatepayload)
+* [_**deleteQuestion(questionID : ID!)**_](#deletequestionquestionid--id--questiondeletepayload)
+* [_**createItem(data : ItemCreateInput!, questionID : ID!)**_](#createitemdata--itemcreateinput-questionid--id--itemcreatepayload)
+* [_**updateItem(data : ItemUpdateInput!, questionID : ID!, itemID : ID!)**_](#updateitemdata--itemupdateinput-questionid--id-itemid--id--itemupdatepayload)
+* [_**deleteItem(questionID : ID!, itemID : ID!)**_](#deleteitemquestionid--id-itemid--id--itemdeletepayload)
+* [_**createLabel(data : LabelCreateInput!, questionID : ID!)**_](#createlabeldata--labelcreateinput-questionid--id--labelcreatepayload)
+* [_**updateLabel(data : LabelUpdateInput!, questionID : ID!, labelID : ID!)**_](#updatelabeldata--labelupdateinput-questionid--id-labelid--id--labelupdatepayload)
+* [_**deleteLabel(questionID : ID!, labelID : ID!)**_](#deletelabelquestionid--id-labelid--id--labeldeletepayload)
+* [_**createChoice(data : ChoiceDescriptionCreateInput!, questionID : ID!)**_](#createchoicedata--choicedescriptioncreateinput-questionid--id--choicedescriptioncreatepayload)
+
+* [_**deleteItem(questionID : ID!, itemID : ID!)**_](#deleteitemquestionid--id-itemid--id--itemdeletepayload)
+* [_**createLabel(data : LabelCreateInput!, questionID : ID!)**_](#createlabeldata--labelcreateinput-questionid--id--labelcreatepayload)
+* [_**updateLabel(data : LabelUpdateInput!, questionID : ID!, labelID : ID!)**_](#updatelabeldata--labelupdateinput-questionid--id-labelid--id--labelupdatepayload)
+* [_**deleteLabel(questionID : ID!, labelID : ID!)**_](#deletelabelquestionid--id-labelid--id--labeldeletepayload)
+* [_**createChoice(data : ChoiceDescriptionCreateInput!, questionID : ID!)**_](#createchoicedata--choicedescriptioncreateinput-questionid--id--choicedescriptioncreatepayload)
 
 ### _**createUser(data : UserCreateInput!) : UserCreatePayload!**_
 * **Rollen** **:** User / Admin. (Jedoch noch kein JWT erforderlich)
