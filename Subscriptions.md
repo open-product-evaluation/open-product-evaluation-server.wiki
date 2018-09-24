@@ -1,3 +1,25 @@
+## _**Sinnvolle Subscriptions für Devices**_
+In diesem Abschnitt werden die, für ein Device, nützlichen Subscription-Möglichkeiten genannt und ihre Verwendungszwecke erläutert. 
+
+### [_**contextUpdate(contextID : ID!)**_:](#contextupdatecontextid--id--contextupdatesubscriptionpayload)
+Über den Context werden dem Device einige Möglichkeiten geboten, wie Beispielsweise eine Kommunikation mit anderen Devices des selben Contexts. So sind auf dieser Softwarekomponente folgende Subscriptions sinnvoll : 
+* _**activeQuestion**_ _**:**_ Soll eines der Devices zur Steuerung des Umfragenflusses genutzt werden, so kann dieses jeweils die aktive Question im Context festhalten. Alle anderen Devices können nun dieses Attribut abonnieren, auf Änderungen reagieren und die Beantwortung der aktiven Question ermöglichen.
+* _**activeSurvey**_ _**:**_ Wird über den Adminview die Survey beendet (activeSurvey = null) oder eine neue Survey für den Context festgelegt, so sollte dies jedem gekoppelten Device bekannt sein um darauf zu reagieren und die neue Survey anzuzeigen. Zu diesem Zweck sollte / muss jedes Device dieses Attribut abonnieren.
+* _**devices**_ _**:**_ Über dieses Attribut lassen sich Veränderungen bezüglich der Anzahl verbundener Devices abonnieren. So kann dynamisch auf das Hinzufügen eines Devices oder dessen Verbindungsabbruch reagiert werden (z.B. jedes neu verbundene Device direkt abonnieren um dessen Antworten für ein Liveupdate abzugreifen).
+* _**states**_ _**:**_ States bezeichnet den gemeinsamen Key-Value Speicher. Hier können eigene Daten abgelegt und so allen anderen Devices mitgeteilt werden, welche das Attribut abonniert haben.
+
+### [_**deviceUpdate(deviceID : ID!)**_:](#deviceupdatedeviceid--id--deviceupdatesubscriptionpayload)
+Ein Device sollte stets über Neuerungen der eigenen Datenstruktur informiert sein. Auf dieser Softwarekomponente sind folgende Subscriptions sinnvoll : 
+* _**context**_ _**:**_ Wurde über den Adminview der Context des Devices geändert, so sollte das Device darauf reagieren und die Survey des neuen Contexts bearbeiten.
+
+### [_**answerUpdate(contextID: ID!, deviceID : ID!)**_:](#answerupdatecontextid-id-deviceid--id--answerupdatesubscriptionpayload)
+Wird eine neue Antwort von einem Device geschickt, so kann es wichtig sein, dies auf einem anderen Device zu bemerken. Auf diese Weise könnte beispielsweise ein Steuerdevice erstellt werden, welches den Kommunikationsfluss der anderen Devices leitet und jeweils die “activeQuestion” vorgibt. Somit könnte die Subscription jedes Attributs des Answer-Objektes sinnvoll sein. Hier sollte jedoch wieder mit der “... on Type”-Unterscheidung gearbeitet werden, um die einzelnen Antwort-Typen unterscheiden zu können. Jedes Device sollte zudem die eigenen Antworten abonnieren um ein mögliches "DELETE"-Event abzufangen. In diesem Falle hat es zu lange für eine Antwort gebraucht (zwischen Antworten >= 30 min), sodass im Backend davon ausgegangen wird, dass es die Umfrage abgebrochen hat. Nun sollte es den eigenen Zustand auf den Anfang der Umfrage zurücksetzen.
+
+### [_**newVote(surveyID : ID!)**_:](#newvotesurveyid--id--newvotesubscriptionpayload)
+Über die Subscription von Votes kann ein Device eine Live-Auswertung und Visualisierung der Umfrageergebnisse vollziehen. Bei einem Vote-Objekt sind für das Device folgende Attribute interessant:
+* _**context**_ _**:**_ Sollen Antworten nach Context sortiert werden, so kann dies anhand der, in diesem Feld gegebenen, contextID geschehen.
+* _**answers**_ _**:**_ In diesem Feld befinden sich alle Antworten des Vote-Objektes. Diese werden für die Auswertung und Visualisierung benötigt (auch hier sollte wieder das “...on Type”-Prinzip genutzt werden).
+
 ## _**userUpdate(userID : ID!) : UserUpdateSubscriptionPayload!**_
 * **Rollen** **:** User / Admin.
 * **Funktion** **:** Abonniert Änderungen eines Nutzer-Objekts.
@@ -73,25 +95,3 @@
     * _**event**_ -> _**String!**_ : "Insert" bei Erstellung eines neuen Vote-Objektes, "DELETE" wenn ein Vote gelöscht wurde.
     * _**surveyId**_ -> _**String!**_ : Die ID der Survey, in der das Vote-Objekt erzeugt wurde. (Falls mehrere Surveys parallel abonniert werden)
     * _**vote**_ -> _**Vote**_ : Das neue Vote-Objekt. (Nur bei einem "Insert"-Event)
-
-## _**Sinnvolle Subscriptions für Devices**_
-In diesem Abschnitt werden die, für ein Device, nützlichen Subscription-Möglichkeiten genannt und ihre Verwendungszwecke erläutert. 
-
-### [_**contextUpdate(contextID : ID!)**_:](#contextupdatecontextid--id--contextupdatesubscriptionpayload)
-Über den Context werden dem Device einige Möglichkeiten geboten, wie Beispielsweise eine Kommunikation mit anderen Devices des selben Contexts. So sind auf dieser Softwarekomponente folgende Subscriptions sinnvoll : 
-* _**activeQuestion**_ _**:**_ Soll eines der Devices zur Steuerung des Umfragenflusses genutzt werden, so kann dieses jeweils die aktive Question im Context festhalten. Alle anderen Devices können nun dieses Attribut abonnieren, auf Änderungen reagieren und die Beantwortung der aktiven Question ermöglichen.
-* _**activeSurvey**_ _**:**_ Wird über den Adminview die Survey beendet (activeSurvey = null) oder eine neue Survey für den Context festgelegt, so sollte dies jedem gekoppelten Device bekannt sein um darauf zu reagieren und die neue Survey anzuzeigen. Zu diesem Zweck sollte / muss jedes Device dieses Attribut abonnieren.
-* _**devices**_ _**:**_ Über dieses Attribut lassen sich Veränderungen bezüglich der Anzahl verbundener Devices abonnieren. So kann dynamisch auf das Hinzufügen eines Devices oder dessen Verbindungsabbruch reagiert werden (z.B. jedes neu verbundene Device direkt abonnieren um dessen Antworten für ein Liveupdate abzugreifen).
-* _**states**_ _**:**_ States bezeichnet den gemeinsamen Key-Value Speicher. Hier können eigene Daten abgelegt und so allen anderen Devices mitgeteilt werden, welche das Attribut abonniert haben.
-
-### [_**deviceUpdate(deviceID : ID!)**_:](#deviceupdatedeviceid--id--deviceupdatesubscriptionpayload)
-Ein Device sollte stets über Neuerungen der eigenen Datenstruktur informiert sein. Auf dieser Softwarekomponente sind folgende Subscriptions sinnvoll : 
-* _**context**_ _**:**_ Wurde über den Adminview der Context des Devices geändert, so sollte das Device darauf reagieren und die Survey des neuen Contexts bearbeiten.
-
-### [_**answerUpdate(contextID: ID!, deviceID : ID!)**_:](#answerupdatecontextid-id-deviceid--id--answerupdatesubscriptionpayload)
-Wird eine neue Antwort von einem Device geschickt, so kann es wichtig sein, dies auf einem anderen Device zu bemerken. Auf diese Weise könnte beispielsweise ein Steuerdevice erstellt werden, welches den Kommunikationsfluss der anderen Devices leitet und jeweils die “activeQuestion” vorgibt. Somit könnte die Subscription jedes Attributs des Answer-Objektes sinnvoll sein. Hier sollte jedoch wieder mit der “... on Type”-Unterscheidung gearbeitet werden, um die einzelnen Antwort-Typen unterscheiden zu können. Jedes Device sollte zudem die eigenen Antworten abonnieren um ein mögliches "DELETE"-Event abzufangen. In diesem Falle hat es zu lange für eine Antwort gebraucht (zwischen Antworten >= 30 min), sodass im Backend davon ausgegangen wird, dass es die Umfrage abgebrochen hat. Nun sollte es den eigenen Zustand auf den Anfang der Umfrage zurücksetzen.
-
-### [_**newVote(surveyID : ID!)**_:](#newvotesurveyid--id--newvotesubscriptionpayload)
-Über die Subscription von Votes kann ein Device eine Live-Auswertung und Visualisierung der Umfrageergebnisse vollziehen. Bei einem Vote-Objekt sind für das Device folgende Attribute interessant:
-* _**context**_ _**:**_ Sollen Antworten nach Context sortiert werden, so kann dies anhand der, in diesem Feld gegebenen, contextID geschehen.
-* _**answers**_ _**:**_ In diesem Feld befinden sich alle Antworten des Vote-Objektes. Diese werden für die Auswertung und Visualisierung benötigt (auch hier sollte wieder das “...on Type”-Prinzip genutzt werden).
