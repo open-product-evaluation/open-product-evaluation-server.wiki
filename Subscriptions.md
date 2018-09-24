@@ -20,7 +20,9 @@ Wird eine neue Antwort von einem Device geschickt, so kann es wichtig sein, dies
 * _**context**_ _**:**_ Sollen Antworten nach Context sortiert werden, so kann dies anhand der, in diesem Feld gegebenen, contextID geschehen.
 * _**answers**_ _**:**_ In diesem Feld befinden sich alle Antworten des Vote-Objektes. Diese werden für die Auswertung und Visualisierung benötigt (auch hier sollte wieder das “...on Type”-Prinzip genutzt werden).
 
-## _**userUpdate(userID : ID!) : UserUpdateSubscriptionPayload!**_
+## Alle Subscriptions
+
+### _**userUpdate(userID : ID!) : UserUpdateSubscriptionPayload!**_
 * **Rollen** **:** User / Admin.
 * **Funktion** **:** Abonniert Änderungen eines Nutzer-Objekts.
 * **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder der Nutzer nicht gefunden wurde.
@@ -34,7 +36,9 @@ Wird eine neue Antwort von einem Device geschickt, so kann es wichtig sein, dies
     * _**changedAttributes**_ -> _**[String!]**_ : Die Attribute, die sich verändert haben, sodass gezielt auf diese Änderungen reagiert werden kann. (Nur bei einem "UPDATE"-Event)
     * _**user**_ -> _**User**_ : Das aktualisierte User-Objekt. (Nur bei einem "UPDATE"-Event)
 
-## _**contextUpdate(contextID : ID!) : ContextUpdateSubscriptionPayload!**_
+---
+
+### _**contextUpdate(contextID : ID!) : ContextUpdateSubscriptionPayload!**_
 * **Rollen** **:** User / Admin, Device.
 * **Funktion** **:** Abonniert Änderungen eines Nutzer-Objekts.
 * **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder der Context nicht gefunden wurde.
@@ -50,7 +54,9 @@ Wird eine neue Antwort von einem Device geschickt, so kann es wichtig sein, dies
     * _**stateKey**_ -> _**String**_ : Der key von dem State, der sich geändert hat. (Nur bei einem "UPDATE"-Event und nur wenn ein State hinzugefügt, verändert oder gelöscht wurde -> also "state" in changedAttributes-Array)
     * _**context**_ -> _**Contex**_ : Das aktualisierte Context-Objekt. (Nur bei einem "UPDATE"-Event)
 
-## _**deviceUpdate(deviceID : ID!) : DeviceUpdateSubscriptionPayload!**_
+---
+
+### _**deviceUpdate(deviceID : ID!) : DeviceUpdateSubscriptionPayload!**_
 * **Rollen** **:** User / Admin, Device.
 * **Funktion** **:** Abonniert Änderungen eines Device-Objekts.
 * **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder das Device nicht gefunden wurde.
@@ -65,7 +71,9 @@ Wird eine neue Antwort von einem Device geschickt, so kann es wichtig sein, dies
     * _**changedAttributes**_ -> _**[String!]**_ : Die Attribute, die sich verändert haben, sodass gezielt auf diese Änderungen reagiert werden kann. (Nur bei einem "UPDATE"-Event)
     * _**device**_ -> _**Device**_ : Das aktualisierte Device-Objekt. (Nur bei einem "UPDATE"-Event)
 
-## _**answerUpdate(contextID: ID!, deviceID : ID!) : AnswerUpdateSubscriptionPayload!**_
+---
+
+### _**answerUpdate(contextID: ID!, deviceID : ID!) : AnswerUpdateSubscriptionPayload!**_
 * **Rollen** **:** User / Admin, Device.
 * **Funktion** **:** Abonniert alle folgenden Antworten eines Device-Objekts.
 * **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt, das Device / der Context nicht gefunden wurde oder sich das Device nicht in dem Context befindet.
@@ -81,7 +89,9 @@ Wird eine neue Antwort von einem Device geschickt, so kann es wichtig sein, dies
     * _**changedAttributes**_ -> _**[String!]**_ : Die Attribute, die sich verändert haben, sodass gezielt auf diese Änderungen reagiert werden kann. (Nur bei einem "UPDATE"-Event)
     * _**answer**_ -> _**Answer**_ : Das neue oder aktualisierte Antwort-Objekt. (Nur bei einem "Insert"- & "UPDATE"-Event)
 
-## _**newVote(surveyID : ID!) : NewVoteSubscriptionPayload!**_
+---
+
+### _**newVote(surveyID : ID!) : NewVoteSubscriptionPayload!**_
 * **Rollen** **:** User / Admin, Device.
 * **Funktion** **:** Abonniert alle folgenden Votes einer Umfrage.
 * **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder die Umfrage nicht gefunden wurde.
@@ -95,3 +105,5 @@ Wird eine neue Antwort von einem Device geschickt, so kann es wichtig sein, dies
     * _**event**_ -> _**String!**_ : "Insert" bei Erstellung eines neuen Vote-Objektes, "DELETE" wenn ein Vote gelöscht wurde.
     * _**surveyId**_ -> _**String!**_ : Die ID der Survey, in der das Vote-Objekt erzeugt wurde. (Falls mehrere Surveys parallel abonniert werden)
     * _**vote**_ -> _**Vote**_ : Das neue Vote-Objekt. (Nur bei einem "Insert"-Event)
+
+---
