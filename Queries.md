@@ -102,5 +102,20 @@
 ## _**Sinnvolle Queries für Devices**_
 In diesem Abschnitt werden die, für ein Device, nützlichen Query-Möglichkeiten genannt und ihre Verwendungszwecke erläutert. 
 
-### [contexts](https://github.com/th-koeln/open-product-evaluation-server/wiki/Queries#contextstypes--questiontype--context)
-Bevor ein 
+### [_**contexts(types: [QuestionType!])**_:](#contextstypes--questiontype--context)
+Bevor ein Device sich einem Context zuordnet, kann es über diese Query eine Auflistung aller öffentlicher Contexte anzeigen, sodass sich der Teilnehmer einen Context aussuchen kann. Bei der Auflistung kann bereits auf die Survey innerhalb des Contexts zugegriffen werden, sodass Titel und ggf. Vorschaubilder bereits erreichbar sind. Über den types-Filter kann ein Device zudem die Auswahl auf, von diesem Device, vollständig bearbeitbare Umfragen reduzieren.
+
+### [_**context(contextID : ID!)**_:](#contextcontextid--id--context)
+Über diese Query kann ein Device auch private Contexte erreichen, soweit es die ID des Contexts kennt.
+
+### [_**state(contextID : ID!, key : String!)**_:](#statecontextid--id-key--string--state)
+Über diese Query kann ein Device gezielt die States des eigenen Contexts erfragen. (Praktisch für eine Kommunikation mit anderen Devices)
+
+### [_**devices(userID : ID)**_:](#devicesuserid--id--device)
+Über diese Query erhält ein Device die Informationen aller Devices aus dem selben Context. So können beispielsweise die IDs erfahren werden, um daraufhin die anderen Devices oder deren Antworten zu abonnieren. (Der Parameter userID ist nur für das AdminView relevant!)
+
+### [_**device(deviceID : ID!)**_:](#devicesuserid--id--device)
+Über diese Query kann ein Device direkt Informationen über sich selbst oder ein anderes Device erfragen, solange es sich im selben Context befindet.
+
+### [_**votes(surveyID : ID!)**_:](#votessurveyid--id--vote)
+Möchte ein Device eine Live-Visualisierung der Votes oder Antworten machen, so benötigt es zunächst die bereits persistierten Votes als Grundlage. Daraufhin können diese Abonniert werden, um weitere Votes oder Antworten abzufangen und in der Visualisierung zu integrieren.
