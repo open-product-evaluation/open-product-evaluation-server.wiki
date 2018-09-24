@@ -98,3 +98,9 @@
   * _**deviceID**_ -> _**ID!**_ : Die Identifikation des angeforderten Devices.
 * **Payload** **:**
   * _**Device!**_ : Das angeforderte Deviceobjekt.
+
+## _**Sinnvolle Queries für Devices**_
+In diesem Abschnitt werden die, für ein Device, nützlichen Query-Möglichkeiten genannt und ihre Verwendungszwecke erläutert. 
+
+### [contexts](## _**contexts(types : [QuestionType!]) : [Context!]**_)
+Bevor ein 
