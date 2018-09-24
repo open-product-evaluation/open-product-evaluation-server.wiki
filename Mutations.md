@@ -1,4 +1,6 @@
-## _**createUser(data : UserCreateInput!) : UserCreatePayload!**_
+## Alle Mutations:
+
+### _**createUser(data : UserCreateInput!) : UserCreatePayload!**_
 * **Rollen** **:** User / Admin. (Jedoch noch kein JWT erforderlich)
 * **Funktion** **:** Erstellt einen User. (Für den AdminView / Kann anschließend Umfragen erstellen und Verwalten)
 * **Error** **:**  Wirft einen Error wenn Email bereits vergeben ist.
@@ -12,8 +14,10 @@
   * _**UserCreatePayload!**_
     * _**user**_ -> _**User!**_ : Das erstellte User-Objekt.
     * _**token**_ -> _**String!**_ : Ein JWT, welches zur Identifikation gilt und im Authorization-Header jedes Aufrufs mitgeschickt werden muss ("Authorization": "Bearer <JWT>").
-   
-## _**updateUser(data : UserUpdateInput!, userID : ID!) : UserUpdatePayload!**_
+
+---
+
+### _**updateUser(data : UserUpdateInput!, userID : ID!) : UserUpdatePayload!**_
 * **Rollen** **:** User / Admin.
 * **Funktion** **:** Aktualisiert den angegebenen Nutzer mit übergebenen Daten.
 * **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder der Nutzer nicht gefunden wurde.
@@ -29,7 +33,9 @@
   * _**UserUpdatePayload!**_
     * _**user**_ -> _**User!**_ : Das aktualisierte User-Objekt.
 
-## _**deleteUser(userID : ID!) : UserDeletePayload!**_
+---
+
+### _**deleteUser(userID : ID!) : UserDeletePayload!**_
 * **Rollen** **:** User / Admin.
 * **Funktion** **:** Löscht den gewünschten Nutzer.
 * **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder der Nutzer nicht gefunden wurde.
@@ -40,7 +46,9 @@
   * _**UserDeletePayload!**_
     * _**success**_ -> _**Boolean!**_ : Gibt Auskunft darüber, ob der Löschvorgang erfolgreich war.
     
-## _**login(data : LoginInput!) : LoginPayload!**_
+---
+
+### _**login(data : LoginInput!) : LoginPayload!**_
 * **Rollen** **:** User / Admin. (Jedoch noch kein JWT erforderlich)
 * **Funktion** **:** Einloggen des angegebenen Nutzers um das JWT zu erhalten.
 * **Error** **:**  Wirft einen Error wenn Email oder Passwort nicht stimmen.
@@ -53,7 +61,9 @@
     * _**user**_ -> _**User!**_ : Das User-Objekt.
     * _**token**_ -> _**String!**_ : Ein JWT, welches zur Identifikation gilt und im Authorization-Header jedes Aufrufs mitgeschickt werden muss ("Authorization": "Bearer <JWT>").
 
-## _**createSurvey(data : SurveyCreateInput!) : SurveyCreatePayload!**_
+---
+
+### _**createSurvey(data : SurveyCreateInput!) : SurveyCreatePayload!**_
 * **Rollen** **:** User / Admin.
 * **Funktion** **:** Erstellt das Rohgerüst einer Umfrage, welcher über ein Update weiter gefüllt werden kann.
 * **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt.
@@ -66,7 +76,9 @@
   * _**SurveyCreatePayload!**_
     * _**survey**_ -> _**Survey!**_ : Das erstellte Umfragen-Objekt.
 
-## _**updateSurvey(data : SurveyUpdateInput!, surveyID : ID!) : SurveyUpdatePayload!**_
+---
+
+### _**updateSurvey(data : SurveyUpdateInput!, surveyID : ID!) : SurveyUpdatePayload!**_
 * **Rollen** **:** User / Admin.
 * **Funktion** **:** Aktualisiert die Grundattribute einer Umfrage. (z.B. isPublic von false auf true)
 * **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder die Umfrage nicht gefunden wurde.
@@ -82,7 +94,9 @@
   * _**SurveyUpdatePayload!**_
     * _**survey**_ -> _**Survey!**_ : Das aktualisierte Umfragen-Objekt.
 
-## _**deleteSurvey(surveyID : ID!) : SurveyDeletePayload!**_
+---
+
+### _**deleteSurvey(surveyID : ID!) : SurveyDeletePayload!**_
 * **Rollen** **:** User / Admin.
 * **Funktion** **:** Löscht die gewünschte Umfrage.
 * **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder die Umfrage nicht gefunden wurde.
@@ -93,7 +107,9 @@
   * _**UserDeletePayload!**_
     * _**success**_ -> _**Boolean!**_ : Gibt Auskunft darüber, ob der Löschvorgang erfolgreich war.
 
-## _**createBonusImage(data : BonusImageCreateInput!, image : Upload!) : BonusImageCreatePayload!**_
+---
+
+### _**createBonusImage(data : BonusImageCreateInput!, image : Upload!) : BonusImageCreatePayload!**_
 * **Rollen** **:** User / Admin.
 * **Funktion** **:** Fügt einer Umfrage ein Zusatzbild hinzu. (z.B. Vorschaubild)
 * **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt.
@@ -107,7 +123,9 @@
   * _**BonusImageCreatePayload!**_
     * _**image**_ -> _**ImageData!**_ : Das erstellte Bild Daten-Objekt.
 
-## _**updateBonusImage(data : BonusImageUpdateInput!, imageID : ID!) : BonusImageUpdatePayload!**_
+---
+
+### _**updateBonusImage(data : BonusImageUpdateInput!, imageID : ID!) : BonusImageUpdatePayload!**_
 * **Rollen** **:** User / Admin.
 * **Funktion** **:** Aktualisiert das gewünschte Bild Daten-Objekt.
 * **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder das Bild nicht gefunden wurde.
@@ -120,7 +138,9 @@
   * _**BonusImageUpdatePayload!**_
     * _**image**_ -> _**ImageData!**_ : Das aktualisierte Bild Daten-Objekt.
 
-## _**deleteBonusImage(imageID : ID!) : BonusImageDeletePayload!**_
+---
+
+### _**deleteBonusImage(imageID : ID!) : BonusImageDeletePayload!**_
 * **Rollen** **:** User / Admin.
 * **Funktion** **:** Löscht das gewünschte Bild Daten-Objekt.
 * **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder das Bild nicht gefunden wurde.
@@ -131,7 +151,9 @@
   * _**BonusImageDeletePayload!**_
     * _**success**_ -> _**Boolean!**_ : Gibt Auskunft darüber, ob der Löschvorgang erfolgreich war.
 
-## _**createQuestion(data : QuestionCreateInput!) : QuestionCreatePayload!**_
+---
+
+### _**createQuestion(data : QuestionCreateInput!) : QuestionCreatePayload!**_
 * **Rollen** **:** User / Admin.
 * **Funktion** **:** Erstellt eine neue Frage und fügt diese einer Umfrage hinzu.
 * **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder die Umfrage nicht gefunden wurde.
@@ -146,7 +168,9 @@
   * _**QuestionCreatePayload!**_
     * _**question**_ -> _**Question!**_ : Das erstellte Frage-Objekt.
 
-## _**updateQuestion(data : QuestionUpdateInput!, questionID : ID!) : QuestionUpdatePayload!**_
+---
+
+### _**updateQuestion(data : QuestionUpdateInput!, questionID : ID!) : QuestionUpdatePayload!**_
 * **Rollen** **:** User / Admin.
 * **Funktion** **:** Aktualisiert das gewünschte Frage-Objekt.
 * **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder die Frage nicht gefunden wurde.
@@ -168,7 +192,9 @@
   * _**QuestionUpdatePayload!**_
     * _**question**_ -> _**Question!**_ : Das aktualisierte Frage-Objekt.
 
-## _**deleteQuestion(questionID : ID!) : QuestionDeletePayload!**_
+---
+
+### _**deleteQuestion(questionID : ID!) : QuestionDeletePayload!**_
 * **Rollen** **:** User / Admin.
 * **Funktion** **:** Löscht das gewünschte Frage-Objekt.
 * **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder die Frage nicht gefunden wurde.
@@ -179,7 +205,9 @@
   * _**QuestionDeletePayload!**_
     * _**success**_ -> _**Boolean!**_ : Gibt Auskunft darüber, ob der Löschvorgang erfolgreich war.
 
-## _**createItem(data : ItemCreateInput!, questionID : ID!) : ItemCreatePayload!**_
+---
+
+### _**createItem(data : ItemCreateInput!, questionID : ID!) : ItemCreatePayload!**_
 * **Rollen** **:** User / Admin.
 * **Funktion** **:** Erstellt ein neues Item und fügt dieses einer Frage hinzu.
 * **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder die Frage nicht gefunden wurde.
@@ -193,7 +221,9 @@
   * _**ItemCreatePayload!**_
     * _**item**_ -> _**Item!**_ : Das erstellte Item-Objekt.
 
-## _**updateItem(data : ItemUpdateInput!, questionID : ID!, itemID : ID!) : ItemUpdatePayload!**_
+---
+
+### _**updateItem(data : ItemUpdateInput!, questionID : ID!, itemID : ID!) : ItemUpdatePayload!**_
 * **Rollen** **:** User / Admin.
 * **Funktion** **:** Aktualisiert das gewünschte Item-Objekt.
 * **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder die Frage oder das Item nicht gefunden wurde.
@@ -208,7 +238,9 @@
   * _**ItemUpdatePayload!**_
     * _**item**_ -> _**Item!**_ : Das aktualisierte Item-Objekt.
 
-## _**deleteItem(questionID : ID!, itemID : ID!) : ItemDeletePayload!**_
+---
+
+### _**deleteItem(questionID : ID!, itemID : ID!) : ItemDeletePayload!**_
 * **Rollen** **:** User / Admin.
 * **Funktion** **:** Löscht das gewünschte Item-Objekt.
 * **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder die Frage oder das Item nicht gefunden wurde.
@@ -220,7 +252,9 @@
   * _**ItemDeletePayload!**_
     * _**success**_ -> _**Boolean!**_ : Gibt Auskunft darüber, ob der Löschvorgang erfolgreich war.
 
-## _**createLabel(data : LabelCreateInput!, questionID : ID!) : LabelCreatePayload!**_
+---
+
+### _**createLabel(data : LabelCreateInput!, questionID : ID!) : LabelCreatePayload!**_
 * **Rollen** **:** User / Admin.
 * **Funktion** **:** Erstellt ein neues Label und fügt dieses einer Frage hinzu.
 * **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder die Frage nicht gefunden wurde.
@@ -235,7 +269,9 @@
   * _**LabelCreatePayload!**_
     * _**label**_ -> _**Label!**_ : Das erstellte Label-Objekt.
 
-## _**updateLabel(data : LabelUpdateInput!, questionID : ID!, labelID : ID!) : LabelUpdatePayload!**_
+---
+
+### _**updateLabel(data : LabelUpdateInput!, questionID : ID!, labelID : ID!) : LabelUpdatePayload!**_
 * **Rollen** **:** User / Admin.
 * **Funktion** **:** Aktualisiert das gewünschte Label-Objekt.
 * **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder die Frage oder das Lebl nicht gefunden wurde.
@@ -251,7 +287,9 @@
   * _**LabelUpdatePayload!**_
     * _**label**_ -> _**Label!**_ : Das aktualisierte Item-Objekt.
 
-## _**deleteLabel(questionID : ID!, labelID : ID!) : LabelDeletePayload!**_
+---
+
+### _**deleteLabel(questionID : ID!, labelID : ID!) : LabelDeletePayload!**_
 * **Rollen** **:** User / Admin.
 * **Funktion** **:** Löscht das gewünschte Label-Objekt.
 * **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder die Frage oder das Label nicht gefunden wurde.
@@ -263,7 +301,9 @@
   * _**LabelDeletePayload!**_
     * _**success**_ -> _**Boolean!**_ : Gibt Auskunft darüber, ob der Löschvorgang erfolgreich war.
 
-## _**createChoice(data : ChoiceDescriptionCreateInput!, questionID : ID!) : ChoiceDescriptionCreatePayload!**_
+---
+
+### _**createChoice(data : ChoiceDescriptionCreateInput!, questionID : ID!) : ChoiceDescriptionCreatePayload!**_
 * **Rollen** **:** User / Admin.
 * **Funktion** **:** Erstellt eine neue Auswahlmöglichkeit (Choice) und fügt diese einer Frage hinzu.
 * **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder die Frage nicht gefunden wurde.
@@ -278,7 +318,9 @@
   * _**ChoiceDescriptionCreatePayload!**_
     * _**choice**_ -> _**ChoiceDescription!**_ : Das erstellte Choice-Objekt.
 
-## _**updateChoice(data : ChoiceDescriptionUpdateInput!, questionID : ID!, choiceID : ID!) : ChoiceDescriptionUpdatePayload!**_
+---
+
+### _**updateChoice(data : ChoiceDescriptionUpdateInput!, questionID : ID!, choiceID : ID!) : ChoiceDescriptionUpdatePayload!**_
 * **Rollen** **:** User / Admin.
 * **Funktion** **:** Aktualisiert das gewünschte Choice-Objekt.
 * **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder die Frage oder die Auswahlmöglichkeit (Choice) nicht gefunden wurde.
@@ -294,7 +336,9 @@
   * _**ChoiceDescriptionUpdatePayload!**_
     * _**choice**_ -> _**ChoiceDescription!**_ : Das aktualisierte Choice-Objekt.
 
-## _**deleteChoice(questionID : ID!, choiceID : ID!) : ChoiceDescriptionDeletePayload!**_
+---
+
+### _**deleteChoice(questionID : ID!, choiceID : ID!) : ChoiceDescriptionDeletePayload!**_
 * **Rollen** **:** User / Admin.
 * **Funktion** **:** Löscht das gewünschte Choice-Objekt.
 * **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder die Frage oder die Auswahlmöglichkeit nicht gefunden wurde.
@@ -306,7 +350,9 @@
   * _**ChoiceDescriptionDeletePayload!**_
     * _**success**_ -> _**Boolean!**_ : Gibt Auskunft darüber, ob der Löschvorgang erfolgreich war.
 
-## _**createContext(data : ContextCreateInput) : ContextCreatePayload!**_
+---
+
+### _**createContext(data : ContextCreateInput) : ContextCreatePayload!**_
 * **Rollen** **:** User / Admin.
 * **Funktion** **:** Erstellt einen neuen Context.
 * **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt.
@@ -317,7 +363,9 @@
   * _**ContextCreatePayload!**_
     * _**context**_ -> _**Context!**_ : Das erstellte Context-Objekt.
 
-## _**updateContext(data : ContextUpdateInput!, contextID : ID!) : ContextUpdatePayload!**_
+---
+
+### _**updateContext(data : ContextUpdateInput!, contextID : ID!) : ContextUpdatePayload!**_
 * **Rollen** **:** User / Admin, Device.
 * **Funktion** **:** Aktualisiert das gewünschte Context-Objekt.
 * **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder der Context nicht gefunden wurde.
@@ -334,7 +382,9 @@
   * _**ContextUpdatePayload!**_
     * _**context**_ -> _**Context!**_ : Das aktualisierte Context-Objekt.
 
-## _**deleteContext(contextID : ID!) : ContextDeletePayload!**_
+---
+
+### _**deleteContext(contextID : ID!) : ContextDeletePayload!**_
 * **Rollen** **:** User / Admin.
 * **Funktion** **:** Löscht das gewünschte Context-Objekt.
 * **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder der Context nicht gefunden wurde.
@@ -345,7 +395,9 @@
   * _**ContextDeletePayload!**_
     * _**success**_ -> _**Boolean!**_ : Gibt Auskunft darüber, ob der Löschvorgang erfolgreich war.
     
-## _**createState(data : StateCreateInput!, contextID : ID!) : StateCreatePayload!**_
+---
+
+### _**createState(data : StateCreateInput!, contextID : ID!) : StateCreatePayload!**_
 * **Rollen** **:** Device.
 * **Funktion** **:** Erstellt einen neuen State, innerhalb eines Contexts.
 * **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder der Context nicht gefunden wurde.
@@ -358,8 +410,10 @@
 * **Payload** **:**
   * _**StateCreatePayload!**_
     * _**state**_ -> _**State!**_ : Das erstellte State-Objekt.
-    
-## _**updateState(data : StateUpdateInput!, contextID : ID!) : StateUpdatePayload!**_
+   
+---
+ 
+### _**updateState(data : StateUpdateInput!, contextID : ID!) : StateUpdatePayload!**_
 * **Rollen** **:** Device.
 * **Funktion** **:** Aktualisiert das gewünschte State-Objekt.
 * **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder der Context oder State nicht gefunden wurde.
@@ -372,8 +426,10 @@
 * **Payload** **:**
   * _**StateUpdatePayload!**_
     * _**state**_ -> _**State!**_ : Das aktualisierte State-Objekt.
-    
-## _**deleteState(data : StateDeleteInput!, contextID : ID!) : StateDeletePayload!**_
+  
+---
+  
+### _**deleteState(data : StateDeleteInput!, contextID : ID!) : StateDeletePayload!**_
 * **Rollen** **:** Device.
 * **Funktion** **:** Löscht das gewünschte State-Objekt.
 * **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder der Context nicht gefunden wurde.
@@ -386,7 +442,9 @@
   * _**ContextDeletePayload!**_
     * _**success**_ -> _**Boolean!**_ : Gibt Auskunft darüber, ob der Löschvorgang erfolgreich war.
 
-## _**createDevice(data : DeviceCreateInput!) : DeviceCreatePayload!**_
+---
+
+### _**createDevice(data : DeviceCreateInput!) : DeviceCreatePayload!**_
 * **Rollen** **:** Device.
 * **Funktion** **:** Erstellt ein neues Device.
 * **Error** **:** 
@@ -398,7 +456,9 @@
     * _**device**_ -> _**Device!**_ : Das erstellte Device-Objekt.
     * _**token**_ -> _**String!**_ : Ein JWT, welches zur Identifikation gilt und im Authorization-Header jedes Aufrufs mitgeschickt werden muss ("Authorization": "Bearer <JWT>").
 
-## _**updateDevice(data : DeviceUpdateInput!, deviceID : ID!) : DeviceUpdatePayload!**_
+---
+
+### _**updateDevice(data : DeviceUpdateInput!, deviceID : ID!) : DeviceUpdatePayload!**_
 * **Rollen** **:** Device, User / Admin.
 * **Funktion** **:** Aktualisiert das gewünschte Device-Objekt.
 * **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder das Device nicht gefunden wurde.
@@ -414,7 +474,9 @@
   * _**DeviceUpdatePayload!**_
     * _**device**_ -> _**Device!**_ : Das aktualisierte Device-Objekt.
 
-## _**deleteDevice(deviceID : ID!) : DeviceDeletePayload!**_
+---
+
+### _**deleteDevice(deviceID : ID!) : DeviceDeletePayload!**_
 * **Rollen** **:** Device, User / Admin.
 * **Funktion** **:** Löscht das gewünschte Device-Objekt.
 * **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder das Device nicht gefunden wurde.
@@ -426,7 +488,9 @@
   * _**DeviceDeletePayload!**_
     * _**success**_ -> _**Boolean!**_ : Gibt Auskunft darüber, ob der Löschvorgang erfolgreich war.
 
-## _**createAnswer(data : AnswerCreateInput!) : AnswerCreatePayload!**_
+---
+
+### _**createAnswer(data : AnswerCreateInput!) : AnswerCreatePayload!**_
 * **Rollen** **:** Device.
 * **Funktion** **:** Erstellt die Antwort auf eine Frage einer Umfrage.
 * **Error** **:**  Wirft einen Error wenn die Berechtigung fehlt oder das Device nicht gefunden wurde.
@@ -443,3 +507,5 @@
   * _**AnswerCreatePayload!**_
     * _**answer**_ -> _**Answer!**_ : Das erstellte Answer-Objekt.
     * _**voteCreated**_ -> _**Boolean!**_ : Gibt Auskunft darüber, ob durch diese Antwort bereits ein Vote erstellt wurde. (Antworten werden auf dem Server gecached und nachdem alle Fragen von einem Device beantwortet wurden hierzu ein Vote-Objekt erstellt. Das "voteCreated"-Attribut dient somit als Vergewisserung für das Device, ob alle Antworten gegeben wurden. Es sollte jedoch stets selbst verfolgen, welche bereits gegeben wurden und welche ggf. noch fehlen.)
+
+---
