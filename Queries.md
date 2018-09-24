@@ -102,5 +102,5 @@
 ## _**Sinnvolle Queries für Devices**_
 In diesem Abschnitt werden die, für ein Device, nützlichen Query-Möglichkeiten genannt und ihre Verwendungszwecke erläutert. 
 
-### [contexts](## _**contexts(types : [QuestionType!]) : [Context!]**_)
+### [contexts](https://github.com/th-koeln/open-product-evaluation-server/wiki/Queries#contextstypes--questiontype--context)
 Bevor ein 
