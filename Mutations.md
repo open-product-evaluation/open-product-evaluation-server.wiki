@@ -1,4 +1,4 @@
-## _**Sinnvolle Queries für Devices**_
+## _**Sinnvolle Mutations für Devices**_
 In diesem Abschnitt werden die, für ein Device, nützlichen Query-Möglichkeiten genannt und ihre Verwendungszwecke erläutert. 
 
 ### [_**updateContext(data : ContextUpdateInput!, contextID : ID!)**_:](#updatecontextdata--contextupdateinput-contextid--id--contextupdatepayload)
