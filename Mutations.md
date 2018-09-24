@@ -2,7 +2,7 @@
 In diesem Abschnitt werden die, für ein Device, nützlichen Query-Möglichkeiten genannt und ihre Verwendungszwecke erläutert. 
 
 ### [_**updateContext(data : ContextUpdateInput!, contextID : ID!)**_:](#updatecontextdata--contextupdateinput-contextid--id--contextupdatepayload)
-Soll ein Steuerungsdevice genutzt werd (siehe Mutation bzw. [Beispielkomposition 2](#komposition-2)), dann kann dieses über diese Mutation jeweils die aktive Frage (activeQuestion) vorgeben, welche anschließend von einem oder allen Evaluations-Devices beantwortet werden soll.
+Soll ein Steuerungsdevice genutzt werd (siehe Mutation bzw. [Beispielkomposition 2](https://github.com/th-koeln/open-product-evaluation-server/wiki/Beispielkompositionen#komposition-2)), dann kann dieses über diese Mutation jeweils die aktive Frage (activeQuestion) vorgeben, welche anschließend von einem oder allen Evaluations-Devices beantwortet werden soll.
 
 ### [_**createState(data : StateCreateInput!, contextID : ID!)**_:](#createstatedata--statecreateinput-contextid--id--statecreatepayload)
 Möchten Devices kommunizieren, so können sie in dem aktuellen Context States erstellen, welche zu kommunizierende Daten beinhalten. Haben andere Devices nun den Context abonniert, so erhalten sie eine Nachricht und können mit den State-Daten arbeiten.
