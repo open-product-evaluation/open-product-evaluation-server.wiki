@@ -21,6 +21,13 @@ Wird eine neue Antwort von einem Device geschickt, so kann es wichtig sein, dies
 * _**answers**_ _**:**_ In diesem Feld befinden sich alle Antworten des Vote-Objektes. Diese werden für die Auswertung und Visualisierung benötigt (auch hier sollte wieder das “...on Type”-Prinzip genutzt werden).
 
 ## Alle Subscriptions:
+* [_**userUpdate(userID : ID!)**_](#userupdateuserid--id--userupdatesubscriptionpayload)
+* [_**contextUpdate(contextID : ID!)**_](#contextupdatecontextid--id--contextupdatesubscriptionpayload)
+* [_**deviceUpdate(deviceID : ID!)**_](#deviceupdatedeviceid--id--deviceupdatesubscriptionpayload)
+* [_**answerUpdate(contextID: ID!, deviceID : ID!)**_](#answerupdatecontextid-id-deviceid--id--answerupdatesubscriptionpayload)
+* [_**newVote(surveyID : ID!)**_](#newvotesurveyid--id--newvotesubscriptionpayload)
+
+---
 
 ### _**userUpdate(userID : ID!) : UserUpdateSubscriptionPayload!**_
 * **Rollen** **:** User / Admin.
