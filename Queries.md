@@ -114,7 +114,7 @@ Bevor ein Device sich einem Context zuordnet, kann es über diese Query eine Auf
 ### [_**devices(userID : ID)**_:](#devicesuserid--id--device)
 Über diese Query erhält ein Device die Informationen aller Devices aus dem selben Context. So können beispielsweise die IDs erfahren werden, um daraufhin die anderen Devices oder deren Antworten zu abonnieren. (Der Parameter userID ist nur für das AdminView relevant!)
 
-### [_**device(deviceID : ID!)**_:](#devicesuserid--id--device)
+### [_**device(deviceID : ID!)**_:](#devicedeviceid--id--device)
 Über diese Query kann ein Device direkt Informationen über sich selbst oder ein anderes Device erfragen, solange es sich im selben Context befindet.
 
 ### [_**votes(surveyID : ID!)**_:](#votessurveyid--id--vote)
