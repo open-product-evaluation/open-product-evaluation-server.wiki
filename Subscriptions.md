@@ -20,7 +20,7 @@ Wird eine neue Antwort von einem Device geschickt, so kann es wichtig sein, dies
 * _**context**_ _**:**_ Sollen Antworten nach Context sortiert werden, so kann dies anhand der, in diesem Feld gegebenen, contextID geschehen.
 * _**answers**_ _**:**_ In diesem Feld befinden sich alle Antworten des Vote-Objektes. Diese werden für die Auswertung und Visualisierung benötigt (auch hier sollte wieder das “...on Type”-Prinzip genutzt werden).
 
-## Alle Subscriptions
+## Alle Subscriptions:
 
 ### _**userUpdate(userID : ID!) : UserUpdateSubscriptionPayload!**_
 * **Rollen** **:** User / Admin.
