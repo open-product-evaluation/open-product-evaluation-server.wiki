@@ -24,14 +24,13 @@
 * [_**createContext(data : ContextCreateInput)**_](#createcontextdata--contextcreateinput--contextcreatepayload)
 * [_**updateContext(data : ContextUpdateInput!, contextID : ID!)**_](#updatecontextdata--contextupdateinput-contextid--id--contextupdatepayload)
 * [_**deleteContext(contextID : ID!)**_](#deletecontextcontextid--id--contextdeletepayload)
-
-* [_**deleteLabel(questionID : ID!, labelID : ID!)**_](#deletelabelquestionid--id-labelid--id--labeldeletepayload)
-* [_**createChoice(data : ChoiceDescriptionCreateInput!, questionID : ID!)**_](#createchoicedata--choicedescriptioncreateinput-questionid--id--choicedescriptioncreatepayload)
-* [_**updateChoice(data : ChoiceDescriptionUpdateInput!, questionID : ID!, choiceID : ID!)**_](#updatechoicedata--choicedescriptionupdateinput-questionid--id-choiceid--id--choicedescriptionupdatepayload)
-* [_**deleteChoice(questionID : ID!, choiceID : ID!)**_](#deletechoicequestionid--id-choiceid--id--choicedescriptiondeletepayload)
-* [_**createContext(data : ContextCreateInput)**_](#createcontextdata--contextcreateinput--contextcreatepayload)
-* [_**updateContext(data : ContextUpdateInput!, contextID : ID!)**_](#updatecontextdata--contextupdateinput-contextid--id--contextupdatepayload)
-* [_**deleteContext(contextID : ID!)**_](#deletecontextcontextid--id--contextdeletepayload)
+* [_**createState(data : StateCreateInput!, contextID : ID!)**_](#createstatedata--statecreateinput-contextid--id--statecreatepayload)
+* [_**updateState(data : StateUpdateInput!, contextID : ID!)**_](#updatestatedata--stateupdateinput-contextid--id--stateupdatepayload)
+* [_**deleteState(data : StateDeleteInput!, contextID : ID!)**_](#deletestatedata--statedeleteinput-contextid--id--statedeletepayload)
+* [_**createDevice(data : DeviceCreateInput!)**_](#createdevicedata--devicecreateinput--devicecreatepayload)
+* [_**updateDevice(data : DeviceUpdateInput!, deviceID : ID!)**_](#updatedevicedata--deviceupdateinput-deviceid--id--deviceupdatepayload)
+* [_**deleteDevice(deviceID : ID!)**_](#deletedevicedeviceid--id--devicedeletepayload)
+* [_**createAnswer(data : AnswerCreateInput!)**_](#createanswerdata--answercreateinput--answercreatepayload)
 
 ### _**createUser(data : UserCreateInput!) : UserCreatePayload!**_
 * **Rollen** **:** User / Admin. (Jedoch noch kein JWT erforderlich)
