@@ -1,3 +1,22 @@
+## _**Sinnvolle Queries für Devices**_
+In diesem Abschnitt werden die, für ein Device, nützlichen Query-Möglichkeiten genannt und ihre Verwendungszwecke erläutert. 
+
+### [_**updateContext(data : ContextUpdateInput!, contextID : ID!)**_:](#updatecontextdata--contextupdateinput-contextid--id--contextupdatepayload)
+
+### [_**createState(data : StateCreateInput!, contextID : ID!)**_:](#createstatedata--statecreateinput-contextid--id--statecreatepayload)
+
+### [_**updateState(data : StateUpdateInput!, contextID : ID!)**_:](#updatestatedata--stateupdateinput-contextid--id--stateupdatepayload)
+
+### [_**deleteState(data : StateDeleteInput!, contextID : ID!)**_:](#deletestatedata--statedeleteinput-contextid--id--statedeletepayload)
+
+### [_**createDevice(data : DeviceCreateInput!)**_:](#createdevicedata--devicecreateinput--devicecreatepayload)
+
+### [_**updateDevice(data : DeviceUpdateInput!, deviceID : ID!)**_:](#updatedevicedata--deviceupdateinput-deviceid--id--deviceupdatepayload)
+
+### [_**deleteDevice(deviceID : ID!)**_:](#deletedevicedeviceid--id--devicedeletepayload)
+
+### [_**createAnswer(data : AnswerCreateInput!)**_:](#createanswerdata--answercreateinput--answercreatepayload)
+
 ## Alle Mutations:
 * [_**createUser(data : UserCreateInput!)**_](#createuserdata--usercreateinput--usercreatepayload)
 * [_**updateUser(data : UserUpdateInput!, userID : ID!)**_](#updateuserdata--userupdateinput-userid--id--userupdatepayload)
