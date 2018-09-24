@@ -19,12 +19,19 @@
 * [_**updateLabel(data : LabelUpdateInput!, questionID : ID!, labelID : ID!)**_](#updatelabeldata--labelupdateinput-questionid--id-labelid--id--labelupdatepayload)
 * [_**deleteLabel(questionID : ID!, labelID : ID!)**_](#deletelabelquestionid--id-labelid--id--labeldeletepayload)
 * [_**createChoice(data : ChoiceDescriptionCreateInput!, questionID : ID!)**_](#createchoicedata--choicedescriptioncreateinput-questionid--id--choicedescriptioncreatepayload)
+* [_**updateChoice(data : ChoiceDescriptionUpdateInput!, questionID : ID!, choiceID : ID!)**_](#updatechoicedata--choicedescriptionupdateinput-questionid--id-choiceid--id--choicedescriptionupdatepayload)
+* [_**deleteChoice(questionID : ID!, choiceID : ID!)**_](#deletechoicequestionid--id-choiceid--id--choicedescriptiondeletepayload)
+* [_**createContext(data : ContextCreateInput)**_](#createcontextdata--contextcreateinput--contextcreatepayload)
+* [_**updateContext(data : ContextUpdateInput!, contextID : ID!)**_](#updatecontextdata--contextupdateinput-contextid--id--contextupdatepayload)
+* [_**deleteContext(contextID : ID!)**_](#deletecontextcontextid--id--contextdeletepayload)
 
-* [_**deleteItem(questionID : ID!, itemID : ID!)**_](#deleteitemquestionid--id-itemid--id--itemdeletepayload)
-* [_**createLabel(data : LabelCreateInput!, questionID : ID!)**_](#createlabeldata--labelcreateinput-questionid--id--labelcreatepayload)
-* [_**updateLabel(data : LabelUpdateInput!, questionID : ID!, labelID : ID!)**_](#updatelabeldata--labelupdateinput-questionid--id-labelid--id--labelupdatepayload)
 * [_**deleteLabel(questionID : ID!, labelID : ID!)**_](#deletelabelquestionid--id-labelid--id--labeldeletepayload)
 * [_**createChoice(data : ChoiceDescriptionCreateInput!, questionID : ID!)**_](#createchoicedata--choicedescriptioncreateinput-questionid--id--choicedescriptioncreatepayload)
+* [_**updateChoice(data : ChoiceDescriptionUpdateInput!, questionID : ID!, choiceID : ID!)**_](#updatechoicedata--choicedescriptionupdateinput-questionid--id-choiceid--id--choicedescriptionupdatepayload)
+* [_**deleteChoice(questionID : ID!, choiceID : ID!)**_](#deletechoicequestionid--id-choiceid--id--choicedescriptiondeletepayload)
+* [_**createContext(data : ContextCreateInput)**_](#createcontextdata--contextcreateinput--contextcreatepayload)
+* [_**updateContext(data : ContextUpdateInput!, contextID : ID!)**_](#updatecontextdata--contextupdateinput-contextid--id--contextupdatepayload)
+* [_**deleteContext(contextID : ID!)**_](#deletecontextcontextid--id--contextdeletepayload)
 
 ### _**createUser(data : UserCreateInput!) : UserCreatePayload!**_
 * **Rollen** **:** User / Admin. (Jedoch noch kein JWT erforderlich)
