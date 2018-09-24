@@ -20,6 +20,16 @@ Bevor ein Device sich einem Context zuordnet, kann es über diese Query eine Auf
 Möchte ein Device eine Live-Visualisierung der Votes oder Antworten machen, so benötigt es zunächst die bereits persistierten Votes als Grundlage. Daraufhin können diese Abonniert werden, um weitere Votes oder Antworten abzufangen und in der Visualisierung zu integrieren.
 
 ## Alle Queries:
+* [_**users**_:](#users--user)
+* [_**user(userID : ID!)**_:](#useruserid--id--user)
+* [_**surveys**_:](#surveys--survey)
+* [_**survey(surveyID : ID!)**_:](#surveysurveyid--id--survey)
+* [_**votes(surveyID : ID!)**_:](#votessurveyid--id--vote)
+* [_**contexts(types: [QuestionType!])**_:](#contextstypes--questiontype--context)
+* [_**context(contextID : ID!)**_:](#contextcontextid--id--context)
+* [_**state(contextID : ID!, key : String!)**_:](#statecontextid--id-key--string--state)
+* [_**devices(userID : ID)**_:](#devicesuserid--id--device)
+* [_**device(deviceID : ID!)**_:](#devicedeviceid--id--device)
 
 ### _**users : [User!]**_
 * **Rollen** **:** User / Admin.
