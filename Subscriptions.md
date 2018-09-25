@@ -1,3 +1,5 @@
+Subscriptions werden auf client Seite mit Websockets realisiert. Hierzu ist folgende URL zu verwenden: _**ws://localhost:3000**_
+
 ## _**Sinnvolle Subscriptions für Devices**_
 In diesem Abschnitt werden die, für ein Device, nützlichen Subscription-Möglichkeiten genannt und ihre Verwendungszwecke erläutert. 
 
