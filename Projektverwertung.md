@@ -1,56 +1,56 @@
 # Projektverwertung
 
 ## Allgemein
-* Benennung der Entitäten (Context, Devices, …)
-* Bugfixes
-* Nutzung von getrennten Repositories im neuen Semester?
-* Getrennte Schnittstellen für User und Devices?
+* **Benennung der Entitäten (Context, Devices, …)**
+* _Bugfixes_
+* **Nutzung von getrennten Repositories im neuen Semester?**
+* **Getrennte Schnittstellen für User und Devices?**
 * Sicherheitsfaktoren
 * Deployment
 * Datenschutz
-* Sprache: Englisch / Lokalisierung 
+* _Sprache: Englisch / Lokalisierung_
 * Diskussion und Überarbeitung des Dokumentationsprozesses
-* Keine persönliche Kommunikation mit anderen Teams, nur Issues
+* _Keine persönliche Kommunikation mit anderen Teams, nur Issues_
 * Linter Regeln diskutieren
-* Diskussion: Entfernen von Devices
+* **Diskussion: Entfernen von Devices**
 
 ## Backend
-* Bilder getrennt von Entitäten löschen können
-* Owner über E-mail zu Device oder Context hinzufügen (Diskussion: Datenschutz?)
+* _Bilder getrennt von Entitäten löschen können_
+* _Owner über E-mail zu Device oder Context hinzufügen_
 * Evaluation der Sichtbarkeit von Contexts und Devices (beispielsweise bei Visualisierung)
 * Registrierung von Devices (möglicherweise 2 Typen von Devices, kurz und langfristig)
-* Automatische Verarbeitung von Files und Co (Cleaning)
+* _Automatische Verarbeitung von Files und Co (Cleaning)_
 * Diskussion Datenbank (Vertiefung)
-* Dateimanagement (Checksum, Maximale Uploadgröße, Imagetypen, Thumbnails, Responsive Images)
-* Timestamps bei Antworten für die Visualisierung
+* _Dateimanagement (Checksum, Maximale Uploadgröße, Imagetypen, Thumbnails, Responsive Images)_
+* _Timestamps bei Antworten für die Visualisierung_
 * CORS Einstellungen ausarbeiten
 * Endpunkte / Deployment für Webclients und das Adminview diskutieren (Wo und wie?)
 * Diskussion von externen Daten über den static Ordner (aktuell werden alle Dateien darüber ausgeliefert)
 * Welche Dateien werden werden wie mit JWT geschützt?
 * Tests vervollständigen, weitere Testarten
-* Berechnung von Visualisierung im Backend
+* _Berechnung von Visualisierung im Backend_
 * Iteration des Hashing / ID Store
 * Trennung der Survey und Context States, Survey: aktiv/inaktiv, Context: private/public
-* Sinnvolle Seeds
+* _Sinnvolle Seeds_
 * Diskussion und Iteration: Implementierung weiterer Loginverfahren
 * Löschen von Votes (es sollte eine intelligentere Lösung geben als schlichtes Löschen)
 * Evaluation der Shared States
 * Evaluation der zusätzlichen Bilder bei Umfragen
-* updateSurvey gibt bei isPublic „true“ oder „false“ zurück (String)
+* _updateSurvey gibt bei isPublic „true“ oder „false“ zurück (String)_
 * Iteration: Benennung der Mutationen, zusätzliche Mutationen für bestimmte Änderungen (addUserToDevice, …)
 
 ## Frontend
-* Filtern und Sortieren von Daten
-* Pagination
-* Durchsuchen von Datensätzen und nicht nur Namen
-* Überarbeitung der Visualisierung
+* _Filtern und Sortieren von Daten_
+* _Pagination_
+* _Durchsuchen von Datensätzen und nicht nur Namen_
+* _Überarbeitung der Visualisierung_
 * History / Timeline für Devices und Context bei Survey
 * Exportfunktion (PDF, CSV)
-* Import von Daten (eher optional)
+* _Import von Daten (eher optional)_
 * Gebrauchstauglichkeit (Löschen von votes bei Questionupdate, Form Validation)
 * (Global suche)
 * Responsive images
-* Rechteinformationen bei Anmeldung erhalten um nur die zugelassenen Daten zu erhalten
+* _Rechteinformationen bei Anmeldung erhalten um nur die zugelassenen Daten zu erhalten_
 * Tests
 * Cross Browser Testing
 * Anleitung / Weitere Informationen auf der Login Seite
