@@ -18,6 +18,11 @@
 * _Bilder getrennt von Entitäten löschen können_
 * _Owner über E-mail zu Client oder Domain hinzufügen_
 * Evaluation der Sichtbarkeit von Domains und Clients (beispielsweise bei Visualisierung)
+  * Zusammenfassen der Votes von flüchtigen Clients
+  * Bei flüchtigen Clients wird keine ClientID gespeichert / geteilte ID (null)
+  * Clients können alle öffentlichen Domains sehen
+  * User können nur die eigenen Domänen sehen, sowie alle Clients der Domains
+  * Als nicht Admin User sieht man nur die eigenen Clients in der Clientübersicht
 * Registrierung von Clients (möglicherweise 2 Typen Clients Devices, kurz und langfristig)
   * Anmeldung kurzfristige Clients:
     * Geben bei Registrierung die ID der Domain an, Client hat keinen Namen 
