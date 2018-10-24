@@ -19,6 +19,15 @@
 * _Owner über E-mail zu Device oder Context hinzufügen_
 * Evaluation der Sichtbarkeit von Contexts und Devices (beispielsweise bei Visualisierung)
 * Registrierung von Devices (möglicherweise 2 Typen von Devices, kurz und langfristig)
+  * Anmeldung kurzfristige Clients:
+    * Geben bei Registrierung die ID der Domain an, Client hat keinen Namen 
+    * Werden nach gelöscht, wenn der Answer Cache geleert wird
+  * Anmeldung langfristige Clients:
+    * Werden über den Adminview erstellt (mit Namen)
+    * Wir kopieren AppleTV (mit Codezugriff)
+    * Muss sich mit dem Code anmelden
+    * Wird durch User über den Adminview entfernt
+    * Nur diese Art von Client kann eine Liste öffentlicher Domänen erhalten
 * _Automatische Verarbeitung von Files und Co (Cleaning)_
 * Diskussion Datenbank (Vertiefung)
 * _Dateimanagement (Checksum, Maximale Uploadgröße, Imagetypen, Thumbnails, Responsive Images)_
