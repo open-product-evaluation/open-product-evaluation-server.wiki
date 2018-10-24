@@ -1,10 +1,10 @@
 # Projektverwertung
 
 ## Allgemein
-* **Benennung der Entitäten (Context, Devices, …)**
+* **Benennung der Entitäten (Domain, Clients, …)**
 * _Bugfixes_
 * **Nutzung von getrennten Repositories im neuen Semester?**
-* **Getrennte Schnittstellen für User und Devices?**
+* **Getrennte Schnittstellen für User und Clients?**
 * Sicherheitsfaktoren
 * Deployment
 * Datenschutz
@@ -16,9 +16,9 @@
 
 ## Backend
 * _Bilder getrennt von Entitäten löschen können_
-* _Owner über E-mail zu Device oder Context hinzufügen_
-* Evaluation der Sichtbarkeit von Contexts und Devices (beispielsweise bei Visualisierung)
-* Registrierung von Devices (möglicherweise 2 Typen von Devices, kurz und langfristig)
+* _Owner über E-mail zu Client oder Domain hinzufügen_
+* Evaluation der Sichtbarkeit von Domains und Clients (beispielsweise bei Visualisierung)
+* Registrierung von Clients (möglicherweise 2 Typen Clients Devices, kurz und langfristig)
   * Anmeldung kurzfristige Clients:
     * Geben bei Registrierung die ID der Domain an, Client hat keinen Namen 
     * Werden nach gelöscht, wenn der Answer Cache geleert wird
@@ -39,11 +39,11 @@
 * Tests vervollständigen, weitere Testarten
 * _Berechnung von Visualisierung im Backend_
 * Iteration des Hashing / ID Store
-* Trennung der Survey und Context States, Survey: aktiv/inaktiv, Context: private/public
+* Trennung der Survey und Domain States, Survey: aktiv/inaktiv, Context: private/public
 * _Sinnvolle Seeds_
 * Diskussion und Iteration: Implementierung weiterer Loginverfahren
 * Löschen von Votes (es sollte eine intelligentere Lösung geben als schlichtes Löschen)
-* Evaluation der Shared States
+* Evaluation der Domain Shared States
 * Evaluation der zusätzlichen Bilder bei Umfragen
 * _updateSurvey gibt bei isPublic „true“ oder „false“ zurück (String)_
 * Iteration: Benennung der Mutationen, zusätzliche Mutationen für bestimmte Änderungen (addUserToDevice, …)
@@ -53,7 +53,7 @@
 * _Pagination_
 * _Durchsuchen von Datensätzen und nicht nur Namen_
 * _Überarbeitung der Visualisierung_
-* History / Timeline für Devices und Context bei Survey
+* History / Timeline für Clients und Domain bei Survey
 * Exportfunktion (PDF, CSV)
 * _Import von Daten (eher optional)_
 * Gebrauchstauglichkeit (Löschen von votes bei Questionupdate, Form Validation)
