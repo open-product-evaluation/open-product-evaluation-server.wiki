@@ -39,6 +39,8 @@
 * _Timestamps bei Antworten für die Visualisierung_
 * CORS Einstellungen ausarbeiten
 * Endpunkte / Deployment für Webclients und das Adminview diskutieren (Wo und wie?)
+  * Der Adminview wird fester Bestandteil des Servers
+  * Clients laufen über eigenene Prozesse/Server (entkoppelt vom Server) 
 * Diskussion von externen Daten über den static Ordner (aktuell werden alle Dateien darüber ausgeliefert)
 * Welche Dateien werden werden wie mit JWT geschützt?
 * Tests vervollständigen, weitere Testarten
