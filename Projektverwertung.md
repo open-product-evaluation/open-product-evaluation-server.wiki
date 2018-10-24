@@ -42,18 +42,26 @@
   * Der Adminview wird fester Bestandteil des Servers
   * Clients laufen über eigene Prozesse/Server (entkoppelt vom Server) 
 * Diskussion von externen Daten über den static Ordner (aktuell werden alle Dateien darüber ausgeliefert)
-* Welche Dateien werden werden wie mit JWT geschützt?
 * Tests vervollständigen, weitere Testarten
 * _Berechnung von Visualisierung im Backend_
 * Iteration des Hashing / ID Store
-* Trennung der Survey und Domain States, Survey: aktiv/inaktiv, Context: private/public
+  * Besseres Hashing
+  * 10 Zeichen IDs
+  * 32 Zeichen (2-9 und a-z ohne o und i)
+* Trennung der Survey und Domain States, Survey: aktiv/inaktiv, Domain: private/public (läuft so)
 * _Sinnvolle Seeds_
-* Diskussion und Iteration: Implementierung weiterer Loginverfahren
 * Löschen von Votes (es sollte eine intelligentere Lösung geben als schlichtes Löschen)
+  * Es gibt verschiedenen Versionen von Umfragen
+  * Diese werden in den Antworten / Ergebnissen / Visualisierung dargestellt
+  * Warnung, wenn Inhalte bearbeitet werden
 * Evaluation der Domain Shared States
+  * Wird im neuen Referenzclient genutzt
 * Evaluation der zusätzlichen Bilder bei Umfragen
+  * Wird im neuen Referenzclient genutzt (denken sich selbst Anwendungsfälle aus)
 * _updateSurvey gibt bei isPublic „true“ oder „false“ zurück (String)_
 * Iteration: Benennung der Mutationen, zusätzliche Mutationen für bestimmte Änderungen (addUserToDevice, …)
+* Vorschaubild einer Umfrage explizit anlegen
+* Exportfunktion (PDF, CSV)
 
 ## Frontend
 * _Filtern und Sortieren von Daten_
@@ -61,10 +69,8 @@
 * _Durchsuchen von Datensätzen und nicht nur Namen_
 * _Überarbeitung der Visualisierung_
 * History / Timeline für Clients und Domain bei Survey
-* Exportfunktion (PDF, CSV)
 * _Import von Daten (eher optional)_
 * Gebrauchstauglichkeit (Löschen von votes bei Questionupdate, Form Validation)
-* (Global suche)
 * Responsive images
 * _Rechteinformationen bei Anmeldung erhalten um nur die zugelassenen Daten zu erhalten_
 * Tests
@@ -75,3 +81,7 @@
 * Copy-to-Clipboard-Funktion bei Surveys und Contexts
 * User bei Umfragen und Kontexten anzeigen
 * Tags bei Images bearbeiten
+
+## Zusatzthemen, falls Langweile
+* Diskussion und Iteration: Implementierung weiterer Loginverfahren
+* (Global suche)
