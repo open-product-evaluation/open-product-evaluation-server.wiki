@@ -1,13 +1,9 @@
-# Open Product Evaluation Architektur
+In diesem Dokument werden zunächst alle wichtigen Architekur- und Softwarekomponenten des Umfragentools beschrieben, sowie ihre Aufgaben und Kommunikationswege erläutert. Anschließend wird die Nutzung des Backends anhand verschiedener Beispiele genauer beleuchtet.
 
-Dieses Wiki beschreibt die Architektur, Datenstrukturen und Schnittstellen des `open-product-evaluation-server`. Zu Beginn werden die Anforderungen an die Architektur und Schnittstellen formuliert und im Anschluss die dafür notwendige Datenstruktur beschrieben. Zuletzt wird die Datenstruktur für GraphQL beschrieben und welche Querys, Mutations und Subscriptions notwendig sind.
+* [[Architektur & Softwarekomponenten|Architektur & Softwarekomponenten]]
 
-## Anforderungen
+* [[GraphQL-Datenstrukturen im Detail|GraphQL-Datenstrukturen im Detail]]
 
-Für die Architektur wurden die folgenden Anforderungen formuliert:
+* [[Queries, Mutations & Subscriptions|Queries, Mutations und Subscriptions]]
 
-* Die einzelnen Systemkomponenten sollen möglichst entkoppelt Arbeiten.
-* Das System muss lokal arbeiten, als auch über das Internet erreichbar sein.
-* Das System soll die Bewertung von Projektarbeiten anhand verschiedener Methoden ermöglichen.
-* Das System soll auf verschiedenen Endgeräten verfügbar sein.
-* Das System soll eine große Menge von Eingabegeräten unterstützen.
+* [[Beispielkompositionen|Beispielkompositionen]]
