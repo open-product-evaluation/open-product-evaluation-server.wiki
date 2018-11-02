@@ -63,12 +63,12 @@ query getSurveys {
       context
       answers {
         question
-        ... on LikeAnswer {question liked}
-        ... on LikeDislikeAnswer {question liked}
-        ... on ChoiceAnswer {question choice}
-        ... on RegulatorAnswer {question rating normalized}
-        ... on RankingAnswer {question rankedItems}
-        ... on FavoriteAnswer {question favoriteItem}
+        ... on LikeAnswer { question liked }
+        ... on LikeDislikeAnswer { question liked }
+        ... on ChoiceAnswer { question choice }
+        ... on RegulatorAnswer { question rating normalized }
+        ... on RankingAnswer { question rankedItems }
+        ... on FavoriteAnswer { question favoriteItem }
       }
     }
     images { id url name type hash tags creationDate }
@@ -84,7 +84,7 @@ query getSurveys {
 **Bestimmte Umfrage**
 ```graphql
 query getSurvey {
-  survey(surveyID: "${surveyID}") {
+  survey(surveyID: "") {
     id
     title
     isPublic
@@ -214,8 +214,8 @@ mutation deleteQuestion {
 mutation createImage($file: Upload!) {
   createBonusImage(
     data: {
-      tags: [${tagData}],
-      surveyID: "${surveyID}"
+      tags: ["", ""],
+      surveyID: ""
     },
     image: $file
   ) {
@@ -228,7 +228,7 @@ mutation createImage($file: Upload!) {
 ```graphql
 mutation deleteImage {
   deleteBonusImage(
-    imageID: "${imageID}"
+    imageID: ""
   ) { success }
 }
 ```
