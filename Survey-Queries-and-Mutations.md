@@ -1,11 +1,11 @@
 ## Umfragen
 **Umfrage erstellen**
 ```graphql
-{
+mutation createSurvey {
   createSurvey(
     data: {
-      title: "<title>",
-      description: "<description>"
+      title: "",
+      description: ""
     }
   ) {
     survey {
@@ -13,21 +13,6 @@
       title
       description
       isPublic
-      types
-      votes { id }
-      images { id }
-      contexts { id }
-      questions { id }
-      lastUpdate
-      creationDate
-      creator {
-        id
-        lastName
-        firstName
-        email
-        creationDate
-        lastUpdate
-      }
     }
   }
 }
