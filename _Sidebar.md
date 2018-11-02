@@ -5,5 +5,6 @@
   * [[Queries|Queries]]
   * [[Mutations|Mutations]]
   * [[Subscriptions|Subscriptions]]
+  * [[Query Beispiele|Query Examples]]
 * [[Beispielkompositionen|Beispielkompositionen]]
 * [[Projektverwertung|Projektverwertung]]
