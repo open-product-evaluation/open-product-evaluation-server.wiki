@@ -92,66 +92,65 @@ query getSurveys {
 
 **Bestimmte Umfrage**
 ```graphql
-{
-  survey(surveyID: 1) {
+query getSurvey {
+  survey(surveyID: "${surveyID}") {
+    id
+    title
+    isPublic
+    description
     types
     questions {
       id
-      description
       value
+      type
+      description
       items {
-        image { url }
+        id
         label
+        image { id }
       }
-      ... on LikeQuestion {
-        likeIcon {
+      ... on RegulatorQuestion {
+        min
+        max
+        default
+        stepSize
+        labels {
           id
-          url
-          name
-          hash
-          tags
-        }
-      }
-      ... on LikeDislikeQuestion {
-        likeIcon {
-          id
-          url
-          name
-          hash
-          tags
-        }
-        dislikeIcon {
-          id
-          url
-          name
-          hash
-          tags
+          label
+          value
+          image { id }
         }
       }
       ... on ChoiceQuestion {
-        choices {
-          image { url }
-          label
-          code
-        }
-        defaultChoice: default
-      }
-      ... on RegulatorQuestion {
-        labels {
-          image { url }
-          label
-          value
-        }
-        default
-        max
-        min
-        stepSize
-      }
-      items {
-        image { url }
-        label
+        choiceDefault: default
+          choices {
+            id
+            code
+            label
+            image { id }
+          }
       }
     }
+    votes {
+      id
+      context
+      device
+      creationDate
+      answers {
+        question
+        ... on LikeAnswer { question liked }
+        ... on LikeDislikeAnswer { question liked }
+        ... on ChoiceAnswer { question choice }
+        ... on RegulatorAnswer { question rating normalized }
+        ... on RankingAnswer { question rankedItems }
+        ... on FavoriteAnswer { question favoriteItem }
+      }
+    }
+    images { id }
+    contexts { id }
+    lastUpdate
+    creationDate
+    creator { id }
   }
 }
 ```
