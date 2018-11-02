@@ -7,6 +7,7 @@
   * [[Subscriptions|Subscriptions]]
 * Query und Mutation Beispiel
   * [[Umfragen|Survey Queries and Mutations]]
+  * [[Fragen|Question Queries and Mutations]]
   * [[Contexte|Context Queries and Mutations]]
   * [[Geräte|Device Queries and Mutations]]
   * [[User|User Queries and Mutations]]
