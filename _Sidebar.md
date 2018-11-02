@@ -5,6 +5,10 @@
   * [[Queries|Queries]]
   * [[Mutations|Mutations]]
   * [[Subscriptions|Subscriptions]]
-  * [[Query Beispiele|Query Examples]]
+* Query und Mutation Beispiel
+  * [[Umfragen|Umfragen]]
+  * [[Contexte|Contexte]]
+  * [[Geräte|Geräte]]
+  * [[User|User]]
 * [[Beispielkompositionen|Beispielkompositionen]]
 * [[Projektverwertung|Projektverwertung]]
