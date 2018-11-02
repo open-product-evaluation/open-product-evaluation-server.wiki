@@ -20,42 +20,20 @@ mutation createSurvey {
 
 **Umfrage bearbeiten**
 ```graphql
-{
+mutation updateSurvey {
   updateSurvey(
-    surveyID: 1,
+    surveyID: "",
     data: {
-      title: "<title>",
-      description: "<description>",
-      isPublic: true,
-      questions: [
-        "1",
-        "2",
-        "3",
-        "4", 
-        "5"
-      ]
+      title: "",
+      description: "",
+      isPublic: false
     }
   ) {
     survey {
       id
       title
-      description
       isPublic
-      types
-      votes { id }
-      images { id }
-      contexts { id }
-      questions { id }
-      lastUpdate
-      creationDate
-      creator {
-        id
-        lastName
-        firstName
-        email
-        creationDate
-        lastUpdate
-      }
+      description
     }
   }
 }
@@ -63,8 +41,8 @@ mutation createSurvey {
 
 **Umfrage entfernen**
 ```graphql
-{
-  deleteSurvey(surveyID: 1) {
+mutation deleteSurvey {
+  deleteSurvey(surveyID: "") {
     success
   }
 }
@@ -72,50 +50,41 @@ mutation createSurvey {
 
 **Alle Umfragen**
 ```graphql
-{
+query getSurveys {
   surveys {
     id
     title
     isPublic
+    description
     types
+    questions {
+      id
+      value
+      type
+      description
+      ... on RegulatorQuestion { labels { image { id } } }
+      ... on ChoiceQuestion { choices { id code label image { id } } }
+      ... on RankingQuestion { items { image { id } } }
+      ... on FavoriteQuestion { items { image { id } } }
+    }
     votes {
       id
       context
       answers {
         question
-        ...on LikeAnswer {question liked}
-        ...on LikeDislikeAnswer {question liked}
-        ...on ChoiceAnswer {question choiceCode}
-        ...on RegulatorAnswer {question rating normalized}
-        ...on RankingAnswer {question rankedImages}
-        ...on FavoriteAnswer {question favoriteImage}
+        ... on LikeAnswer {question liked}
+        ... on LikeDislikeAnswer {question liked}
+        ... on ChoiceAnswer {question choice}
+        ... on RegulatorAnswer {question rating normalized}
+        ... on RankingAnswer {question rankedItems}
+        ... on FavoriteAnswer {question favoriteItem}
       }
     }
-    images { id }
+    images { id url name type hash tags creationDate }
     contexts { id }
-    questions {
-      id
-      description
-      ... on RegulatorQuestion {
-        labels {
-          image { id }
-        }
-      }
-      ... on ChoiceQuestion {
-        choices {
-          image { id }
-        }
-      }
-    }
     lastUpdate
     creationDate
-    creator {
-      id
-      lastName
-      firstName
-      email
-      creationDate
-      lastUpdate
+    creator { id lastName firstName email creationDate lastUpdate
     }
   }
 }
