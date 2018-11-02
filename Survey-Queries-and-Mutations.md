@@ -39,15 +39,6 @@ mutation updateSurvey {
 }
 ```
 
-**Umfrage entfernen**
-```graphql
-mutation deleteSurvey {
-  deleteSurvey(surveyID: "") {
-    success
-  }
-}
-```
-
 **Alle Umfragen**
 ```graphql
 query getSurveys {
@@ -155,6 +146,15 @@ query getSurvey {
 }
 ```
 
+**Umfrage entfernen**
+```graphql
+mutation deleteSurvey {
+  deleteSurvey(surveyID: "") {
+    success
+  }
+}
+```
+
 ## Fragen
 **Frage erstellen**
 ```graphql
@@ -181,38 +181,21 @@ mutation createQuestion {
 
 **Frage bearbeiten**
 ```graphql
-{
-  updateLikeQuestion(
-    questionID: 1,
+mutation updateQuestion {
+  updateQuestion(
+    questionID: "",
     data: {
-      items: [
-        {
-          image: 1,
-          label: "<label>"}
-      ],
-      value: "<frage>"
+      value: "",
+      description: ""
     }
   ) {
-    survey {
-      types
-      questions {
-        id
-        description
-        value
-        ... on LikeQuestion {
-          likeIcon {
-            id
-            url
-            name
-            hash
-            tags
-          }
-        }
-        items {
-          image { url }
-          label
-        }
-      }
+    question {
+      id
+      type
+      value
+      lastUpdate
+      description
+      creationDate
     }
   }
 }
@@ -220,11 +203,10 @@ mutation createQuestion {
 
 **Frage entfernen**
 ```graphql
-{
-  deleteQuestion(questionID: 1) { success }
+mutation deleteQuestion {
+  deleteQuestion(questionID: "") { success }
 }
 ```
-
 
 ## Bilder
 **Bild zur Umfrage hinzufügen**
