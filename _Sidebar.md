@@ -5,12 +5,5 @@
   * [[Queries|Queries]]
   * [[Mutations|Mutations]]
   * [[Subscriptions|Subscriptions]]
-* Query und Mutation Beispiele
-  * [[Umfragen|Survey Queries and Mutations]]
-    * [[Fragen|Question Queries and Mutations]]
-    * [[Bilder|Survey Images Queries and Mutations]]
-  * [[Contexte|Context Queries and Mutations]]
-  * [[Geräte|Device Queries and Mutations]]
-  * [[User|User Queries and Mutations]]
 * [[Beispielkompositionen|Beispielkompositionen]]
 * [[Projektverwertung|Projektverwertung]]
