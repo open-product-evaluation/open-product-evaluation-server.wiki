@@ -6,4 +6,3 @@
   * [[Mutations|Mutations]]
   * [[Subscriptions|Subscriptions]]
 * [[Beispielkompositionen|Beispielkompositionen]]
-* [[Projektverwertung|Projektverwertung]]
