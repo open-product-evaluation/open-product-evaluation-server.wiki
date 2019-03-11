@@ -1,9 +1,5 @@
-In diesem Dokument werden zunächst alle wichtigen Architekur- und Softwarekomponenten des Umfragentools beschrieben, sowie ihre Aufgaben und Kommunikationswege erläutert. Anschließend wird die Nutzung des Backends anhand verschiedener Beispiele genauer beleuchtet.
+This document is only supposed to give a first insight about the thought of architecture and the most important hard- and software components. Deeper insights can be won by reading the [API-documentation](https://th-koeln.github.io/open-product-evaluation-server/) or by using the playground (http://localhost:3000/playground development only) or graphql voyager (http://localhost:3000/voyager development only).
 
-* [[Architektur und Softwarekomponenten|Architektur und Softwarekomponenten]]
+* [[Architecture & Softwarecomponents|Architecture-and-softwarecomponents]]
 
-* [[GraphQL-Datenstrukturen im Detail|GraphQL-Datenstrukturen im Detail]]
-
-* [[Queries, Mutations & Subscriptions|Queries, Mutations und Subscriptions]]
-
-* [[Beispielkompositionen|Beispielkompositionen]]
+* [[Example compositions|Example-compositions]]
