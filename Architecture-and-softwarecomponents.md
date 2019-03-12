@@ -68,12 +68,12 @@ To remove a client from a domain, the _**updateClient(data : DeviceUpdateInput!,
 (every other interaction with clients can be seen in the API-documentation)
 
 ## Hardware:
-The hardware is an optional component that is always connected to a client. It represents additional hardware used to enhance voting, like hardware-buttons, slider or additional displays. These are mostly used in addition to microcontroller, which interpret theirr signals and send valid answers tto the backend. It gets every information needed (that is survey specific) from the client.
+The hardware is an optional component that is always connected to a client. It represents additional hardware used to enhance voting, like hardware-buttons, slider or additional displays. These are mostly used in addition to microcontrollers, which interpret their signals and send valid answers to the backend. It gets every information needed (that is survey specific) from the client.
 
 ## Question:
 A question is a softwarecomponent inside of the backend. It is created by a user in the adminview and always a part of a survey. Questions can be of various types which have partly different attributes, such as: 
 
-* _**Like**_ _**:**_ Represents a question where the participant can communicate that he / she liked something (or be neutral by answering with 'null' or false). Its mostly needed when there is only this single question and people could simply share a like when walking by (in crowded places).
+* _**LIKE**_ _**:**_ Represents a question where the participant can communicate that he / she liked something (or be neutral by answering with 'null' or false). Its mostly needed when there is only this single question and people could simply share a like when walking by (in crowded places).
 * _**LIKEDISLIKE**_ _**:**_ Represents a question where the participant can communicate that he / she liked or disliked something (or be neutral by answering with 'null').
 * _**CHOICE**_ _**:**_ Represents a question where the participant can choose between different choices / answer options (or be neutral by answering with 'null').
 * _**REGULATOR**_ _**:**_ Represents a question where the participant can give a rating thats in between a minimum and maximum value (or be neutral by answering with 'null').
