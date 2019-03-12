@@ -2,7 +2,7 @@ The image below visualizes the thought of architecture of the system. Each compo
 
 In addition, more and deeper informations about all softwarecomponents can be looked up in the [API-documentation](https://th-koeln.github.io/open-product-evaluation-server/).
 
-![Architektur](files/Architektur.png "Architektur")
+![Architecture](files/Architecture.png "Architecture")
 
 ## Adminview:
 The adminview represents the administration UI for creating and managing surveys. Here, users can see all of their surveys, domains and client. In addition they have following possibilities:

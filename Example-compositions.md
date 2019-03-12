@@ -2,7 +2,7 @@ Im folgenden Abschnitt werden drei Beispielkompositionen für die Nutzung von De
 
 ## Komposition 1:
 
-![Komposition 1](files/Komposition1.png "Komposition 1")
+![Composition 1](files/Composition1.png "Composition 1")
 
 In dieser Komposition befinden sich drei Devices, welche jeweils eigenständig die Beantwortung einer ganzen Umfrage vollziehen. Diese sind alle im Backend registriert und haben sich an den gleichen Context gebunden. Jedes Device erhielt bei der Bindung an den Context ein aktualisiertes Device-Objekt / eine aktualisierte Device-Datenstruktur zurück, in welcher sich eine Referenz zum Context und somit zu der zugehörigen Umfrage befinden. Somit können sie nach der Bindung direkt mit der Umfrage beginnen. Für die Darstellung der Umfrage ist hier jedes Device selbst zuständig. 
 
@@ -14,7 +14,7 @@ Device 1 ist hierbei beispielsweise ein Raspberry Pi, an welchen die benötigte 
 
 ## Komposition 2:
 
-![Komposition 2](files/Komposition2.png "Komposition 2")
+![Composition 2](files/Composition2.png "Composition 2")
 
 Die zweite Komposition ist der ersten sehr ähnlich. Auch hier übernimmt jedes Device die Beantwortung einer vollständigen Umfrage. Der einzige Unterschied ist der Einsatz eines gemeinsamen Umfragen-Bildschirm. Dieser zeigt die Fragen an und entscheidet, welche Frage als nächstes beantwortet werden muss. Somit findet hier eine Synchronisation der Devices statt, da sie zu jeder Zeit dieselbe Frage parallel beantworten.
 
@@ -27,7 +27,7 @@ Der Survey Display könnte hier ein Raspberry Pi oder jedes andere Gerät sein, 
 
 ## Komposition 3:
 
-![Komposition 3](files/Komposition3.png "Komposition 3")
+![Composition 3](files/Composition3.png "Composition 3")
 
 Diese Komposition veranschaulicht den Nutzen des gemeinsamen Speichers eines Contexts. Die Evaluations-Devices bearbeiten hier wieder eigenständig die gesamte Umfrage. Zusätzlich findet sich hier jedoch ein Bildschirm, auf welchem, zwischen den Devices, geteilte Informationen dargestellt werden können.
 
