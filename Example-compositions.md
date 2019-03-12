@@ -1,6 +1,6 @@
 This chapter will give you an impression of what clients can be used for and how they could interact to enhance the participants voting experience. These are only three of nearly endless possibilities to combine clients, but in our opinion they will be the most used ones. Even though each of these compositions consist of three clients, the amount is not fixed to that. Its still only an example of what could be done.
 
-## Komposition 1:
+## Composition 1:
 
 ![Composition 1](files/Composition1.png "Composition 1")
 
@@ -11,7 +11,7 @@ Because each client answers the questions on its own and defines its own pace, t
 * the activeSurvey-attribute of the domain, to notice if a new survey was set to be answered in that domain (they now need to update their views / presentation)
 * their own client-object, to notice if an owner updated or deleted them (an important update would be the domain-attribute, so they need to show the new domains survey and subscribe to it)
 
-## Komposition 2:
+## Composition 2:
 
 ![Composition 2](files/Composition2.png "Composition 2")
 
@@ -21,7 +21,7 @@ This process could be automated, if the survey display subscribes to the answer 
 
 The survey display could be any kind of technology that is connected to a display, like a Pi or a smartboard or anything else that also supports http-requests and socket-connections. Clients one and three could be the same as in composition one.
 
-## Komposition 3:
+## Composition 3:
 
 ![Composition 3](files/Composition3.png "Composition 3")
 
