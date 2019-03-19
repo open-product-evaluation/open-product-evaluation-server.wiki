@@ -20,17 +20,17 @@ The hardware is an optional component that is always connected to a client. It r
 # Entities
 
 ## Survey:
-A survey is a entity inside of the backend. It represents a poll and is created by a user in the adminview. Inside of a survey, there can be questions of different types, which need to be answered by a participant. Before a survey can be voted on, it needs to be assigned to at least one domain, so that clients, which are connected to that domain, are allowed to display and answer it.
+A survey is an entity inside of the backend. It represents a poll and is created by a user in the adminview. Inside of a survey, there can be questions of different types, which need to be answered by a participant. Before a survey can be voted on, it needs to be assigned to at least one domain, so that clients, which are connected to that domain, are allowed to display and answer it.
 
 ## Domain:
-A domain is a entity inside of the backend. It is created by a user inside of the adminview and represents a location or institution, where a survey can be carried out. Besides a survey, the owner can also assign other owners to a domain, which are now allowed to manage the domain themselves. In addition, clients can connect themselves to a domain, to see and answer it's connected survey. All in all, a domain can be seen as a nodal point, where different clients can answer one survey and might also work together to do so. To allow a kind of communication between connected clients, a domain provides a shared key-value storage, each of these clients can write to and read from.
+A domain is an entity inside of the backend. It is created by a user inside of the adminview and represents a location or institution, where a survey can be carried out. Besides a survey, the owner can also assign other owners to a domain, which are now allowed to manage the domain themselves. In addition, clients can connect themselves to a domain, to see and answer it's connected survey. All in all, a domain can be seen as a nodal point, where different clients can answer one survey and might also work together to do so. To allow a kind of communication between connected clients, a domain provides a shared key-value storage, each of these clients can write to and read from.
 
 Domains have a unique identifier which clients need to know, to be able to connect to them. It can also be named, to be able to recognize them in the adminview. Domains can be private or public. If it is public, it can be found by any client (without knowing its identifier), otherwise the client needs to know the identifier beforehand, to be able to see it (can be seen in the adminview).
 
 ## Client:
-A client is a device, that is supposed to answer a survey. For this to happen, it needs to connect itself to a domain, the targetted survey is assigned to.
+A client is a device, that is supposed to answer a survey. For this to happen, it needs to connect itself to a domain, the targeted survey is assigned to.
 
-There are two types of clients. Permanent clients are, as the name suggests, permanently kept in the backend, until they get deleted manually by themeselves or one of their owners. They are ment for locations, where a lot of people use one device to vote (one after each other), like shopping malls or educational institutions. Like domains, it can also be assigned to multiple owners.
+There are two types of clients. Permanent clients are, as the name suggests, permanently kept in the backend, until they get deleted manually by themselves or one of their owners. They are ment for locations, where a lot of people use one device to vote (one after each other), like shopping malls or educational institutions. Like domains, it can also be assigned to multiple owners.
 
 The second type of clients are temporary clients. These are supposed to only answer one survey and are deleted immediatly after. They also have a timelimit. If this timelimit is reached before answering all questions, they are automatically deleted, as well as all the answers given to that point.
 
@@ -44,7 +44,7 @@ Clients are diverse and not only supposed to display surveys or create votes (ev
 (some of these compositions are explained in detail in chapter [[Example compositions|Example compositions]] and some are already implemented to show how it is done, see [client example](https://github.com/th-koeln/open-product-evaluation-client))
 
 ## Question:
-A question is a entitiy inside of the backend. It is created by a user in the adminview and always a part of a survey. Questions can be of various types which have partly different attributes, such as: 
+A question is an entity inside of the backend. It is created by a user in the adminview and always a part of a survey. Questions can be of various types which have partly different attributes, such as: 
 
 * _**LIKE**_ _**:**_ Represents a question where the participant can communicate that he / she liked something (or be neutral by answering with 'null' or false). Its mostly needed when there is only this single question and people could simply share a like when walking by (in crowded places).
 * _**LIKEDISLIKE**_ _**:**_ Represents a question where the participant can communicate that he / she liked or disliked something (or be neutral by answering with 'null').
@@ -100,10 +100,10 @@ The questions of type FAVORITE and RANKING dont need any more attributes except 
 Die Unterscheidung der QuestionTypes ist auch im Bezug auf deren Antworten wichtig, da hier unterschiedliche Attribute angegeben werden müssen.
 
 ## Answer:
-An answer is a entity, created by a client and always connected to a single question. Just like questions, answer are of various. Every question type has a corresponding answer type, so that the attributes provided in an answer depend on the question type. To give a neutral answer, the attribute needs to be filled with 'null'. After creating an answer it is enhanced by the identifier of the corresponding question and cached in the backend, until a client gave the answers to all questions of a survey. Then they will be persistet as a vote and the participant is finished.
+An answer is an entity, created by a client and always connected to a single question. Just like questions, answer are of various. Every question type has a corresponding answer type, so that the attributes provided in an answer depend on the question type. To give a neutral answer, the attribute needs to be filled with 'null'. After creating an answer it is enhanced by the identifier of the corresponding question and cached in the backend, until a client gave the answers to all questions of a survey. Then they will be persistet as a vote and the participant is finished.
 
 ## Vote:
-A vote is entity that is created by the backend when all answers for a survey were collected by a single client / participant. It then contains all the answer-objects, as well as the identifiers of the voting client and its domain (and a timestamp). This way, later evaluations can seperate the votes by domain or client and have richer insights (they could potentially find out that the answers of different location vary pretty much).
+A vote is an entity that is created by the backend when all answers for a survey were collected by a single client / participant. It then contains all the answer-objects, as well as the identifiers of the voting client and its domain (and a timestamp). This way, later evaluations can seperate the votes by domain or client and have richer insights (they could potentially find out that the answers of different location vary pretty much).
 
 A vote always belongs to a specific version of the survey. Versions are created when there are already votes for a survey and the creator changes for example a question. This could lead to invalid answers, so that a new version is created which saves the state of the votes and questions before the changes. This way the answers are always valid in their context and the different versions of a survey can be compared to see, if these changes made a difference.
 
