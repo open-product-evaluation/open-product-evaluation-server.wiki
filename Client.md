@@ -8,7 +8,7 @@ createTemporaryClient(data: { domainID: "ID of the domain" }) {
         name
         domain {
           survey { ... } # Whatever survey-attributes are needed
-          ... # Whatever domain-attributes are needed
+          ... # Other domain-attributes that are needed
         }
         ... # Other client-attributes that are needed
     }
@@ -38,7 +38,7 @@ loginClient(data: { code: "The code", email: "Email of the owner" }) {
         name
         domain {
           survey { ... } # Whatever survey-attributes are needed
-          ... # Whatever domain-attributes are needed
+          ... # Other domain-attributes are needed
         }
         ... # Other client-attributes that are needed
     }
@@ -57,7 +57,7 @@ updateClient(clientID: "ID of the client", data: { domain: "ID of the domain" })
         name
         domain {
           survey { ... } # Whatever survey-attributes are needed
-          ... # Whatever domain-attributes are needed
+          ... # Other domain-attributes are needed
         }
         ... # Other client-attributes that are needed
     }
