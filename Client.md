@@ -1,0 +1,17 @@
+Clients can be created by anybody using this project and they are not restricted by the tasks that were explained before. Be creative and build your own client. The technology used does not matter, as long as it supports http-requests, as well as socket-connections (socket-connection for subscriptions). Every client should st least subscribe and react to changes of its own data-structure (has it been deleted? has a new domain been applied by its owner? etc.). If a client is supposed to give answers, it needs to give the answers to all of the questions contained in the survey (if it can not answer a specific question, it needs to answer it in a neutral why by providing the value 'null').
+
+To create a temporary client, the mutation _**createTemporaryClient(data : TemporaryClientCreateInput)**_ needs to be called by the device. Because it is only allowed to answer one survey, the identifier of the domain it wants to be connected to needs to be provided when it is created. 
+
+To create a permanent client, the mutation _**createPermanentClient(data : PermanentClientCreateInput)**_ needs to be called by the device. When creating such a client, it needs to provide the email of a registered user / owner it should belong to, as well as a name for recognizing it in the adminview. 
+
+As response, they get the newly created client-object and a JWT, they need to add in the Authorization-header of every request to authorize it ('Bearer JWT'). In addition, permanent clients get a code. These clients have the possibility to login again, if they were shut down or a new device (hardware) should be used as a replacement. To login, they need to call the mutation _**loginClient(data : ClientLoginInput)**_ and provide the code as password, as well as the email of their owner.
+
+After creating a temporary client, its deletion timer starts and it should immediatly begin to answer the questions.
+
+Permenant clients on the other hand are now allowed to get a list of public domains and decide which one it wants to process (unless it already knows the domain identifier and directly connects to it or gets assigned by its owner). To connect to a domain, the _**updateClient(data : DeviceUpdateInput!, clientID : ID!)**_ mutation needs to be called and the domain identifier needs to be provided. Now the client is also allowed to subscribe to the changes of it's connected domain and all the clients, that are inside of that domain. Other now possible subscriptions are all the answers made in this domain and all votes persistet for the survey of that domain.
+
+To answer a question, the _**settAnswer(data : AnswerSetData, domainID : ID!, clientID : ID!, questionID : ID!)**_ mutation needs to be called and filled by question specific input. Is a client not able to give the answer or does the participant not want to giva an answer, the question specific field needs to be filled with 'null' (for a neutral answer). Did a client answer all questions, a vote (containing all answers and additional informations) is persistet and the _**voteCreated**_ flag (inside the payload of the setAnswer-mutation) is set to true, so that the client knows that it finished one voting.
+
+To remove a client from a domain, the _**updateClient(data : DeviceUpdateInput!, clientID : ID!)**_ mutation must be called with the domain-attribute set to 'null'. Keep in mind that temporary clients will be deleted afterwards.
+
+(every other interaction with clients can be seen in the API-documentation)

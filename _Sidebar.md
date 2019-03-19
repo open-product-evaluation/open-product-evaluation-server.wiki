@@ -1,3 +1,5 @@
 * [[Home|Home]]
-* [[Architecture & Softwarecomponents|Architecture-and-softwarecomponents]]
-* [[Example compositions|Example-compositions]]
+* [[Architecture|Architecture]]
+* [[Setup client|Client]]
+* [[Administration|Adminview]]
+* [[Example compositions|Examples]]
