@@ -41,7 +41,7 @@ Clients are diverse and not only supposed to display surveys or create votes (ev
 * A screen, that is only supposed to show the shared state of a domain (e.g. images, a mini game, etc.) or which shows live-visualizations of already collected and newly incoming votes.
 * A Raspberry Pi, which does not vote itself, but controls the speed and sequence of questions, other (temporary) clients have to vote on. It could show the qusetion, so that only answer possibilities are shown on the other devices.
 
-(some of these compositions are explained in detail in chapter [[Example compositions|Example compositions]] and some are already implemented to show how it is done, see [client example](https://github.com/th-koeln/open-product-evaluation-client))
+(some of these compositions are explained in detail in chapter [[Example compositions|Examples]] and some are already implemented to show how it is done, see [client example](https://github.com/th-koeln/open-product-evaluation-client))
 
 ## Question:
 A question is an entity inside of the backend. It is created by a user in the adminview and always a part of a survey. Questions can be of various types which have partly different attributes, such as: 
