@@ -55,7 +55,7 @@ A question is a entitiy inside of the backend. It is created by a user in the ad
 
 Because of these different types of questions and the different attributes that are needed to represent them, it is favorable to use an '...on type'-differentiation when querying them. This should be done as follows:
 
-```javascript
+```graphql
 Questions {
     id
     type
