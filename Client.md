@@ -113,4 +113,4 @@ updateClient(clientID: "ID of the client", data: { domain: null }) {
 }
 ```
 
-(all interaction with clients are listed and explained in the API-documentation)
+(all interactions with clients are listed and explained in the API-documentation)
