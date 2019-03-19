@@ -1,5 +1,4 @@
 * [[Home|Home]]
-* [[Architecture|Architecture]]
 * [[Setup client|Client]]
 * [[Administration|Adminview]]
 * [[Example compositions|Examples]]
