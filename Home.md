@@ -80,14 +80,14 @@ Questions {
     }
     ... on ChoiceQuestion {
         choices { ... } # Whatever choice-attributes are needed
-        default
+        choiceDefault: default
     }
     ... on RegulatorQuestion {
         labels { ... } # Whatever label-attributes are needed
         stepSize
         min
         max
-        default
+        regulatorDefault: default
     }
 }
 ```
