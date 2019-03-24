@@ -103,6 +103,7 @@ Questions {
         labels {
             id
             label
+            value
             image { ... } # Whatever image-attributes are needed
         }
         stepSize
