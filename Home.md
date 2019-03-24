@@ -61,29 +61,50 @@ Questions {
     type
     value
     description
-    items { ... } # Whatever item-attributes are needed
+    items { 
+        id
+        label
+        image { ... } # Whatever image-attributes are needed
+    }
     ... on LikeQuestion {
         likeIcon {
+            id
+            name
+            type
+            hash
             url
-            data { ... } # Whatever image-attributes are needed
         }
     }
     ... on LikeDislikeQuestion {
         likeIcon {
+            id
+            name
+            type
+            hash
             url
-            data { ... } # Whatever image-attributes are needed
         }
         dislikeIcon {
+            id
+            name
+            type
+            hash
             url
-            data { ... } # Whatever image-attributes are needed
         }
     }
     ... on ChoiceQuestion {
-        choices { ... } # Whatever choice-attributes are needed
+        choices {
+            id
+            label
+            image { ... } # Whatever image-attributes are needed
+        }
         choiceDefault: default
     }
     ... on RegulatorQuestion {
-        labels { ... } # Whatever label-attributes are needed
+        labels {
+            id
+            label
+            image { ... } # Whatever image-attributes are needed
+        }
         stepSize
         min
         max
