@@ -64,7 +64,10 @@ Questions {
     items { 
         id
         label
-        image { ... } # Whatever image-attributes are needed
+        image {
+            url
+            ... # Other image-attributes that are needed
+        }
     }
     ... on LikeQuestion {
         likeIcon {
@@ -95,7 +98,10 @@ Questions {
         choices {
             id
             label
-            image { ... } # Whatever image-attributes are needed
+            image {
+                url
+                ... # Other image-attributes that are needed
+            }
         }
         choiceDefault: default
     }
@@ -104,7 +110,10 @@ Questions {
             id
             label
             value
-            image { ... } # Whatever image-attributes are needed
+            image {
+                url
+                ... # Other image-attributes that are needed
+            }
         }
         stepSize
         min
