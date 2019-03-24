@@ -7,8 +7,11 @@ createTemporaryClient(data: { domainID: "ID of the domain" }) {
         id
         name
         domain {
-          activeSurvey { ... } # Whatever survey-attributes are needed
-          ... # Other domain-attributes that are needed
+            activeSurvey {
+                id 
+                ... # Other survey-attributes that are needed
+            }
+            ... # Other domain-attributes that are needed
         }
         ... # Other client-attributes that are needed
     }
@@ -22,7 +25,10 @@ createPermanentClient(data: { email: "Email of the user", name: "My client" }) {
     client {
         id
         name
-        owners { ... } # Whatever user-attributes are needed
+        owners { 
+            id
+            ... # Other user-attributes that are needed
+        }
         ... # Other client-attributes that are needed
     }
     code
@@ -37,8 +43,11 @@ loginClient(data: { code: "The code", email: "Email of the owner" }) {
         id
         name
         domain {
-          activeSurvey { ... } # Whatever survey-attributes are needed
-          ... # Other domain-attributes are needed
+            activeSurvey {
+                id
+                ... # Other survey-attributes that are needed
+            }
+          ... # Other domain-attributes that are needed
         }
         ... # Other client-attributes that are needed
     }
@@ -56,8 +65,11 @@ updateClient(clientID: "ID of the client", data: { domain: "ID of the domain" })
         id
         name
         domain {
-          activeSurvey { ... } # Whatever survey-attributes are needed
-          ... # Other domain-attributes are needed
+            activeSurvey {
+                id
+                ... # Other survey-attributes that are needed
+            }
+            ... # Other domain-attributes are needed
         }
         ... # Other client-attributes that are needed
     }
@@ -70,34 +82,53 @@ domainUpdate(domainID: "ID of the domain") {
     event
     changedAttributes
     stateKey
-    domain { ... } # Whatever domain-attributes need to be watched
+    domain { 
+        id
+        ... # Other domain-attributes that are needed
+    }
 }
 
 clientUpdate(clientID: "ID of the client") {
     event
     changedAttributes
-    client { ... } # Whatever client-attributes need to be watched
+    client { 
+        id
+        ... # Other client-attributes that are needed
+    }
 }
 
 answerUpdate(domainID: "ID of the domain") { # Optional: provide a clientID to only subscribe it's answers in that domain
     event
     changedAttributes
-    answer { ... } # Whatever answer-attributes need to be watched
+    answer { 
+        questionID
+        ... # Other survey-attributes that are needed
+    }
     clientId
 }
 
 voteUpdate(surveyID: "ID of the survey") {
     event
-    vote { ... } # Whatever vote-attributes need to be watched (for visualizations)
+    vote {
+        id
+        ... # Other vote-attributes that are needed
+    }
     surveyId
-    summaries { ... } # Whatever summary-attributes need to be watched (for visualizations)
+    summaries {
+        from
+        to
+        ... # Other survey-attributes that are needed (for visualizations)
+    }
 }
 ```
 
 To answer a question, the _**setAnswer**_ mutation needs to be called and filled by question specific input. Is a client not able to give the answer or does the participant not want to give an answer, the question specific field needs to be filled with 'null' (for a neutral answer). Did a client answer all questions, a vote (containing all answers and additional information) is persisted and the _**voteCreated**_ flag (inside the payload of the setAnswer-mutation) is set to true, so that the client knows that it finished one voting.
 ```graphql
 setAnswer(data: { questionID: "ID of the question", attributeThatMatchesQuestionType: answerThatMatchesAttribute }) {
-    answer { ... } # Whatever answer-attributes are needed
+    answer {
+        questionID
+        ... # Other answer-attributes that are needed
+    }
     voteCreated
 }
 ```
