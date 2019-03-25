@@ -56,47 +56,14 @@ A question is an entity inside of the backend. It is created by a user inside of
 Because of these different types of questions and the different attributes that are needed to represent them, it is favorable to use an '...on type'-differentiation on every question query. This should be done as follows:
 
 ```graphql
-surveys {
-    questions {
-        id
-        type
-        value
-        description
-        items { 
+domains {
+    activeSurvey{
+        questions {
             id
-            label
-            image {
-                url
-                # ... Other image-attributes that are needed
-            }
-        }
-        ... on LikeQuestion {
-            likeIcon {
-                id
-                name
-                type
-                hash
-                url
-            }
-        }
-        ... on LikeDislikeQuestion {
-            likeIcon {
-                id
-                name
-                type
-                hash
-                url
-            }
-            dislikeIcon {
-                id
-                name
-                type
-                hash
-                url
-            }
-        }
-        ... on ChoiceQuestion {
-            choices {
+            type
+            value
+            description
+            items { 
                 id
                 label
                 image {
@@ -104,22 +71,57 @@ surveys {
                     # ... Other image-attributes that are needed
                 }
             }
-            choiceDefault: default
-        }
-        ... on RegulatorQuestion {
-            labels {
-                id
-                label
-                value
-                image {
+            ... on LikeQuestion {
+                likeIcon {
+                    id
+                    name
+                    type
+                    hash
                     url
-                    # ... Other image-attributes that are needed
                 }
             }
-            stepSize
-            min
-            max
-            regulatorDefault: default
+            ... on LikeDislikeQuestion {
+                likeIcon {
+                    id
+                    name
+                    type
+                    hash
+                    url
+                }
+                dislikeIcon {
+                    id
+                    name
+                    type
+                    hash
+                    url
+                }
+            }
+            ... on ChoiceQuestion {
+                choices {
+                    id
+                    label
+                    image {
+                        url
+                        # ... Other image-attributes that are needed
+                    }
+                }
+                choiceDefault: default
+            }
+            ... on RegulatorQuestion {
+                labels {
+                    id
+                    label
+                    value
+                    image {
+                        url
+                        # ... Other image-attributes that are needed
+                    }
+                }
+                stepSize
+                min
+                max
+                regulatorDefault: default
+            }
         }
     }
 }
