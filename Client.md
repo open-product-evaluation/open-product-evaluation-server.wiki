@@ -9,11 +9,11 @@ createTemporaryClient(data: { domainID: "ID of the domain" }) {
         domain {
             activeSurvey {
                 id 
-                ... # Other survey-attributes that are needed
+                # ... Other survey-attributes that are needed
             }
-            ... # Other domain-attributes that are needed
+            # ... Other domain-attributes that are needed
         }
-        ... # Other client-attributes that are needed
+        # ... Other client-attributes that are needed
     }
     token
 }
@@ -27,9 +27,9 @@ createPermanentClient(data: { email: "Email of the user", name: "My client" }) {
         name
         owners { 
             id
-            ... # Other user-attributes that are needed
+            # ... Other user-attributes that are needed
         }
-        ... # Other client-attributes that are needed
+        # ... Other client-attributes that are needed
     }
     code
     token
@@ -45,11 +45,11 @@ loginClient(data: { code: "The code", email: "Email of the owner" }) {
         domain {
             activeSurvey {
                 id
-                ... # Other survey-attributes that are needed
+                # ... Other survey-attributes that are needed
             }
-          ... # Other domain-attributes that are needed
+          # ... Other domain-attributes that are needed
         }
-        ... # Other client-attributes that are needed
+        # ... Other client-attributes that are needed
     }
     code
     token
@@ -67,11 +67,11 @@ updateClient(clientID: "ID of the client", data: { domain: "ID of the domain" })
         domain {
             activeSurvey {
                 id
-                ... # Other survey-attributes that are needed
+                # ... Other survey-attributes that are needed
             }
-            ... # Other domain-attributes are needed
+            # ... Other domain-attributes are needed
         }
-        ... # Other client-attributes that are needed
+        # ... Other client-attributes that are needed
     }
 }
 ```
@@ -84,7 +84,7 @@ domainUpdate(domainID: "ID of the domain") {
     stateKey
     domain { 
         id
-        ... # Other domain-attributes that are needed
+        # ... Other domain-attributes that are needed
     }
 }
 
@@ -93,7 +93,7 @@ clientUpdate(clientID: "ID of the client") {
     changedAttributes
     client { 
         id
-        ... # Other client-attributes that are needed
+        # ... Other client-attributes that are needed
     }
 }
 
@@ -102,7 +102,7 @@ answerUpdate(domainID: "ID of the domain") { # Optional: provide a clientID to o
     changedAttributes
     answer { 
         questionID
-        ... # Other survey-attributes that are needed
+        # ... Other survey-attributes that are needed
     }
     clientId
 }
@@ -111,13 +111,13 @@ voteUpdate(surveyID: "ID of the survey") {
     event
     vote {
         id
-        ... # Other vote-attributes that are needed
+        # ... Other vote-attributes that are needed
     }
     surveyId
     summaries {
         from
         to
-        ... # Other survey-attributes that are needed (for visualizations)
+        # ... Other survey-attributes that are needed (for visualizations)
     }
 }
 ```
@@ -127,7 +127,7 @@ To answer a question, the _**setAnswer**_ mutation needs to be called and filled
 setAnswer(data: { questionID: "ID of the question", attributeThatMatchesQuestionType: answerThatMatchesAttribute }) {
     answer {
         questionID
-        ... # Other answer-attributes that are needed
+        # ... Other answer-attributes that are needed
     }
     voteCreated
 }
@@ -139,7 +139,7 @@ updateClient(clientID: "ID of the client", data: { domain: null }) {
     client {
         id
         name
-        ... # Other client-attributes that are needed
+        # ... Other client-attributes that are needed
     }
 }
 ```
