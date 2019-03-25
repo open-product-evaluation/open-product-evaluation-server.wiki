@@ -66,7 +66,7 @@ Questions {
         label
         image {
             url
-            ... # Other image-attributes that are needed
+            # ... Other image-attributes that are needed
         }
     }
     ... on LikeQuestion {
@@ -100,7 +100,7 @@ Questions {
             label
             image {
                 url
-                ... # Other image-attributes that are needed
+                # ... Other image-attributes that are needed
             }
         }
         choiceDefault: default
@@ -112,7 +112,7 @@ Questions {
             value
             image {
                 url
-                ... # Other image-attributes that are needed
+                # ... Other image-attributes that are needed
             }
         }
         stepSize
