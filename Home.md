@@ -1,6 +1,6 @@
 The image below visualizes the architecture and all of it's important components. Each of these components, as well as the most important entities, will be explained and discussed in the following sections of this document.
 
-In addition, all entities are listet in the API-documentation(start Server and run 'npm run docs') and explained in much more detail.
+In addition, all entities are listet in the API-documentation (start Server and run 'npm run docs') and explained in much more detail.
 
 ![Architecture](files/Architecture.png "Architecture")
 
